@@ -1,124 +1,6198 @@
 {
+  "Diagrammatic::sbtw_lineMap_of_ne": {
+    "caption": "Given: A ≠ B and 0 < t < 1. Deduced: lineMap A B t lies strictly between A and B.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 2.4,
+        "y": 0,
+        "label": "lineMap(t)",
+        "labelOffset": [
+          0,
+          -16
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "M",
+        "to": "B",
+        "role": "conclusion",
+        "offset": 28,
+        "label": "0 < t < 1"
+      }
+    ]
+  },
   "Diagrammatic::sbtw_of_sbtw_of_sbtw'": {
-    "caption": "System E (B4): Sbtw A B C & Sbtw A C D (blue) ⊢ Sbtw A B D & Sbtw B C D (emerald).",
+    "caption": "System E (B4): A–B–C & A–C–D (blue) ⊢ A–B–D & B–C–D (emerald).",
     "points": {
-      "A": { "x": 0.0, "y": 0.0, "labelOffset": [0, 16] },
-      "B": { "x": 1.5, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
-      "C": { "x": 3.0, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
-      "D": { "x": 4.5, "y": 0.0, "labelOffset": [0, 16] }
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      }
     },
     "lines": [
-      { "p1": "A", "p2": "D", "role": "base" }
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
     ],
     "betweenBrackets": [
-      { "from": "A", "mid": "B", "to": "C", "role": "given", "offset": -24, "label": "A–B–C" },
-      { "from": "A", "mid": "C", "to": "D", "role": "given", "offset": -44, "label": "A–C–D" },
-      { "from": "B", "mid": "C", "to": "D", "role": "conclusion", "offset": 30, "label": "B–C–D" },
-      { "from": "A", "mid": "B", "to": "D", "role": "conclusion", "offset": 50, "label": "A–B–D" }
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "A",
+        "mid": "C",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "A–C–D"
+      },
+      {
+        "from": "B",
+        "mid": "C",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 28,
+        "label": "B–C–D"
+      },
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 48,
+        "label": "A–B–D"
+      }
     ]
   },
-
   "Diagrammatic::sbtw_of_sbtw_of_sbtw": {
-    "caption": "System E (B5): Sbtw A B C & Sbtw B C D (blue) ⊢ Sbtw A B D & Sbtw A C D (emerald).",
+    "caption": "System E (B5): A–B–C & B–C–D (blue) ⊢ A–B–D & A–C–D (emerald).",
     "points": {
-      "A": { "x": 0.0, "y": 0.0, "labelOffset": [0, 16] },
-      "B": { "x": 1.5, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
-      "C": { "x": 3.0, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
-      "D": { "x": 4.5, "y": 0.0, "labelOffset": [0, 16] }
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      }
     },
     "lines": [
-      { "p1": "A", "p2": "D", "role": "base" }
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
     ],
     "betweenBrackets": [
-      { "from": "A", "mid": "B", "to": "C", "role": "given", "offset": -24, "label": "A–B–C" },
-      { "from": "B", "mid": "C", "to": "D", "role": "given", "offset": -44, "label": "B–C–D" },
-      { "from": "A", "mid": "C", "to": "D", "role": "conclusion", "offset": 30, "label": "A–C–D" },
-      { "from": "A", "mid": "B", "to": "D", "role": "conclusion", "offset": 50, "label": "A–B–D" }
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "B",
+        "mid": "C",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "B–C–D"
+      },
+      {
+        "from": "A",
+        "mid": "C",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 28,
+        "label": "A–C–D"
+      },
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 48,
+        "label": "A–B–D"
+      }
     ]
   },
-
-  "Diagrammatic::sameSide_of_sbtw_side": {
-    "caption": "Given: NonCollinear A B C & Sbtw B F C. Deduced: B and F lie on the same side of AC.",
+  "Diagrammatic::not_sbtw_of_sbtw_of_sbtw": {
+    "caption": "System E (B7): A–B–C & A–B–D (blue) ⊢ B is NOT between C and D (emerald).",
     "points": {
-      "A": { "x": 0.0, "y": 0.2, "labelOffset": [-12, 12] },
-      "C": { "x": 3.8, "y": 0.2, "labelOffset": [12, 12] },
-      "B": { "x": 1.3, "y": 2.3, "labelOffset": [-10, -12], "role": "conclusion" },
-      "F": { "x": 2.6, "y": 1.21, "labelOffset": [13, -8], "role": "conclusion" }
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.1,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "A–B–D"
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.1,
+        "y": -0.75,
+        "text": "¬ Sbtw C B D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Diagrammatic::SameSide.refl": {
+    "caption": "System E (S1): P not on line AB ⊢ SameSide P P A B.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 3.9,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
     },
     "halfPlanes": [
-      { "p1": "A", "p2": "C", "side": "left", "role": "conclusion" }
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
     ],
     "lines": [
-      { "p1": "A", "p2": "C", "role": "given" }
-    ],
-    "segments": [
-      { "from": "A", "to": "B", "role": "base" },
-      { "from": "B", "to": "C", "role": "given" }
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
     ]
   },
-
+  "Diagrammatic::SameSide.symm": {
+    "caption": "System E (S2): SameSide P Q A B ⊢ SameSide Q P A B.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 1.3,
+        "y": 1.8,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.6,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "conclusion",
+        "dashed": true,
+        "label": "symm"
+      }
+    ]
+  },
+  "Diagrammatic::DiffSide.symm": {
+    "caption": "System E (S2): DiffSide P Q A B ⊢ DiffSide Q P A B.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.5,
+        "y": 2.2,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.8,
+        "y": 0,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::SameSide.swap_line": {
+    "caption": "Swapping line endpoints: SameSide P Q A B ⊢ SameSide P Q B A.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.3,
+        "y": 1.8,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.9,
+        "y": 1.7,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "A↔B"
+      }
+    ]
+  },
+  "Diagrammatic::DiffSide.swap_line": {
+    "caption": "Swapping line endpoints: DiffSide P Q A B ⊢ DiffSide P Q B A.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.5,
+        "y": 2.2,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.7,
+        "y": 0,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "A↔B"
+      }
+    ]
+  },
+  "Diagrammatic::SameSide.nonCollinear": {
+    "caption": "System E (S3): SameSide P Q A B ⊢ NonCollinear A B P ∧ NonCollinear A B Q.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -10,
+          14
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          10,
+          14
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.9,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.8,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "P"
+        ],
+        "role": "conclusion",
+        "opacity": 0.7
+      },
+      {
+        "vertices": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "role": "conclusion",
+        "opacity": 0.7
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::DiffSide.nonCollinear": {
+    "caption": "System E (S3): DiffSide P Q A B ⊢ NonCollinear A B P ∧ NonCollinear A B Q.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 1.1,
+        "labelOffset": [
+          -12,
+          -10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.1,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      },
+      "P": {
+        "x": 1.5,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.6,
+        "y": -0.1,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "P"
+        ],
+        "role": "conclusion",
+        "opacity": 0.8
+      },
+      {
+        "vertices": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "role": "conclusion",
+        "opacity": 0.8
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::SameSide.trans": {
+    "caption": "System E (S4): SameSide P Q AB & SameSide Q R AB ⊢ SameSide P R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 0.9,
+        "y": 1.7,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 2.1,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.5,
+        "y": 1.6,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::SameSide.trans_diffSide": {
+    "caption": "SameSide P Q AB & DiffSide Q R AB ⊢ DiffSide P R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.1,
+        "y": 2.1,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.8,
+        "y": 2.1,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.1,
+        "y": 0,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiffSide.trans_diffSide": {
+    "caption": "DiffSide P Q AB & DiffSide Q R AB ⊢ SameSide P R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.1,
+        "y": 2.1,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.3,
+        "y": 2.1,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_or_sameSide_of_diffSide": {
+    "caption": "System E (S5): Plane separation — R ∉ AB shares a half-plane with either P or Q.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 2.1,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 1.2,
+        "y": 0.1,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.1,
+        "y": 2,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "R2": {
+        "x": 3.1,
+        "y": 0.2,
+        "label": "R?",
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "aux"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "Q",
+        "to": "R2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_of_sbtw_of_sameSide": {
+    "caption": "System E (P1): Half-plane convexity — Sbtw P Q R & SameSide P R AB ⊢ SameSide P Q AB ∧ SameSide Q R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 0.9,
+        "y": 1.4,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 3.5,
+        "y": 2.2,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "R",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_of_sbtw_of_collinear": {
+    "caption": "System E (P2): Sbtw P Q R with P ∈ AB & Q ∉ AB ⊢ SameSide Q R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 1.4,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.4,
+        "y": 1.35,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 3.4,
+        "y": 2.4,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "R",
+        "role": "given"
+      }
+    ]
+  },
   "Diagrammatic::diffSide_of_sbtw_of_collinear": {
-    "caption": "Given: Sbtw P Q R with Q on line AB. Deduced: P and R are on opposite sides of AB.",
+    "caption": "System E (P3): Sbtw P Q R with Q ∈ AB & P ∉ AB ⊢ DiffSide P R AB.",
     "points": {
-      "A": { "x": 0.0, "y": 1.1, "labelOffset": [-10, -12] },
-      "B": { "x": 4.2, "y": 1.1, "labelOffset": [10, -12] },
-      "Q": { "x": 2.1, "y": 1.1, "labelOffset": [13, -10], "role": "given" },
-      "P": { "x": 1.4, "y": 2.3, "labelOffset": [-12, -8], "role": "conclusion" },
-      "R": { "x": 2.8, "y": -0.1, "labelOffset": [12, 10], "role": "conclusion" }
+      "A": {
+        "x": 0,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "Q": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.4,
+        "y": 2.3,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 2.8,
+        "y": -0.1,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      }
     },
     "halfPlanes": [
-      { "p1": "A", "p2": "B", "side": "left", "role": "given" },
-      { "p1": "A", "p2": "B", "side": "right", "role": "conclusion" }
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
     ],
     "lines": [
-      { "p1": "A", "p2": "B", "role": "given" }
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
     ],
     "segments": [
-      { "from": "P", "to": "R", "role": "conclusion", "dashed": true }
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
     ]
   },
-
-  "Diagrammatic::ang_add_of_sameSide": {
-    "caption": "Given: D on C-side of AB and A-side of BC. Deduced: ∠ABD + ∠DBC = ∠ABC.",
+  "Diagrammatic::exists_sbtw_collinear_of_diffSide": {
+    "caption": "System E (I1+CI1): DiffSide P Q AB ⊢ ∃ X on AB with Sbtw P X Q.",
     "points": {
-      "B": { "x": 0.4, "y": 0.3, "labelOffset": [-14, 10] },
-      "A": { "x": 2.2, "y": 2.5, "labelOffset": [0, -14] },
-      "C": { "x": 3.8, "y": 0.3, "labelOffset": [14, 8] },
-      "D": { "x": 3.0, "y": 1.75, "labelOffset": [12, -8], "role": "given" }
+      "A": {
+        "x": 0,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.9,
+        "y": -0.1,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::ang_add_of_sameSide": {
+    "caption": "System E (DA2): D inside ∠ABC (SameSide D C AB & D A BC) ⊢ ∠ABD + ∠DBC = ∠ABC.",
+    "points": {
+      "B": {
+        "x": 0.4,
+        "y": 0.3,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "A": {
+        "x": 2.2,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.3,
+        "labelOffset": [
+          14,
+          8
+        ]
+      },
+      "D": {
+        "x": 3,
+        "y": 1.75,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      }
     },
     "rays": [
-      { "from": "B", "through": "A", "role": "base" },
-      { "from": "B", "through": "C", "role": "base" },
-      { "from": "B", "through": "D", "role": "given" }
+      {
+        "from": "B",
+        "through": "A",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "through": "C",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "through": "D",
+        "role": "given"
+      }
     ],
     "angles": [
-      { "a": "A", "vertex": "B", "c": "D", "role": "conclusion", "arcs": 1, "radius": 25, "label": "α" },
-      { "a": "D", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 2, "radius": 21, "label": "β" }
+      {
+        "a": "A",
+        "vertex": "B",
+        "c": "D",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 25,
+        "label": "α"
+      },
+      {
+        "a": "D",
+        "vertex": "B",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 2,
+        "radius": 21,
+        "label": "β"
+      }
     ]
   },
-
+  "Diagrammatic::ang_add_of_diffSide": {
+    "caption": "Given: DiffSide A C OB & ∠AOB + ∠BOC ≤ 180°. Deduced: ∠AOC = ∠AOB + ∠BOC.",
+    "points": {
+      "O": {
+        "x": 0.5,
+        "y": 1.1,
+        "labelOffset": [
+          -14,
+          2
+        ]
+      },
+      "B": {
+        "x": 3.9,
+        "y": 1.1,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 2.8,
+        "y": 2.4,
+        "labelOffset": [
+          10,
+          -10
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 2.9,
+        "y": -0.1,
+        "labelOffset": [
+          10,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "side": "right",
+        "role": "aux"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "rays": [
+      {
+        "from": "O",
+        "through": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "through": "C",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "α"
+      },
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "C",
+        "role": "given",
+        "radius": 22,
+        "label": "β"
+      },
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "C",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "α+β"
+      }
+    ]
+  },
+  "Diagrammatic::Parallel.trans": {
+    "caption": "Given: AB ∥ CD and CD ∥ EF (blue). Deduced: AB ∥ EF (emerald).",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 2.2,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 3.6,
+        "y": 2.2,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "C": {
+        "x": 0.4,
+        "y": 1.2,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "D": {
+        "x": 3.6,
+        "y": 1.2,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "E": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -10,
+          13
+        ]
+      },
+      "F": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          10,
+          13
+        ]
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "given",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "parallelMarks": 1
+      }
+    ]
+  },
+  "Diagrammatic::parallel_shift": {
+    "caption": "Translating vector A − B to start at E yields a parallel line E—E′.",
+    "points": {
+      "B": {
+        "x": 0.6,
+        "y": 1.8,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 3.2,
+        "y": 2.3,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 1,
+        "y": 0.3,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "given"
+      },
+      "Ep": {
+        "x": 3.6,
+        "y": 0.8,
+        "label": "E+(A−B)",
+        "labelOffset": [
+          6,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "given",
+        "arrow": true,
+        "parallelMarks": 1
+      },
+      {
+        "from": "E",
+        "to": "Ep",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      }
+    ]
+  },
+  "Diagrammatic::diffSide_of_sameRay": {
+    "caption": "Given: vectors D→C and E→F have the same direction (SameRay). Deduced: DiffSide D F C E.",
+    "points": {
+      "D": {
+        "x": 0.2,
+        "y": 2.1,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 2.2,
+        "y": 2.1,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 1.5,
+        "y": 0.3,
+        "labelOffset": [
+          -12,
+          11
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 3.5,
+        "y": 0.3,
+        "labelOffset": [
+          12,
+          11
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "E",
+        "p2": "C",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "E",
+        "p2": "C",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "C",
+        "p2": "E",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "D",
+        "to": "C",
+        "role": "given",
+        "arrow": true,
+        "parallelMarks": 1
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "given",
+        "arrow": true,
+        "parallelMarks": 1
+      }
+    ]
+  },
+  "Diagrammatic::diffSide_of_between_parallel": {
+    "caption": "Line EF parallel to AB, CD and strictly between them separates A and C (DiffSide A C EF).",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 2.3,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.5,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "E": {
+        "x": 1,
+        "y": 1.2,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 3.5,
+        "y": 1.2,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "C": {
+        "x": 0.7,
+        "y": 0.1,
+        "labelOffset": [
+          -10,
+          13
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 3.5,
+        "y": 0.1,
+        "labelOffset": [
+          10,
+          13
+        ]
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "E",
+        "p2": "F",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "given",
+        "parallelMarks": 1
+      }
+    ]
+  },
+  "Diagrammatic::area_add_of_sbtw": {
+    "caption": "System E (DR2): Sbtw A C B ⊢ △ACD + △CBD = △ABD.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.7,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "D": {
+        "x": 2.1,
+        "y": 2.4,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "C",
+          "D"
+        ],
+        "role": "given",
+        "opacity": 0.8
+      },
+      {
+        "vertices": [
+          "C",
+          "B",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.8
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.15,
+        "y": 0.7,
+        "text": "△ACD",
+        "role": "given"
+      },
+      {
+        "x": 2.6,
+        "y": 0.7,
+        "text": "△CBD",
+        "role": "conclusion"
+      }
+    ]
+  },
   "Diagrammatic::area_quad_of_diffSide": {
     "caption": "Given: DiffSide B C P Q. Deduced: Area [B, P, C, Q] = △BPQ + △PQC.",
     "points": {
-      "B": { "x": 0.2, "y": 1.2, "labelOffset": [-14, 0], "role": "given" },
-      "P": { "x": 1.8, "y": 2.4, "labelOffset": [0, -14] },
-      "C": { "x": 3.9, "y": 1.3, "labelOffset": [14, 0], "role": "given" },
-      "Q": { "x": 2.2, "y": 0.0, "labelOffset": [0, 15] }
+      "B": {
+        "x": 0.2,
+        "y": 1.2,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.8,
+        "y": 2.4,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 1.3,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ]
+      }
     },
     "polygons": [
-      { "vertices": ["B", "P", "Q"], "role": "given", "opacity": 0.85 },
-      { "vertices": ["P", "Q", "C"], "role": "conclusion", "opacity": 0.85 }
+      {
+        "vertices": [
+          "B",
+          "P",
+          "Q"
+        ],
+        "role": "given",
+        "opacity": 0.85
+      },
+      {
+        "vertices": [
+          "P",
+          "Q",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
     ],
     "segments": [
-      { "from": "B", "to": "P", "role": "base" },
-      { "from": "P", "to": "C", "role": "base" },
-      { "from": "C", "to": "Q", "role": "base" },
-      { "from": "Q", "to": "B", "role": "base" },
-      { "from": "P", "to": "Q", "role": "conclusion", "dashed": true }
+      {
+        "from": "B",
+        "to": "P",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "Q",
+        "role": "base"
+      },
+      {
+        "from": "Q",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "conclusion",
+        "dashed": true
+      }
     ],
     "labels": [
-      { "x": 1.3, "y": 1.2, "text": "△BPQ", "role": "given" },
-      { "x": 2.75, "y": 1.2, "text": "△PQC", "role": "conclusion" }
+      {
+        "x": 1.3,
+        "y": 1.2,
+        "text": "△BPQ",
+        "role": "given"
+      },
+      {
+        "x": 2.75,
+        "y": 1.2,
+        "text": "△PQC",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_of_inside_tri": {
+    "caption": "P inside △ABC lies on the same side of each sideline as the opposite vertex.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "P": {
+        "x": 1.85,
+        "y": 0.95,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "C",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::IsConvexQuad.sameSide_sides": {
+    "caption": "In convex quad ABCD, the other two vertices lie on the same side of every sideline.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "p1": "B",
+        "p2": "C",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "p1": "D",
+        "p2": "A",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::IsConvexQuad.diffSide_diags": {
+    "caption": "In convex quad ABCD, each diagonal separates the other two opposite vertices.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "given",
+        "opacity": 0.6
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::IsConvexQuad.sameSide_of_inside": {
+    "caption": "P inside convex quad ABCD lies on the same side of every sideline as the opposite vertices.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "given",
+        "opacity": 0.7
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "C",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "D",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::nonCollinear_of_sbtw_right": {
+    "caption": "Given: NonCollinear A B C & Sbtw A D C. Deduced: NonCollinear A B D.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "B": {
+        "x": 1.8,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "D": {
+        "x": 2.2,
+        "y": 0.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::nonCollinear_of_sbtw_left": {
+    "caption": "Given: NonCollinear A B C & Sbtw A D C. Deduced: NonCollinear D B C.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "B": {
+        "x": 1.8,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "D": {
+        "x": 1.7,
+        "y": 0.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "D",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::NonCollinear.swap_12": {
+    "caption": "Swapping first two vertices preserves non-collinearity: NonCollinear A B C ⊢ NonCollinear B A C.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.75
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion",
+        "label": "A ↔ B"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::NonCollinear.swap_23": {
+    "caption": "Swapping last two vertices preserves non-collinearity: NonCollinear A B C ⊢ NonCollinear A C B.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.75
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion",
+        "label": "B ↔ C"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::NonCollinear.ne_12": {
+    "caption": "NonCollinear A B C ⊢ A ≠ B.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.55
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion",
+        "label": "A ≠ B"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::NonCollinear.ne_13": {
+    "caption": "NonCollinear A B C ⊢ A ≠ C.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.55
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "conclusion",
+        "label": "A ≠ C"
+      }
+    ]
+  },
+  "Diagrammatic::NonCollinear.ne_23": {
+    "caption": "NonCollinear A B C ⊢ B ≠ C.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.55
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion",
+        "label": "B ≠ C"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_sub_left": {
+    "caption": "Restricting line AC to subsegment AD (Sbtw A D C) preserves SameSide P Q.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.8,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3.1,
+        "y": 1.7,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "D",
+        "role": "conclusion",
+        "label": "AD"
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_sub_right": {
+    "caption": "Restricting line AC to subsegment DC (Sbtw A D C) preserves SameSide P Q.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.8,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3.1,
+        "y": 1.7,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "label": "DC"
+      }
+    ]
+  },
+  "Diagrammatic::sameSide_of_sbtw_side": {
+    "caption": "Given: NonCollinear A B C & Sbtw B F C. Deduced: B and F lie on the same side of AC.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          12
+        ]
+      },
+      "B": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 2.6,
+        "y": 1.21,
+        "labelOffset": [
+          13,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sbtw_124_of_123_234": {
+    "caption": "Forward rule (B5 left): Sbtw A B C & Sbtw B C D ⊢ Sbtw A B D.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "B",
+        "mid": "C",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "B–C–D"
+      },
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 34,
+        "label": "A–B–D"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sbtw_134_of_123_234": {
+    "caption": "Forward rule (B5 right): Sbtw A B C & Sbtw B C D ⊢ Sbtw A C D.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "B",
+        "mid": "C",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "B–C–D"
+      },
+      {
+        "from": "A",
+        "mid": "C",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 34,
+        "label": "A–C–D"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sbtw_124_of_123_134": {
+    "caption": "Forward rule (B4 left): Sbtw A B C & Sbtw A C D ⊢ Sbtw A B D.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "A",
+        "mid": "C",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "A–C–D"
+      },
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 34,
+        "label": "A–B–D"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sbtw_234_of_123_134": {
+    "caption": "Forward rule (B4 right): Sbtw A B C & Sbtw A C D ⊢ Sbtw B C D.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      },
+      "B": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ]
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -24,
+        "label": "A–B–C"
+      },
+      {
+        "from": "A",
+        "mid": "C",
+        "to": "D",
+        "role": "given",
+        "offset": -44,
+        "label": "A–C–D"
+      },
+      {
+        "from": "B",
+        "mid": "C",
+        "to": "D",
+        "role": "conclusion",
+        "offset": 34,
+        "label": "B–C–D"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_nonCollinear_left": {
+    "caption": "SameSide P Q A B ⊢ NonCollinear A B P.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -10,
+          14
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          10,
+          14
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.9,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.8,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "P"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_nonCollinear_right": {
+    "caption": "SameSide P Q A B ⊢ NonCollinear A B Q.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -10,
+          14
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          10,
+          14
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.9,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.8,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.diffSide_nonCollinear_left": {
+    "caption": "DiffSide P Q A B ⊢ NonCollinear A B P.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 1.1,
+        "labelOffset": [
+          -12,
+          -10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.1,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      },
+      "P": {
+        "x": 1.5,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.6,
+        "y": -0.1,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "P"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.diffSide_nonCollinear_right": {
+    "caption": "DiffSide P Q A B ⊢ NonCollinear A B Q.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 1.1,
+        "labelOffset": [
+          -12,
+          -10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.1,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      },
+      "P": {
+        "x": 1.5,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.6,
+        "y": -0.1,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_left_of_sbtw": {
+    "caption": "Forward rule (P1 left): Sbtw P Q R & SameSide P R AB ⊢ SameSide P Q AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 0.9,
+        "y": 1.4,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 3.5,
+        "y": 2.2,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_right_of_sbtw": {
+    "caption": "Forward rule (P1 right): Sbtw P Q R & SameSide P R AB ⊢ SameSide Q R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 0.9,
+        "y": 1.4,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 3.5,
+        "y": 2.2,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_PA_BC_of_inside_tri": {
+    "caption": "P inside △ABC ⊢ SameSide P A B C (same side of BC as A).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "P": {
+        "x": 1.85,
+        "y": 0.95,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "B",
+        "p2": "C",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_PB_CA_of_inside_tri": {
+    "caption": "P inside △ABC ⊢ SameSide P B C A (same side of CA as B).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "P": {
+        "x": 1.85,
+        "y": 0.95,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "C",
+        "p2": "A",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "C",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.sameSide_PC_AB_of_inside_tri": {
+    "caption": "P inside △ABC ⊢ SameSide P C A B (same side of AB as C).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.85,
+        "y": 0.95,
+        "labelOffset": [
+          12,
+          4
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "C",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_sameSide_CD_AB": {
+    "caption": "IsConvexQuad ABCD ⊢ SameSide C D A B (C and D on same side of AB).",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_sameSide_DA_BC": {
+    "caption": "IsConvexQuad ABCD ⊢ SameSide D A B C (D and A on same side of BC).",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "B",
+        "p2": "C",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_sameSide_AB_CD": {
+    "caption": "IsConvexQuad ABCD ⊢ SameSide A B C D (A and B on same side of CD).",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "C",
+        "p2": "D",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_sameSide_BC_DA": {
+    "caption": "IsConvexQuad ABCD ⊢ SameSide B C D A (B and C on same side of DA).",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "D",
+        "p2": "A",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "D",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_diffSide_BD_AC": {
+    "caption": "IsConvexQuad ABCD ⊢ DiffSide B D A C (B and D on opposite sides of diagonal AC).",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "C",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_diffSide_AC_BD": {
+    "caption": "IsConvexQuad ABCD ⊢ DiffSide A C B D (A and C on opposite sides of diagonal BD).",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "B",
+        "p2": "D",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "B",
+        "p2": "D",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "D",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_inside_PC_AB": {
+    "caption": "P inside convex quad ABCD ⊢ SameSide P C A B.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "C",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_inside_PD_BC": {
+    "caption": "P inside convex quad ABCD ⊢ SameSide P D B C.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "labelOffset": [
+          12,
+          8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "B",
+        "p2": "C",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "D",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_inside_PA_CD": {
+    "caption": "P inside convex quad ABCD ⊢ SameSide P A C D.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "C",
+        "p2": "D",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.convexQuad_inside_PB_DA": {
+    "caption": "P inside convex quad ABCD ⊢ SameSide P B D A.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 3.9,
+        "y": 2.2,
+        "labelOffset": [
+          13,
+          -10
+        ]
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.5,
+        "labelOffset": [
+          -13,
+          -10
+        ]
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "D",
+        "p2": "A",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "D",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_symm": {
+    "caption": "Sbtw A B C ⊢ ∠CAD = ∠BAD (B and C lie on the same ray from A).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "C",
+        "vertex": "A",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_right": {
+    "caption": "Sbtw A B C ⊢ ∠DAB = ∠DAC (right-side ray extension from A).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_right_symm": {
+    "caption": "Sbtw A B C ⊢ ∠DAC = ∠DAB (right-side ray shrink from A).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "B",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_lr": {
+    "caption": "Sbtw A B C ⊢ ∠BAD = ∠DAC (ray extension + orientation swap).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_rl": {
+    "caption": "Sbtw A B C ⊢ ∠DAB = ∠CAD (ray extension + reversed orientation).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "C",
+        "vertex": "A",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_lr_symm": {
+    "caption": "Sbtw A B C ⊢ ∠DAC = ∠BAD (ray shrink + orientation swap).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_rl_symm": {
+    "caption": "Sbtw A B C ⊢ ∠CAD = ∠DAB (ray shrink + reversed orientation).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "A",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "B",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_both": {
+    "caption": "Sbtw O P₁ Q₁ & Sbtw O P₂ Q₂ ⊢ ∠P₁OP₂ = ∠Q₁OQ₂ (extending both rays).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          11
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Q₁": {
+        "x": 3.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P₂": {
+        "x": 1.6,
+        "y": 1.45,
+        "labelOffset": [
+          -13,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q₂": {
+        "x": 2.9,
+        "y": 2.6,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q₁",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "Q₂",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "Q₁",
+        "vertex": "O",
+        "c": "Q₂",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_both_symm": {
+    "caption": "Sbtw O P₁ Q₁ & Sbtw O P₂ Q₂ ⊢ ∠Q₁OQ₂ = ∠P₁OP₂ (shrinking both rays).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          11
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Q₁": {
+        "x": 3.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P₂": {
+        "x": 1.6,
+        "y": 1.45,
+        "labelOffset": [
+          -13,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q₂": {
+        "x": 2.9,
+        "y": 2.6,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q₁",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "Q₂",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "Q₁",
+        "vertex": "O",
+        "c": "Q₂",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_both_comm": {
+    "caption": "Sbtw O P₁ Q₁ & Sbtw O P₂ Q₂ ⊢ ∠P₁OP₂ = ∠Q₂OQ₁ (extending both rays + comm).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          11
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Q₁": {
+        "x": 3.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P₂": {
+        "x": 1.6,
+        "y": 1.45,
+        "labelOffset": [
+          -13,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q₂": {
+        "x": 2.9,
+        "y": 2.6,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q₁",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "Q₂",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "Q₁",
+        "vertex": "O",
+        "c": "Q₂",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_of_sbtw_both_comm_symm": {
+    "caption": "Sbtw O P₁ Q₁ & Sbtw O P₂ Q₂ ⊢ ∠Q₂OQ₁ = ∠P₁OP₂ (shrinking both rays + comm).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          11
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Q₁": {
+        "x": 3.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P₂": {
+        "x": 1.6,
+        "y": 1.45,
+        "labelOffset": [
+          -13,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q₂": {
+        "x": 2.9,
+        "y": 2.6,
+        "labelOffset": [
+          12,
+          -10
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q₁",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "Q₂",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "Q₁",
+        "vertex": "O",
+        "c": "Q₂",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "θ"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_left_ext": {
+    "caption": "Sbtw A B C & ∠BAD = r (blue) ⊢ ∠CAD = r (emerald).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "C",
+        "vertex": "A",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_left_shrink": {
+    "caption": "Sbtw A B C & ∠CAD = r (blue) ⊢ ∠BAD = r (emerald).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "A",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_right_ext": {
+    "caption": "Sbtw A B C & ∠DAB = r (blue) ⊢ ∠DAC = r (emerald).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_right_shrink": {
+    "caption": "Sbtw A B C & ∠DAC = r (blue) ⊢ ∠DAB = r (emerald).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "D": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "B",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_left_ext'": {
+    "caption": "Sbtw A B C & ∠BCD = r (blue) ⊢ ∠ACD = r (emerald, vertex at C).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 1.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "C",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_left_shrink'": {
+    "caption": "Sbtw A B C & ∠ACD = r (blue) ⊢ ∠BCD = r (emerald, vertex at C).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 1.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "D",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "B",
+        "vertex": "C",
+        "c": "D",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_right_ext'": {
+    "caption": "Sbtw A B C & ∠DCB = r (blue) ⊢ ∠DCA = r (emerald, vertex at C).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 1.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "C",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "D",
+        "vertex": "C",
+        "c": "A",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_val_right_shrink'": {
+    "caption": "Sbtw A B C & ∠DCA = r (blue) ⊢ ∠DCB = r (emerald, vertex at C).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 1.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "C",
+        "c": "A",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "D",
+        "vertex": "C",
+        "c": "B",
+        "role": "conclusion",
+        "radius": 31,
+        "arcs": 1,
+        "label": "r"
+      }
+    ]
+  },
+  "Diagrammatic::DiagramRules.ang_eq_val_comm": {
+    "caption": "Angle symmetry: ∠CBA = r (blue) ⊢ ∠ABC = r (emerald).",
+    "points": {
+      "B": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 2.3,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "B",
+        "c": "A",
+        "role": "given",
+        "radius": 22,
+        "label": "r"
+      },
+      {
+        "a": "A",
+        "vertex": "B",
+        "c": "C",
+        "role": "conclusion",
+        "radius": 32,
+        "label": "r"
+      }
     ]
   }
 }

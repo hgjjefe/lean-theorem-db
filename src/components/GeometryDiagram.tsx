@@ -414,6 +414,24 @@ export const GeometryDiagram: React.FC<GeometryDiagramProps> = ({
                   strokeDasharray={isDashed ? '5 4' : undefined}
                   strokeLinecap="round"
                 />
+                {seg.arrow && (() => {
+                  const dx = (b.x - a.x) / len;
+                  const dy = (b.y - a.y) / len;
+                  const tipX = b.x - dx * 5;
+                  const tipY = b.y - dy * 5;
+                  const backX = tipX - dx * 8;
+                  const backY = tipY - dy * 8;
+                  return (
+                    <path
+                      d={`M ${backX - dy * 4.2} ${backY + dx * 4.2} L ${tipX} ${tipY} L ${backX + dy * 4.2} ${backY - dx * 4.2}`}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth={1.8}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  );
+                })()}
                 {seg.ticks && renderTicks(a, b, seg.ticks, color, `seg-${idx}`)}
                 {seg.parallelMarks &&
                   renderParallelMarks(a, b, seg.parallelMarks, color, `seg-${idx}`)}

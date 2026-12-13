@@ -34,6 +34,7 @@ export interface SegmentSpec {
   ticks?: 1 | 2 | 3;
   parallelMarks?: 1 | 2;
   dashed?: boolean;
+  arrow?: boolean;
   label?: string;
 }
 

@@ -14,6 +14,7 @@ import { FileTabs } from './components/FileTabs';
 import { SearchBar } from './components/SearchBar';
 import { TheoremCard } from './components/TheoremCard';
 import { DiagramModal } from './components/DiagramModal';
+import { Pagination } from './components/Pagination';
 
 const theoremIndex = theoremIndexRaw as TheoremIndex;
 type ThemeMode = 'light' | 'dark';
@@ -38,15 +39,21 @@ export const App: React.FC = () => {
     premiseText: '',
     conclusionText: '',
   });
+  const [showNameHeader, setShowNameHeader] = useState(false);
+  const [showPremiseConclusion, setShowPremiseConclusion] = useState(false);
+  const [showFileLine, setShowFileLine] = useState(false);
   const [showPrivate, setShowPrivate] = useState(false);
   const [diagramRulesOnly, setDiagramRulesOnly] = useState(false);
   const [hasDiagramOnly, setHasDiagramOnly] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(50);
   const [modalTarget, setModalTarget] = useState<{
     entry: TheoremEntry;
     diagram: DiagramSpec;
   } | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const listTopRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -112,6 +119,27 @@ export const App: React.FC = () => {
     }
     return searchedPool.filter((m) => m.entry.fileId === activeTab);
   }, [searchedPool, activeTab]);
+
+  // Reset to page 1 when filters/search/tab/pageSize change
+  useEffect(() => {
+    setPage(1);
+  }, [activeTab, query, showPrivate, diagramRulesOnly, hasDiagramOnly, pageSize]);
+
+  const totalPages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(visibleMatches.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+
+  const pagedMatches = useMemo(() => {
+    if (pageSize === 0) return visibleMatches;
+    const start = (currentPage - 1) * pageSize;
+    return visibleMatches.slice(start, start + pageSize);
+  }, [visibleMatches, currentPage, pageSize]);
+
+  const handlePageChange = (nextPage: number, scrollToTop = false) => {
+    setPage(nextPage);
+    if (scrollToTop && listTopRef.current) {
+      listTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const totalDiagrams = Object.keys(DIAGRAMS).length;
   const totalPublic = useMemo(
@@ -195,8 +223,35 @@ export const App: React.FC = () => {
 
         <SearchBar query={query} onChange={setQuery} inputRef={searchInputRef} />
 
-        <div className="filter-toolbar">
+        <div className="filter-toolbar" ref={listTopRef}>
           <div className="toggle-group">
+            <label className="toggle-pill">
+              <input
+                type="checkbox"
+                checked={showNameHeader}
+                onChange={(e) => setShowNameHeader(e.target.checked)}
+              />
+              <span>Show theorem name</span>
+            </label>
+
+            <label className="toggle-pill">
+              <input
+                type="checkbox"
+                checked={showPremiseConclusion}
+                onChange={(e) => setShowPremiseConclusion(e.target.checked)}
+              />
+              <span>Show premises &amp; conclusion</span>
+            </label>
+
+            <label className="toggle-pill">
+              <input
+                type="checkbox"
+                checked={showFileLine}
+                onChange={(e) => setShowFileLine(e.target.checked)}
+              />
+              <span>Show file &amp; line</span>
+            </label>
+
             <label className="toggle-pill">
               <input
                 type="checkbox"
@@ -251,17 +306,46 @@ export const App: React.FC = () => {
             </button>
           </div>
         ) : (
-          <section className="theorem-list" aria-label="Theorem list">
-            {visibleMatches.map(({ entry, matchedFields }) => (
-              <TheoremCard
-                key={entry.id}
-                entry={entry}
-                diagram={getDiagramForTheorem(entry.id)}
-                matchedFields={matchedFields}
-                onExpandDiagram={(e, d) => setModalTarget({ entry: e, diagram: d })}
-              />
-            ))}
-          </section>
+          <>
+            <Pagination
+              page={currentPage}
+              totalPages={totalPages}
+              totalItems={visibleMatches.length}
+              pageSize={pageSize}
+              onPageChange={(p) => handlePageChange(p, false)}
+              onPageSizeChange={setPageSize}
+              compact
+            />
+
+            <section className="theorem-list" aria-label="Theorem list">
+              {pagedMatches.map(({ entry, matchedFields }, idx) => {
+                const rowNumber =
+                  pageSize === 0 ? idx + 1 : (currentPage - 1) * pageSize + idx + 1;
+                return (
+                  <TheoremCard
+                    key={entry.id}
+                    rowNumber={rowNumber}
+                    entry={entry}
+                    diagram={getDiagramForTheorem(entry.id)}
+                    matchedFields={matchedFields}
+                    showNameHeader={showNameHeader}
+                    showPremiseConclusion={showPremiseConclusion}
+                    showFileLine={showFileLine}
+                    onExpandDiagram={(e, d) => setModalTarget({ entry: e, diagram: d })}
+                  />
+                );
+              })}
+            </section>
+
+            <Pagination
+              page={currentPage}
+              totalPages={totalPages}
+              totalItems={visibleMatches.length}
+              pageSize={pageSize}
+              onPageChange={(p) => handlePageChange(p, true)}
+              onPageSizeChange={setPageSize}
+            />
+          </>
         )}
       </main>
 
