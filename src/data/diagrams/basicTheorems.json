@@ -1,0 +1,349 @@
+{
+  "BasicTheorems::adj_angs_on_st_line": {
+    "caption": "Given: A–B–C collinear (blue). Deduced: ∠ABD + ∠CBD = 180° (emerald).",
+    "points": {
+      "A": { "x": 0, "y": 0, "labelOffset": [0, 15] },
+      "B": { "x": 2.2, "y": 0, "labelOffset": [0, 16], "role": "given" },
+      "C": { "x": 4.4, "y": 0, "labelOffset": [0, 15] },
+      "D": { "x": 3.1, "y": 1.85, "labelOffset": [10, -10] }
+    },
+    "lines": [
+      { "p1": "A", "p2": "C", "role": "given" }
+    ],
+    "segments": [
+      { "from": "B", "to": "D", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "D", "role": "conclusion", "arcs": 1, "radius": 24, "label": "α" },
+      { "a": "D", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 2, "radius": 20, "label": "β" }
+    ],
+    "labels": [
+      { "x": 2.2, "y": -0.7, "text": "α + β = 180°", "role": "conclusion" }
+    ]
+  },
+
+  "BasicTheorems::angs_at_a_pt_3": {
+    "caption": "Given: O inside △ABC. Deduced: ∠AOB + ∠BOC + ∠COA = 360°.",
+    "points": {
+      "A": { "x": 0, "y": 0, "labelOffset": [-13, 10] },
+      "B": { "x": 4.0, "y": 0, "labelOffset": [13, 10] },
+      "C": { "x": 2.1, "y": 2.7, "labelOffset": [0, -14] },
+      "O": { "x": 2.0, "y": 1.0, "labelOffset": [13, -10], "role": "given" }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "given", "opacity": 0.6 }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "base" },
+      { "from": "B", "to": "C", "role": "base" },
+      { "from": "C", "to": "A", "role": "base" },
+      { "from": "O", "to": "A", "role": "given" },
+      { "from": "O", "to": "B", "role": "given" },
+      { "from": "O", "to": "C", "role": "given" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "O", "c": "B", "role": "conclusion", "radius": 18 },
+      { "a": "B", "vertex": "O", "c": "C", "role": "conclusion", "radius": 22 },
+      { "a": "C", "vertex": "O", "c": "A", "role": "conclusion", "radius": 20 }
+    ]
+  },
+
+  "BasicTheorems::vert_opp_angs": {
+    "caption": "Given: A–E–B and C–E–D. Deduced: ∠AEC = ∠BED.",
+    "points": {
+      "A": { "x": 0, "y": 0.2, "labelOffset": [-13, 8] },
+      "B": { "x": 4.2, "y": 2.2, "labelOffset": [13, -8] },
+      "C": { "x": 0.2, "y": 2.2, "labelOffset": [-13, -8] },
+      "D": { "x": 4.0, "y": 0.2, "labelOffset": [13, 8] },
+      "E": { "x": 2.1, "y": 1.2, "labelOffset": [0, -15], "role": "given" }
+    },
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "given" },
+      { "p1": "C", "p2": "D", "role": "given" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "E", "c": "C", "role": "conclusion", "arcs": 1, "radius": 22 },
+      { "a": "B", "vertex": "E", "c": "D", "role": "conclusion", "arcs": 1, "radius": 22 }
+    ]
+  },
+
+  "BasicTheorems::Parallel.corr_angs": {
+    "caption": "Given: AB ∥ CD, SameSide A D BC, Sbtw B C E. Deduced: ∠ABC = ∠DCE.",
+    "points": {
+      "A": { "x": 0.2, "y": 2.0, "labelOffset": [-12, -10] },
+      "B": { "x": 2.4, "y": 2.0, "labelOffset": [12, -10] },
+      "D": { "x": 0.6, "y": 0.7, "labelOffset": [-12, -10] },
+      "C": { "x": 2.8, "y": 0.7, "labelOffset": [13, -8] },
+      "E": { "x": 3.1, "y": -0.275, "labelOffset": [13, 6] }
+    },
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "given", "parallelMarks": 1 },
+      { "p1": "D", "p2": "C", "role": "given", "parallelMarks": 1 },
+      { "p1": "B", "p2": "E", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 1, "radius": 20 },
+      { "a": "D", "vertex": "C", "c": "E", "role": "conclusion", "arcs": 1, "radius": 20 }
+    ]
+  },
+
+  "BasicTheorems::Parallel.alt_angs": {
+    "caption": "Given: AB ∥ CD, DiffSide A D BC. Deduced: ∠ABC = ∠BCD.",
+    "points": {
+      "A": { "x": 0.2, "y": 2.0, "labelOffset": [-12, -10] },
+      "B": { "x": 2.1, "y": 2.0, "labelOffset": [11, -12] },
+      "C": { "x": 2.7, "y": 0.4, "labelOffset": [-11, 13] },
+      "D": { "x": 4.6, "y": 0.4, "labelOffset": [12, 12] }
+    },
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "given", "parallelMarks": 1 },
+      { "p1": "C", "p2": "D", "role": "given", "parallelMarks": 1 }
+    ],
+    "segments": [
+      { "from": "B", "to": "C", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 1, "radius": 22 },
+      { "a": "B", "vertex": "C", "c": "D", "role": "conclusion", "arcs": 1, "radius": 22 }
+    ]
+  },
+
+  "BasicTheorems::Parallel.int_angs": {
+    "caption": "Given: AB ∥ CD, SameSide A D BC. Deduced: ∠ABC + ∠BCD = 180°.",
+    "points": {
+      "A": { "x": 0.3, "y": 2.0, "labelOffset": [-12, -10] },
+      "B": { "x": 2.6, "y": 2.0, "labelOffset": [12, -10] },
+      "D": { "x": 0.5, "y": 0.4, "labelOffset": [-12, 12] },
+      "C": { "x": 3.1, "y": 0.4, "labelOffset": [12, 12] }
+    },
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "given", "parallelMarks": 1 },
+      { "p1": "D", "p2": "C", "role": "given", "parallelMarks": 1 }
+    ],
+    "segments": [
+      { "from": "B", "to": "C", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 1, "radius": 20, "label": "α" },
+      { "a": "B", "vertex": "C", "c": "D", "role": "conclusion", "arcs": 2, "radius": 18, "label": "β" }
+    ],
+    "labels": [
+      { "x": 1.4, "y": 1.2, "text": "α + β = 180°", "role": "conclusion" }
+    ]
+  },
+
+  "BasicTheorems::ang_sum_of_tri": {
+    "caption": "Given: NonCollinear A B C. Deduced: ∠ABC + ∠BCA + ∠CAB = 180°.",
+    "points": {
+      "A": { "x": 1.6, "y": 2.4, "labelOffset": [0, -14] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
+      "C": { "x": 3.8, "y": 0.0, "labelOffset": [13, 10] }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "base" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given" },
+      { "from": "B", "to": "C", "role": "given" },
+      { "from": "C", "to": "A", "role": "given" }
+    ],
+    "angles": [
+      { "a": "C", "vertex": "A", "c": "B", "role": "conclusion", "radius": 20, "label": "α" },
+      { "a": "A", "vertex": "B", "c": "C", "role": "conclusion", "radius": 20, "label": "β" },
+      { "a": "B", "vertex": "C", "c": "A", "role": "conclusion", "radius": 20, "label": "γ" }
+    ]
+  },
+
+  "BasicTheorems::ext_ang_of_tri": {
+    "caption": "Given: Sbtw A B C. Deduced: ∠CBD = ∠BAD + ∠BDA.",
+    "points": {
+      "A": { "x": 0.0, "y": 0.0, "labelOffset": [-12, 11] },
+      "B": { "x": 2.6, "y": 0.0, "labelOffset": [0, 15] },
+      "C": { "x": 4.2, "y": 0.0, "labelOffset": [12, 11] },
+      "D": { "x": 1.5, "y": 2.2, "labelOffset": [0, -14] }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "D"], "role": "base" }
+    ],
+    "segments": [
+      { "from": "A", "to": "C", "role": "given" },
+      { "from": "A", "to": "D", "role": "base" },
+      { "from": "B", "to": "D", "role": "base" }
+    ],
+    "angles": [
+      { "a": "B", "vertex": "A", "c": "D", "role": "given", "radius": 20, "label": "α" },
+      { "a": "B", "vertex": "D", "c": "A", "role": "given", "radius": 20, "label": "β" },
+      { "a": "C", "vertex": "B", "c": "D", "role": "conclusion", "arcs": 2, "radius": 22, "label": "α+β" }
+    ]
+  },
+
+  "BasicTheorems::base_angs_isos_tris": {
+    "caption": "Given: AB = AC (blue ticks). Deduced: ∠ABC = ∠ACB (emerald).",
+    "points": {
+      "A": { "x": 1.8, "y": 2.6, "labelOffset": [0, -14] },
+      "B": { "x": 0.3, "y": 0.0, "labelOffset": [-13, 10] },
+      "C": { "x": 3.3, "y": 0.0, "labelOffset": [13, 10] }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "base" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given", "ticks": 2 },
+      { "from": "A", "to": "C", "role": "given", "ticks": 2 },
+      { "from": "B", "to": "C", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 1, "radius": 22 },
+      { "a": "A", "vertex": "C", "c": "B", "role": "conclusion", "arcs": 1, "radius": 22 }
+    ]
+  },
+
+  "BasicTheorems::pyth_thm": {
+    "caption": "Given: ∠ABC = 90°. Deduced: AC² = AB² + BC².",
+    "points": {
+      "A": { "x": 0.0, "y": 2.3, "labelOffset": [-13, -6] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 12] },
+      "C": { "x": 3.3, "y": 0.0, "labelOffset": [13, 12] }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "base" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given", "label": "a" },
+      { "from": "B", "to": "C", "role": "given", "label": "b" },
+      { "from": "A", "to": "C", "role": "conclusion", "label": "c" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "C", "role": "given", "rightAngle": true, "radius": 13 }
+    ],
+    "labels": [
+      { "x": 2.4, "y": 1.8, "text": "c² = a² + b²", "role": "conclusion" }
+    ]
+  },
+
+  "BasicTheorems::cong_SSS": {
+    "caption": "Given: AB=DE, BC=EF, CA=FD. Deduced: △ABC ≅ △DEF.",
+    "points": {
+      "A": { "x": 0.7, "y": 2.1, "labelOffset": [0, -13] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-12, 10] },
+      "C": { "x": 2.0, "y": 0.2, "labelOffset": [12, 10] },
+      "D": { "x": 3.7, "y": 2.1, "labelOffset": [0, -13] },
+      "E": { "x": 3.0, "y": 0.0, "labelOffset": [-12, 10] },
+      "F": { "x": 5.0, "y": 0.2, "labelOffset": [12, 10] }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "conclusion" },
+      { "vertices": ["D", "E", "F"], "role": "conclusion" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given", "ticks": 1 },
+      { "from": "B", "to": "C", "role": "given", "ticks": 2 },
+      { "from": "C", "to": "A", "role": "given", "ticks": 3 },
+      { "from": "D", "to": "E", "role": "given", "ticks": 1 },
+      { "from": "E", "to": "F", "role": "given", "ticks": 2 },
+      { "from": "F", "to": "D", "role": "given", "ticks": 3 }
+    ]
+  },
+
+  "BasicTheorems::cong_SAS": {
+    "caption": "Given: ∠BAC = ∠EDF, AB = DE, AC = DF. Deduced: △ABC ≅ △DEF.",
+    "points": {
+      "A": { "x": 0.7, "y": 2.1, "labelOffset": [0, -13] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-12, 10] },
+      "C": { "x": 2.0, "y": 0.2, "labelOffset": [12, 10] },
+      "D": { "x": 3.7, "y": 2.1, "labelOffset": [0, -13] },
+      "E": { "x": 3.0, "y": 0.0, "labelOffset": [-12, 10] },
+      "F": { "x": 5.0, "y": 0.2, "labelOffset": [12, 10] }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "conclusion" },
+      { "vertices": ["D", "E", "F"], "role": "conclusion" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given", "ticks": 1 },
+      { "from": "A", "to": "C", "role": "given", "ticks": 2 },
+      { "from": "B", "to": "C", "role": "base" },
+      { "from": "D", "to": "E", "role": "given", "ticks": 1 },
+      { "from": "D", "to": "F", "role": "given", "ticks": 2 },
+      { "from": "E", "to": "F", "role": "base" }
+    ],
+    "angles": [
+      { "a": "B", "vertex": "A", "c": "C", "role": "given", "arcs": 1, "radius": 18 },
+      { "a": "E", "vertex": "D", "c": "F", "role": "given", "arcs": 1, "radius": 18 }
+    ]
+  },
+
+  "BasicTheorems::IsCyclicQuad.opp_angs": {
+    "caption": "Given: Cyclic quad ABCD. Deduced: ∠ABC + ∠CDA = 180°.",
+    "points": {
+      "O": { "x": 0, "y": 0, "hidden": true },
+      "A": { "x": -1.35, "y": 0.95, "labelOffset": [-12, -10] },
+      "B": { "x": 1.1, "y": 1.24, "labelOffset": [12, -10] },
+      "C": { "x": 1.5, "y": -0.7, "labelOffset": [14, 6] },
+      "D": { "x": -0.95, "y": -1.35, "labelOffset": [-12, 12] }
+    },
+    "circles": [
+      { "center": "O", "through": "A", "role": "given" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "base" },
+      { "from": "B", "to": "C", "role": "base" },
+      { "from": "C", "to": "D", "role": "base" },
+      { "from": "D", "to": "A", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 1, "radius": 19, "label": "α" },
+      { "a": "C", "vertex": "D", "c": "A", "role": "conclusion", "arcs": 2, "radius": 19, "label": "β" }
+    ]
+  },
+
+  "BasicTheorems::IsCyclicQuad.ext_ang": {
+    "caption": "Given: Cyclic quad ABCD, Sbtw A B E. Deduced: ∠CBE = ∠CDA.",
+    "points": {
+      "O": { "x": 0, "y": 0, "hidden": true },
+      "A": { "x": -1.25, "y": -1.08, "labelOffset": [-12, 11] },
+      "B": { "x": 1.15, "y": -1.19, "labelOffset": [0, 16] },
+      "E": { "x": 2.45, "y": -1.25, "labelOffset": [12, 10] },
+      "C": { "x": 1.35, "y": 0.95, "labelOffset": [12, -10] },
+      "D": { "x": -0.9, "y": 1.38, "labelOffset": [-12, -10] }
+    },
+    "circles": [
+      { "center": "O", "through": "A", "role": "given" }
+    ],
+    "segments": [
+      { "from": "A", "to": "E", "role": "given" },
+      { "from": "B", "to": "C", "role": "base" },
+      { "from": "C", "to": "D", "role": "base" },
+      { "from": "D", "to": "A", "role": "base" }
+    ],
+    "angles": [
+      { "a": "C", "vertex": "B", "c": "E", "role": "conclusion", "arcs": 1, "radius": 20 },
+      { "a": "C", "vertex": "D", "c": "A", "role": "conclusion", "arcs": 1, "radius": 20 }
+    ]
+  },
+
+  "BasicTheorems::IsCyclicQuad.angs_in_same_segment": {
+    "caption": "Given: Cyclic quad ABCD. Deduced: ∠ACB = ∠ADB (same segment).",
+    "points": {
+      "O": { "x": 0, "y": 0, "hidden": true },
+      "A": { "x": -1.45, "y": -0.8, "labelOffset": [-13, 10] },
+      "B": { "x": 1.45, "y": -0.8, "labelOffset": [13, 10] },
+      "C": { "x": 1.1, "y": 1.24, "labelOffset": [12, -10] },
+      "D": { "x": -0.75, "y": 1.47, "labelOffset": [-12, -11] }
+    },
+    "circles": [
+      { "center": "O", "through": "A", "role": "given" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given" },
+      { "from": "A", "to": "C", "role": "base" },
+      { "from": "C", "to": "B", "role": "base" },
+      { "from": "A", "to": "D", "role": "base" },
+      { "from": "D", "to": "B", "role": "base" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "C", "c": "B", "role": "conclusion", "arcs": 1, "radius": 20 },
+      { "a": "A", "vertex": "D", "c": "B", "role": "conclusion", "arcs": 1, "radius": 20 }
+    ]
+  }
+}

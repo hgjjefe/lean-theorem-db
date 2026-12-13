@@ -1,0 +1,40 @@
+{
+  "Construct::Construct.line_eq_of_mem": {
+    "caption": "Given: A ∈ L, B ∈ L, A ≠ B. Deduced: line A B = L.",
+    "points": {
+      "A": { "x": 0.8, "y": 0.7, "labelOffset": [-8, -14], "role": "given" },
+      "B": { "x": 3.4, "y": 1.8, "labelOffset": [-8, -14], "role": "given" }
+    },
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "conclusion", "label": "L = A—B" }
+    ]
+  },
+
+  "Construct::Construct.mem_line_iff_onLine": {
+    "caption": "For A ≠ B: P ∈ line A B ↔ OnLine P A B.",
+    "points": {
+      "A": { "x": 0.5, "y": 0.6, "labelOffset": [0, 15], "role": "given" },
+      "B": { "x": 2.6, "y": 1.4, "labelOffset": [0, 15], "role": "given" },
+      "P": { "x": 3.9, "y": 1.9, "labelOffset": [0, -14], "role": "conclusion" }
+    },
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "given" }
+    ]
+  },
+
+  "Construct::Construct.mem_circle_iff": {
+    "caption": "For O ≠ A: P ∈ circle O A ↔ dist O P = dist O A.",
+    "points": {
+      "O": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 8], "role": "given" },
+      "A": { "x": 1.6, "y": 0.0, "labelOffset": [14, 4], "role": "given" },
+      "P": { "x": 0.8, "y": 1.385, "labelOffset": [10, -12], "role": "conclusion" }
+    },
+    "circles": [
+      { "center": "O", "through": "A", "role": "given" }
+    ],
+    "segments": [
+      { "from": "O", "to": "A", "role": "given", "ticks": 1, "label": "r" },
+      { "from": "O", "to": "P", "role": "conclusion", "ticks": 1, "dashed": true, "label": "r" }
+    ]
+  }
+}

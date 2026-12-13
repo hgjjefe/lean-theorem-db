@@ -1,0 +1,124 @@
+{
+  "Diagrammatic::sbtw_of_sbtw_of_sbtw'": {
+    "caption": "System E (B4): Sbtw A B C & Sbtw A C D (blue) ⊢ Sbtw A B D & Sbtw B C D (emerald).",
+    "points": {
+      "A": { "x": 0.0, "y": 0.0, "labelOffset": [0, 16] },
+      "B": { "x": 1.5, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
+      "C": { "x": 3.0, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
+      "D": { "x": 4.5, "y": 0.0, "labelOffset": [0, 16] }
+    },
+    "lines": [
+      { "p1": "A", "p2": "D", "role": "base" }
+    ],
+    "betweenBrackets": [
+      { "from": "A", "mid": "B", "to": "C", "role": "given", "offset": -24, "label": "A–B–C" },
+      { "from": "A", "mid": "C", "to": "D", "role": "given", "offset": -44, "label": "A–C–D" },
+      { "from": "B", "mid": "C", "to": "D", "role": "conclusion", "offset": 30, "label": "B–C–D" },
+      { "from": "A", "mid": "B", "to": "D", "role": "conclusion", "offset": 50, "label": "A–B–D" }
+    ]
+  },
+
+  "Diagrammatic::sbtw_of_sbtw_of_sbtw": {
+    "caption": "System E (B5): Sbtw A B C & Sbtw B C D (blue) ⊢ Sbtw A B D & Sbtw A C D (emerald).",
+    "points": {
+      "A": { "x": 0.0, "y": 0.0, "labelOffset": [0, 16] },
+      "B": { "x": 1.5, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
+      "C": { "x": 3.0, "y": 0.0, "labelOffset": [0, 16], "role": "given" },
+      "D": { "x": 4.5, "y": 0.0, "labelOffset": [0, 16] }
+    },
+    "lines": [
+      { "p1": "A", "p2": "D", "role": "base" }
+    ],
+    "betweenBrackets": [
+      { "from": "A", "mid": "B", "to": "C", "role": "given", "offset": -24, "label": "A–B–C" },
+      { "from": "B", "mid": "C", "to": "D", "role": "given", "offset": -44, "label": "B–C–D" },
+      { "from": "A", "mid": "C", "to": "D", "role": "conclusion", "offset": 30, "label": "A–C–D" },
+      { "from": "A", "mid": "B", "to": "D", "role": "conclusion", "offset": 50, "label": "A–B–D" }
+    ]
+  },
+
+  "Diagrammatic::sameSide_of_sbtw_side": {
+    "caption": "Given: NonCollinear A B C & Sbtw B F C. Deduced: B and F lie on the same side of AC.",
+    "points": {
+      "A": { "x": 0.0, "y": 0.2, "labelOffset": [-12, 12] },
+      "C": { "x": 3.8, "y": 0.2, "labelOffset": [12, 12] },
+      "B": { "x": 1.3, "y": 2.3, "labelOffset": [-10, -12], "role": "conclusion" },
+      "F": { "x": 2.6, "y": 1.21, "labelOffset": [13, -8], "role": "conclusion" }
+    },
+    "halfPlanes": [
+      { "p1": "A", "p2": "C", "side": "left", "role": "conclusion" }
+    ],
+    "lines": [
+      { "p1": "A", "p2": "C", "role": "given" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "base" },
+      { "from": "B", "to": "C", "role": "given" }
+    ]
+  },
+
+  "Diagrammatic::diffSide_of_sbtw_of_collinear": {
+    "caption": "Given: Sbtw P Q R with Q on line AB. Deduced: P and R are on opposite sides of AB.",
+    "points": {
+      "A": { "x": 0.0, "y": 1.1, "labelOffset": [-10, -12] },
+      "B": { "x": 4.2, "y": 1.1, "labelOffset": [10, -12] },
+      "Q": { "x": 2.1, "y": 1.1, "labelOffset": [13, -10], "role": "given" },
+      "P": { "x": 1.4, "y": 2.3, "labelOffset": [-12, -8], "role": "conclusion" },
+      "R": { "x": 2.8, "y": -0.1, "labelOffset": [12, 10], "role": "conclusion" }
+    },
+    "halfPlanes": [
+      { "p1": "A", "p2": "B", "side": "left", "role": "given" },
+      { "p1": "A", "p2": "B", "side": "right", "role": "conclusion" }
+    ],
+    "lines": [
+      { "p1": "A", "p2": "B", "role": "given" }
+    ],
+    "segments": [
+      { "from": "P", "to": "R", "role": "conclusion", "dashed": true }
+    ]
+  },
+
+  "Diagrammatic::ang_add_of_sameSide": {
+    "caption": "Given: D on C-side of AB and A-side of BC. Deduced: ∠ABD + ∠DBC = ∠ABC.",
+    "points": {
+      "B": { "x": 0.4, "y": 0.3, "labelOffset": [-14, 10] },
+      "A": { "x": 2.2, "y": 2.5, "labelOffset": [0, -14] },
+      "C": { "x": 3.8, "y": 0.3, "labelOffset": [14, 8] },
+      "D": { "x": 3.0, "y": 1.75, "labelOffset": [12, -8], "role": "given" }
+    },
+    "rays": [
+      { "from": "B", "through": "A", "role": "base" },
+      { "from": "B", "through": "C", "role": "base" },
+      { "from": "B", "through": "D", "role": "given" }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "B", "c": "D", "role": "conclusion", "arcs": 1, "radius": 25, "label": "α" },
+      { "a": "D", "vertex": "B", "c": "C", "role": "conclusion", "arcs": 2, "radius": 21, "label": "β" }
+    ]
+  },
+
+  "Diagrammatic::area_quad_of_diffSide": {
+    "caption": "Given: DiffSide B C P Q. Deduced: Area [B, P, C, Q] = △BPQ + △PQC.",
+    "points": {
+      "B": { "x": 0.2, "y": 1.2, "labelOffset": [-14, 0], "role": "given" },
+      "P": { "x": 1.8, "y": 2.4, "labelOffset": [0, -14] },
+      "C": { "x": 3.9, "y": 1.3, "labelOffset": [14, 0], "role": "given" },
+      "Q": { "x": 2.2, "y": 0.0, "labelOffset": [0, 15] }
+    },
+    "polygons": [
+      { "vertices": ["B", "P", "Q"], "role": "given", "opacity": 0.85 },
+      { "vertices": ["P", "Q", "C"], "role": "conclusion", "opacity": 0.85 }
+    ],
+    "segments": [
+      { "from": "B", "to": "P", "role": "base" },
+      { "from": "P", "to": "C", "role": "base" },
+      { "from": "C", "to": "Q", "role": "base" },
+      { "from": "Q", "to": "B", "role": "base" },
+      { "from": "P", "to": "Q", "role": "conclusion", "dashed": true }
+    ],
+    "labels": [
+      { "x": 1.3, "y": 1.2, "text": "△BPQ", "role": "given" },
+      { "x": 2.75, "y": 1.2, "text": "△PQC", "role": "conclusion" }
+    ]
+  }
+}

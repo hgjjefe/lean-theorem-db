@@ -1,0 +1,103 @@
+{
+  "TriangleCenters::isCentroid_centroid": {
+    "caption": "Centroid G = (A + B + C) / 3 lies at the intersection of the three medians.",
+    "points": {
+      "A": { "x": 1.5, "y": 2.6, "labelOffset": [0, -14] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
+      "C": { "x": 3.8, "y": 0.2, "labelOffset": [13, 10] },
+      "G": { "x": 1.766, "y": 0.933, "labelOffset": [12, -10], "role": "conclusion" },
+      "Ma": { "x": 1.9, "y": 0.1, "hidden": true },
+      "Mb": { "x": 2.65, "y": 1.4, "hidden": true },
+      "Mc": { "x": 0.75, "y": 1.3, "hidden": true }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "base" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given" },
+      { "from": "B", "to": "C", "role": "given" },
+      { "from": "C", "to": "A", "role": "given" },
+      { "from": "A", "to": "Ma", "role": "conclusion", "dashed": true },
+      { "from": "B", "to": "Mb", "role": "conclusion", "dashed": true },
+      { "from": "C", "to": "Mc", "role": "conclusion", "dashed": true }
+    ]
+  },
+
+  "TriangleCenters::isCircumcenter_circumcenter": {
+    "caption": "Circumcenter O satisfies OA = OB = OC (center of circumcircle of △ABC).",
+    "points": {
+      "O": { "x": 0.0, "y": 0.0, "labelOffset": [12, 10], "role": "conclusion" },
+      "A": { "x": -0.35, "y": 1.56, "labelOffset": [-6, -13] },
+      "B": { "x": -1.42, "y": -0.74, "labelOffset": [-14, 10] },
+      "C": { "x": 1.48, "y": -0.6, "labelOffset": [14, 10] }
+    },
+    "circles": [
+      { "center": "O", "through": "A", "role": "conclusion", "dashed": true }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given" },
+      { "from": "B", "to": "C", "role": "given" },
+      { "from": "C", "to": "A", "role": "given" },
+      { "from": "O", "to": "A", "role": "conclusion", "ticks": 1 },
+      { "from": "O", "to": "B", "role": "conclusion", "ticks": 1 },
+      { "from": "O", "to": "C", "role": "conclusion", "ticks": 1 }
+    ]
+  },
+
+  "TriangleCenters::isOrthocenter_orthocenter": {
+    "caption": "Orthocenter H satisfies HA ⊥ BC, HB ⊥ CA, HC ⊥ AB.",
+    "points": {
+      "A": { "x": 1.3, "y": 2.6, "labelOffset": [0, -14] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
+      "C": { "x": 3.5, "y": 0.0, "labelOffset": [13, 10] },
+      "H": { "x": 1.3, "y": 1.1, "labelOffset": [13, -6], "role": "conclusion" },
+      "Da": { "x": 1.3, "y": 0.0, "hidden": true },
+      "Db": { "x": 2.04, "y": 1.726, "hidden": true },
+      "Dc": { "x": 0.7, "y": 1.4, "hidden": true }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "base" }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given" },
+      { "from": "B", "to": "C", "role": "given" },
+      { "from": "C", "to": "A", "role": "given" },
+      { "from": "A", "to": "Da", "role": "conclusion", "dashed": true },
+      { "from": "B", "to": "Db", "role": "conclusion", "dashed": true },
+      { "from": "C", "to": "Dc", "role": "conclusion", "dashed": true }
+    ],
+    "angles": [
+      { "a": "A", "vertex": "Da", "c": "C", "role": "conclusion", "rightAngle": true, "radius": 10 },
+      { "a": "B", "vertex": "Db", "c": "A", "role": "conclusion", "rightAngle": true, "radius": 10 },
+      { "a": "C", "vertex": "Dc", "c": "A", "role": "conclusion", "rightAngle": true, "radius": 10 }
+    ]
+  },
+
+  "TriangleCenters::isIncenter_incenter": {
+    "caption": "Incenter I lies inside △ABC on all three internal angle bisectors.",
+    "points": {
+      "A": { "x": 1.6, "y": 2.6, "labelOffset": [0, -14] },
+      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
+      "C": { "x": 3.8, "y": 0.0, "labelOffset": [13, 10] },
+      "I": { "x": 1.71, "y": 0.96, "labelOffset": [12, -10], "role": "conclusion" }
+    },
+    "polygons": [
+      { "vertices": ["A", "B", "C"], "role": "base" }
+    ],
+    "circles": [
+      { "center": "I", "radius": 0.96, "role": "conclusion", "dashed": true }
+    ],
+    "segments": [
+      { "from": "A", "to": "B", "role": "given" },
+      { "from": "B", "to": "C", "role": "given" },
+      { "from": "C", "to": "A", "role": "given" },
+      { "from": "A", "to": "I", "role": "conclusion", "dashed": true },
+      { "from": "B", "to": "I", "role": "conclusion", "dashed": true },
+      { "from": "C", "to": "I", "role": "conclusion", "dashed": true }
+    ],
+    "angles": [
+      { "a": "B", "vertex": "A", "c": "I", "role": "conclusion", "arcs": 1, "radius": 18 },
+      { "a": "I", "vertex": "A", "c": "C", "role": "conclusion", "arcs": 1, "radius": 22 }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "leanProjectRoot": "C:/Users/someone/Desktop/lean_theorem_prover/my_project",
+  "files": [
+    {
+      "id": "Abbrevs",
+      "label": "Abbrevs",
+      "relPath": "GeometryTest/Abbrevs.lean"
+    },
+    {
+      "id": "BasicTheorems",
+      "label": "BasicTheorems",
+      "relPath": "GeometryTest/BasicTheorems.lean"
+    },
+    {
+      "id": "Construct",
+      "label": "Construct",
+      "relPath": "GeometryTest/Construct.lean"
+    },
+    {
+      "id": "Diagrammatic",
+      "label": "Diagrammatic",
+      "relPath": "GeometryTest/Diagrammatic.lean"
+    },
+    {
+      "id": "TriangleCenters",
+      "label": "TriangleCenters",
+      "relPath": "GeometryTest/TriangleCenters.lean"
+    }
+  ]
+}
