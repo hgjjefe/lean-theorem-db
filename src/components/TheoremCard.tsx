@@ -9,9 +9,12 @@ export interface TheoremCardProps {
   entry: TheoremEntry;
   diagram?: DiagramSpec;
   matchedFields?: Array<'name' | 'description' | 'premises' | 'conclusion'>;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
   showNameHeader?: boolean;
   showPremiseConclusion?: boolean;
   showFileLine?: boolean;
+  showDiagramInline?: boolean;
   onExpandDiagram?: (entry: TheoremEntry, diagram: DiagramSpec) => void;
 }
 
@@ -20,12 +23,20 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
   entry,
   diagram,
   matchedFields = [],
+  expanded: controlledExpanded,
+  onToggleExpand,
   showNameHeader = false,
   showPremiseConclusion = false,
   showFileLine = false,
+  showDiagramInline = false,
   onExpandDiagram,
 }) => {
-  const [expanded, setExpanded] = useState(false);
+  const [localExpanded, setLocalExpanded] = useState(false);
+  const expanded = controlledExpanded ?? localExpanded;
+  const toggleExpanded = () => {
+    if (onToggleExpand) onToggleExpand();
+    else setLocalExpanded((prev) => !prev);
+  };
   const [copiedStmt, setCopiedStmt] = useState(false);
 
   const handleCopyStmt = async (e: React.MouseEvent) => {
@@ -49,10 +60,11 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
     if (selection && selection.toString().length > 0) {
       return;
     }
-    setExpanded((prev) => !prev);
+    toggleExpanded();
   };
 
   const vscodeHref = `vscode://file/${entry.absPath}:${entry.line}`;
+  const displayFile = entry.relPath.replace(/^GeometryTest\//, '');
   const isDef = isDefinitionKind(entry.kind);
   const hasCompactBadges =
     !showNameHeader &&
@@ -72,7 +84,7 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
           className="row-index-cell"
           onClick={(e) => {
             e.stopPropagation();
-            setExpanded((prev) => !prev);
+            toggleExpanded();
           }}
           aria-expanded={expanded}
           aria-label={`Row ${rowNumber}: ${expanded ? 'collapse' : 'expand'} details for ${entry.fullName}`}
@@ -108,7 +120,7 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
             {showFileLine && (
               <div className="card-actions">
                 <span className="file-line-pill" title={entry.relPath}>
-                  {entry.fileId}.lean:{entry.line}
+                  {displayFile}:{entry.line}
                 </span>
               </div>
             )}
@@ -117,81 +129,95 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
 
         {entry.description && <p className="theorem-description">{entry.description}</p>}
 
-        <div className="card-code-col">
-          <div className="statement-box">
-            <LeanStatement code={entry.statement} />
-            <div className="statement-actions">
-              <button
-                type="button"
-                className="stmt-action-btn"
-                onClick={handleCopyStmt}
-                title="Copy full Lean statement"
-              >
-                {copiedStmt ? 'Copied' : 'Copy'}
-              </button>
-              <a
-                className="stmt-action-btn"
-                href={vscodeHref}
-                onClick={(e) => e.stopPropagation()}
-                title={`Open ${entry.relPath} at line ${entry.line} in VS Code`}
-              >
-                VS Code ↗
-              </a>
+        <div className={`card-body ${showDiagramInline && !expanded && diagram ? 'card-body-split' : ''}`}>
+          <div className="card-code-col">
+            <div className="statement-box">
+              <LeanStatement code={entry.statement} />
+              <div className="statement-actions">
+                <button
+                  type="button"
+                  className="stmt-action-btn"
+                  onClick={handleCopyStmt}
+                  title="Copy full Lean statement"
+                >
+                  {copiedStmt ? 'Copied' : 'Copy'}
+                </button>
+                <a
+                  className="stmt-action-btn"
+                  href={vscodeHref}
+                  onClick={(e) => e.stopPropagation()}
+                  title={`Open ${entry.relPath} at line ${entry.line} in VS Code`}
+                >
+                  VS Code ↗
+                </a>
+              </div>
             </div>
+
+            {!isDef && showPremiseConclusion && !expanded && (
+              <div className="pc-breakdown">
+                <div
+                  className={`pc-row ${
+                    matchedFields.includes('premises') ? 'pc-row-highlighted' : ''
+                  }`}
+                >
+                  <span className="pc-label pc-label-premise">Premises</span>
+                  <div className="pc-chips">
+                    {entry.premises.length > 0 ? (
+                      entry.premises.map((p, idx) => (
+                        <code key={idx} className="pc-chip pc-chip-premise">
+                          {p}
+                        </code>
+                      ))
+                    ) : (
+                      <span className="pc-none">None (unconditional)</span>
+                    )}
+                  </div>
+                </div>
+
+                <div
+                  className={`pc-row ${
+                    matchedFields.includes('conclusion') ? 'pc-row-highlighted' : ''
+                  }`}
+                >
+                  <span className="pc-label pc-label-conclusion">
+                    {entry.isIff ? 'Iff (↔)' : 'Conclusion'}
+                  </span>
+                  <div className="pc-chips">
+                    <code className="pc-chip pc-chip-conclusion">{entry.conclusion}</code>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {hasCompactBadges && (
+              <div className="card-compact-meta">
+                {showFileLine && (
+                  <span className="file-line-pill" title={entry.relPath}>
+                    {displayFile}:{entry.line}
+                  </span>
+                )}
+                {entry.isPrivate && <span className="private-badge">private</span>}
+                {entry.diagramRule && (
+                  <span
+                    className="diagram-rule-badge"
+                    title={`Active in Aesop [Diagram] tactic rule set: ${entry.diagramRule}`}
+                  >
+                    [Diagram: {entry.diagramRule}]
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
-          {!isDef && showPremiseConclusion && !expanded && (
-            <div className="pc-breakdown">
-              <div
-                className={`pc-row ${
-                  matchedFields.includes('premises') ? 'pc-row-highlighted' : ''
-                }`}
-              >
-                <span className="pc-label pc-label-premise">Premises</span>
-                <div className="pc-chips">
-                  {entry.premises.length > 0 ? (
-                    entry.premises.map((p, idx) => (
-                      <code key={idx} className="pc-chip pc-chip-premise">
-                        {p}
-                      </code>
-                    ))
-                  ) : (
-                    <span className="pc-none">None (unconditional)</span>
-                  )}
-                </div>
-              </div>
-
-              <div
-                className={`pc-row ${
-                  matchedFields.includes('conclusion') ? 'pc-row-highlighted' : ''
-                }`}
-              >
-                <span className="pc-label pc-label-conclusion">
-                  {entry.isIff ? 'Iff (↔)' : 'Conclusion'}
-                </span>
-                <div className="pc-chips">
-                  <code className="pc-chip pc-chip-conclusion">{entry.conclusion}</code>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {hasCompactBadges && (
-            <div className="card-compact-meta">
-              {showFileLine && (
-                <span className="file-line-pill" title={entry.relPath}>
-                  {entry.fileId}.lean:{entry.line}
-                </span>
-              )}
-              {entry.isPrivate && <span className="private-badge">private</span>}
-              {entry.diagramRule && (
-                <span
-                  className="diagram-rule-badge"
-                  title={`Active in Aesop [Diagram] tactic rule set: ${entry.diagramRule}`}
-                >
-                  [Diagram: {entry.diagramRule}]
-                </span>
-              )}
+          {showDiagramInline && !expanded && diagram && (
+            <div className="card-diagram-col">
+              <GeometryDiagram
+                spec={diagram}
+                width={340}
+                height={210}
+                interactive
+                onClick={() => onExpandDiagram?.(entry, diagram)}
+              />
             </div>
           )}
         </div>
@@ -204,7 +230,7 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
                 {entry.isPrivate && <span className="private-badge">private</span>}
                 <code className="expanded-fullname">{entry.fullName}</code>
                 <span className="file-line-pill" title={entry.relPath}>
-                  {entry.fileId}.lean:{entry.line}
+                  {displayFile}:{entry.line}
                 </span>
                 {entry.diagramRule && (
                   <span

@@ -1,0 +1,1830 @@
+{
+  "WhatIfTest.RayTest::rayPoint": {
+    "caption": "rayPoint O θ r = O + r · (cos θ, sin θ).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 2.2,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": 1.576,
+        "y": 1.231,
+        "label": "rayPoint(θ, r)",
+        "labelOffset": [
+          16,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "X",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true,
+        "label": "r"
+      }
+    ],
+    "angles": [
+      {
+        "a": "X",
+        "vertex": "O",
+        "c": "P",
+        "role": "given",
+        "radius": 26,
+        "label": "θ"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::mirror": {
+    "caption": "mirror O X = 2·O − X (180° reflection of X across O).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 1.589,
+        "y": 0.845,
+        "label": "X",
+        "labelOffset": [
+          12,
+          -7
+        ],
+        "role": "given"
+      },
+      "MX": {
+        "x": -1.589,
+        "y": -0.845,
+        "label": "mirror O X",
+        "labelOffset": [
+          -14,
+          14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "MX",
+        "p2": "X",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "X",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "MX",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRaysCCW": {
+    "caption": "OrderedRaysCCW O [P₁, P₂, P₃, P₄]: rays in strictly increasing CCW angle order (< 2π).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.642,
+        "y": 0.44,
+        "label": "P₁",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "P₂": {
+        "x": 0.353,
+        "y": 1.663,
+        "label": "P₂",
+        "labelOffset": [
+          3,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "P₃": {
+        "x": -1.541,
+        "y": 0.718,
+        "label": "P₃",
+        "labelOffset": [
+          -13,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "P₄": {
+        "x": -0.44,
+        "y": -1.642,
+        "label": "P₄",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "given",
+        "radius": 20
+      },
+      {
+        "a": "P₂",
+        "vertex": "O",
+        "c": "P₃",
+        "role": "given",
+        "radius": 24
+      },
+      {
+        "a": "P₃",
+        "vertex": "O",
+        "c": "P₄",
+        "role": "given",
+        "radius": 28
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.35,
+        "y": -1.25,
+        "text": "CCW ↺",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays": {
+    "caption": "OrderedRays O ps: cyclic ray order around O (either CCW or CW).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.55,
+        "y": 0.564,
+        "label": "P₁",
+        "labelOffset": [
+          13,
+          -5
+        ],
+        "role": "given"
+      },
+      "P₂": {
+        "x": -0.427,
+        "y": 1.594,
+        "label": "P₂",
+        "labelOffset": [
+          -4,
+          -14
+        ],
+        "role": "given"
+      },
+      "P₃": {
+        "x": -1.55,
+        "y": -0.564,
+        "label": "P₃",
+        "labelOffset": [
+          -13,
+          5
+        ],
+        "role": "given"
+      },
+      "P₄": {
+        "x": 0.946,
+        "y": -1.352,
+        "label": "P₄",
+        "labelOffset": [
+          8,
+          11
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.9,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": -1.45,
+        "text": "CCW ↺  ∨  CW ↻",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.reverse": {
+    "caption": "OrderedRays O ps ⊢ OrderedRays O ps.reverse (flips CCW ↔ CW).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.594,
+        "y": 0.427,
+        "label": "P₁",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "P₂": {
+        "x": -0.287,
+        "y": 1.625,
+        "label": "P₂",
+        "labelOffset": [
+          -2,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "P₃": {
+        "x": -1.495,
+        "y": -0.697,
+        "label": "P₃",
+        "labelOffset": [
+          -13,
+          6
+        ],
+        "role": "conclusion"
+      },
+      "P₄": {
+        "x": 0.825,
+        "y": -1.429,
+        "label": "P₄",
+        "labelOffset": [
+          7,
+          12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.85,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": -1.45,
+        "text": "reverse: ↺ ↔ ↻",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRaysCCW.sublist": {
+    "caption": "OrderedRaysCCW O ps & qs.Sublist ps ⊢ OrderedRaysCCW O qs (highlighted rays).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.594,
+        "y": 0.427,
+        "label": "P₁",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "P₂": {
+        "x": 0.513,
+        "y": 1.41,
+        "label": "P₂",
+        "labelOffset": [
+          5,
+          -13
+        ],
+        "role": "aux"
+      },
+      "P₃": {
+        "x": -1.264,
+        "y": 1.061,
+        "label": "P₃",
+        "labelOffset": [
+          -11,
+          -9
+        ],
+        "role": "conclusion"
+      },
+      "P₄": {
+        "x": -1.229,
+        "y": -0.86,
+        "label": "P₄",
+        "labelOffset": [
+          -11,
+          8
+        ],
+        "role": "aux"
+      },
+      "P₅": {
+        "x": 0.697,
+        "y": -1.495,
+        "label": "P₅",
+        "labelOffset": [
+          6,
+          13
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "P₅",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.sublist": {
+    "caption": "OrderedRays O ps & qs.Sublist ps ⊢ OrderedRays O qs.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.495,
+        "y": 0.697,
+        "label": "P₁",
+        "labelOffset": [
+          13,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "P₂": {
+        "x": -0.131,
+        "y": 1.494,
+        "label": "P₂",
+        "labelOffset": [
+          -1,
+          -14
+        ],
+        "role": "aux"
+      },
+      "P₃": {
+        "x": -1.625,
+        "y": 0.287,
+        "label": "P₃",
+        "labelOffset": [
+          -14,
+          -2
+        ],
+        "role": "conclusion"
+      },
+      "P₄": {
+        "x": 0.144,
+        "y": -1.644,
+        "label": "P₄",
+        "labelOffset": [
+          1,
+          14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRaysCCW.rotate": {
+    "caption": "CCW left rotation: [P, Q, R, S] ↦ [Q, R, S, P] (head ray P wraps by +2π).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.597,
+        "y": 0.581,
+        "label": "P (+2π)",
+        "labelOffset": [
+          13,
+          -5
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -0.427,
+        "y": 1.594,
+        "label": "Q",
+        "labelOffset": [
+          -4,
+          -14
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": -1.594,
+        "y": -0.427,
+        "label": "R",
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "S": {
+        "x": 0.427,
+        "y": -1.594,
+        "label": "S",
+        "labelOffset": [
+          4,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "S",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.8,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRaysCCW.rotate_right": {
+    "caption": "CCW right rotation: [Q, R, S, P] ↦ [P, Q, R, S] (tail ray P wraps by −2π).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 1.429,
+        "y": 0.825,
+        "label": "Q",
+        "labelOffset": [
+          12,
+          -7
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": -0.825,
+        "y": 1.429,
+        "label": "R",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "S": {
+        "x": -1.429,
+        "y": -0.825,
+        "label": "S",
+        "labelOffset": [
+          -12,
+          7
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.975,
+        "y": -1.393,
+        "label": "P (−2π)",
+        "labelOffset": [
+          8,
+          11
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "S",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.8,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.rotate": {
+    "caption": "Unoriented cyclic left rotation: OrderedRays O (P :: ps) ⊢ OrderedRays O (ps ++ [P]).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.541,
+        "y": 0.718,
+        "label": "P",
+        "labelOffset": [
+          13,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -0.697,
+        "y": 1.495,
+        "label": "Q",
+        "labelOffset": [
+          -6,
+          -13
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": -1.429,
+        "y": -0.825,
+        "label": "R",
+        "labelOffset": [
+          -12,
+          7
+        ],
+        "role": "given"
+      },
+      "S": {
+        "x": 0.825,
+        "y": -1.429,
+        "label": "S",
+        "labelOffset": [
+          7,
+          12
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "S",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.8,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.rotate_right": {
+    "caption": "Unoriented cyclic right rotation: OrderedRays O (ps ++ [P]) ⊢ OrderedRays O (P :: ps).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 1.429,
+        "y": 0.825,
+        "label": "Q",
+        "labelOffset": [
+          12,
+          -7
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": -0.825,
+        "y": 1.429,
+        "label": "R",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "S": {
+        "x": -1.352,
+        "y": -0.946,
+        "label": "S",
+        "labelOffset": [
+          -11,
+          8
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.093,
+        "y": -1.302,
+        "label": "P",
+        "labelOffset": [
+          9,
+          11
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "S",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.8,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRaysCCW.mirror_extend": {
+    "caption": "CCW Mirror Rule: upper half [P, p₁, p₂, P′] (blue) reflects +180° to emerald [p₁′, p₂′] completing 360°.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.8,
+        "y": 0,
+        "label": "P",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "p1": {
+        "x": 1.016,
+        "y": 1.3,
+        "label": "p₁",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "given"
+      },
+      "p2": {
+        "x": -0.874,
+        "y": 1.399,
+        "label": "p₂",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "Pm": {
+        "x": -1.8,
+        "y": 0,
+        "label": "mirror P",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      },
+      "p1m": {
+        "x": -1.016,
+        "y": -1.3,
+        "label": "mirror p₁",
+        "labelOffset": [
+          -9,
+          11
+        ],
+        "role": "conclusion"
+      },
+      "p2m": {
+        "x": 0.874,
+        "y": -1.399,
+        "label": "mirror p₂",
+        "labelOffset": [
+          7,
+          12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "p1",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "p2",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Pm",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "p1m",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "p2m",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.75,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.mirror_extend": {
+    "caption": "DKLM Mirror Rule (CW or CCW): [P, ps, mirror P] extends to full 360° cycle [P, ps, mirror P, ps′].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.8,
+        "y": 0,
+        "label": "P",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "p1": {
+        "x": 1.104,
+        "y": 1.226,
+        "label": "p₁",
+        "labelOffset": [
+          9,
+          -10
+        ],
+        "role": "given"
+      },
+      "p2": {
+        "x": -0.946,
+        "y": 1.352,
+        "label": "p₂",
+        "labelOffset": [
+          -8,
+          -11
+        ],
+        "role": "given"
+      },
+      "Pm": {
+        "x": -1.8,
+        "y": 0,
+        "label": "P′",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      },
+      "p1m": {
+        "x": -1.104,
+        "y": -1.226,
+        "label": "p₁′",
+        "labelOffset": [
+          -9,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "p2m": {
+        "x": 0.946,
+        "y": -1.352,
+        "label": "p₂′",
+        "labelOffset": [
+          8,
+          11
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "p1",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "p2",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Pm",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "p1m",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "p2m",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.75,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.sameSide_of_sublist": {
+    "caption": "Sublist [A, P, Q, A′] with Sbtw A O A′ ⊢ P and Q lie on the same side of line OA.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.016,
+        "y": 1.3,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -0.97,
+        "y": 1.335,
+        "label": "Q",
+        "labelOffset": [
+          -8,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "Ap": {
+        "x": -1.9,
+        "y": 0,
+        "label": "A′",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "Ap",
+        "p2": "A",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "Ap",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.diffSide_of_sublist": {
+    "caption": "Sublist [A, P, A′, Q] with Sbtw A O A′ ⊢ P and Q lie on opposite sides of line OA.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.775,
+        "y": 1.457,
+        "label": "P",
+        "labelOffset": [
+          7,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Ap": {
+        "x": -1.9,
+        "y": 0,
+        "label": "A′",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": -0.564,
+        "y": -1.55,
+        "label": "Q",
+        "labelOffset": [
+          -5,
+          13
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "Ap",
+        "p2": "A",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "Ap",
+        "p2": "A",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "Ap",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::OrderedRays.ang_add_of_sublist": {
+    "caption": "Sublist [A, B, C, A′] with Sbtw A O A′ ⊢ ∠AOB + ∠BOC = ∠AOC.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.029,
+        "y": 1.416,
+        "label": "B",
+        "labelOffset": [
+          8,
+          -11
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -0.927,
+        "y": 1.484,
+        "label": "C",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "Ap": {
+        "x": -1.9,
+        "y": 0,
+        "label": "A′",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "aux"
+      }
+    },
+    "lines": [
+      {
+        "p1": "Ap",
+        "p2": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "α"
+      },
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "C",
+        "role": "given",
+        "radius": 22,
+        "label": "β"
+      },
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "C",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "α+β"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::chainAngleSum": {
+    "caption": "chainAngleSum O [P₁, P₂, P₃, P₄] = ∠P₁OP₂ + ∠P₂OP₃ + ∠P₃OP₄.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": -0.2,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.723,
+        "y": 0.304,
+        "label": "P₁",
+        "labelOffset": [
+          14,
+          -2
+        ],
+        "role": "given"
+      },
+      "P₂": {
+        "x": 0.822,
+        "y": 1.545,
+        "label": "P₂",
+        "labelOffset": [
+          7,
+          -12
+        ],
+        "role": "given"
+      },
+      "P₃": {
+        "x": -0.822,
+        "y": 1.545,
+        "label": "P₃",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "P₄": {
+        "x": -1.69,
+        "y": 0.453,
+        "label": "P₄",
+        "labelOffset": [
+          -14,
+          -4
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "base",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "base",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "base",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "base",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "conclusion",
+        "radius": 22,
+        "label": "α₁"
+      },
+      {
+        "a": "P₂",
+        "vertex": "O",
+        "c": "P₃",
+        "role": "conclusion",
+        "radius": 26,
+        "label": "α₂"
+      },
+      {
+        "a": "P₃",
+        "vertex": "O",
+        "c": "P₄",
+        "role": "conclusion",
+        "radius": 22,
+        "label": "α₃"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::cyclicAngleSum": {
+    "caption": "cyclicAngleSum O [P₁, …, P₄] = ∠P₁OP₂ + ∠P₂OP₃ + ∠P₃OP₄ + ∠P₄OP₁.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.674,
+        "y": 0.295,
+        "label": "P₁",
+        "labelOffset": [
+          14,
+          -2
+        ],
+        "role": "given"
+      },
+      "P₂": {
+        "x": -0.295,
+        "y": 1.674,
+        "label": "P₂",
+        "labelOffset": [
+          -2,
+          -14
+        ],
+        "role": "given"
+      },
+      "P₃": {
+        "x": -1.642,
+        "y": -0.44,
+        "label": "P₃",
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "P₄": {
+        "x": 0.44,
+        "y": -1.642,
+        "label": "P₄",
+        "labelOffset": [
+          4,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "base",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "base",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "base",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "base",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "conclusion",
+        "radius": 20,
+        "label": "α₁"
+      },
+      {
+        "a": "P₂",
+        "vertex": "O",
+        "c": "P₃",
+        "role": "conclusion",
+        "radius": 22,
+        "label": "α₂"
+      },
+      {
+        "a": "P₃",
+        "vertex": "O",
+        "c": "P₄",
+        "role": "conclusion",
+        "radius": 20,
+        "label": "α₃"
+      },
+      {
+        "a": "P₄",
+        "vertex": "O",
+        "c": "P₁",
+        "role": "conclusion",
+        "radius": 22,
+        "label": "α₄"
+      }
+    ]
+  },
+  "WhatIfTest.RayTest::cyclicAngleSum_eq_360_of_ccw": {
+    "caption": "General n-ray angles-at-a-point: CCW cycle with consecutive gaps ≤ π sums to 360°.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P₁": {
+        "x": 1.7,
+        "y": 0,
+        "label": "P₁",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P₂": {
+        "x": 0.581,
+        "y": 1.597,
+        "label": "P₂",
+        "labelOffset": [
+          5,
+          -13
+        ],
+        "role": "given"
+      },
+      "P₃": {
+        "x": -1.472,
+        "y": 0.85,
+        "label": "P₃",
+        "labelOffset": [
+          -12,
+          -7
+        ],
+        "role": "given"
+      },
+      "P₄": {
+        "x": -1.093,
+        "y": -1.302,
+        "label": "P₄",
+        "labelOffset": [
+          -9,
+          11
+        ],
+        "role": "given"
+      },
+      "P₅": {
+        "x": 0.85,
+        "y": -1.472,
+        "label": "P₅",
+        "labelOffset": [
+          7,
+          12
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P₁",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₂",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₃",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₄",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P₅",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "P₁",
+        "vertex": "O",
+        "c": "P₂",
+        "role": "conclusion",
+        "radius": 19
+      },
+      {
+        "a": "P₂",
+        "vertex": "O",
+        "c": "P₃",
+        "role": "conclusion",
+        "radius": 21
+      },
+      {
+        "a": "P₃",
+        "vertex": "O",
+        "c": "P₄",
+        "role": "conclusion",
+        "radius": 19
+      },
+      {
+        "a": "P₄",
+        "vertex": "O",
+        "c": "P₅",
+        "role": "conclusion",
+        "radius": 21
+      },
+      {
+        "a": "P₅",
+        "vertex": "O",
+        "c": "P₁",
+        "role": "conclusion",
+        "radius": 19
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.45,
+        "y": -1.35,
+        "text": "Σ = 360°",
+        "role": "conclusion"
+      }
+    ]
+  }
+}

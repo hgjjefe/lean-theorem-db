@@ -1,0 +1,2299 @@
+{
+  "WhatIfTest.DKLMTactic::dklm_same_trans": {
+    "caption": "SameSide P Q AB & SameSide Q R AB ⊢ SameSide P R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ]
+      },
+      "P": {
+        "x": 0.9,
+        "y": 1.7,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 2.1,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.5,
+        "y": 1.6,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_same_of_diff_diff": {
+    "caption": "DiffSide P Q AB & DiffSide Q R AB ⊢ SameSide P R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.1,
+        "y": 2.1,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.3,
+        "y": 2.1,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_diff_of_diff_same": {
+    "caption": "DiffSide P Q AB & SameSide Q R AB ⊢ DiffSide P R AB.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ]
+      },
+      "B": {
+        "x": 4.2,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 2.15,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 1.4,
+        "y": 0.05,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.2,
+        "y": 0.05,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "Q",
+        "role": "given"
+      },
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "R",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_diff_of_sbtw": {
+    "caption": "Sbtw A O F & NonCollinear O B A ⊢ DiffSide A F O B.",
+    "points": {
+      "O": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.1,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 2.9,
+        "y": -0.1,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "F",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_halfOrder_symm": {
+    "caption": "OrderedRays O [A, P, B, mirror A] ⊢ OrderedRays O [B, P, A, mirror B].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.85,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.999,
+        "y": 1.375,
+        "label": "P",
+        "labelOffset": [
+          8,
+          -11
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": -0.869,
+        "y": 1.633,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Am": {
+        "x": -1.85,
+        "y": 0,
+        "label": "mirror A",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "aux"
+      },
+      "Bm": {
+        "x": 0.869,
+        "y": -1.633,
+        "label": "mirror B",
+        "labelOffset": [
+          7,
+          12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Am",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "Bm",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_halfOrder_ss1": {
+    "caption": "OrderedRays O [A, P, B, mirror A] ⊢ SameSide P B O A.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.016,
+        "y": 1.3,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -0.874,
+        "y": 1.399,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Am": {
+        "x": -1.9,
+        "y": 0,
+        "label": "mirror A",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "aux"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "Am",
+        "p2": "A",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "Am",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_halfOrder_ss2": {
+    "caption": "OrderedRays O [A, P, B, mirror A] ⊢ SameSide P A O B.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.8,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.016,
+        "y": 1.3,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -0.869,
+        "y": 1.633,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "B",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_halfOrder_diff": {
+    "caption": "OrderedRays O [A, P, B, mirror A] ⊢ DiffSide A B O P (ray OP separates A and B).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.8,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.035,
+        "y": 1.534,
+        "label": "P",
+        "labelOffset": [
+          8,
+          -12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": -0.954,
+        "y": 1.526,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "P",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "O",
+        "p2": "P",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "P",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_halfOrder_stepSbtw": {
+    "caption": "OrderedRays O [A, P, B, mirror A] & Sbtw A O E ⊢ OrderedRays O [P, B, E, mirror P].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.85,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.125,
+        "y": 1.341,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -0.875,
+        "y": 1.516,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "E": {
+        "x": -1.85,
+        "y": 0,
+        "label": "E",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "Pm": {
+        "x": -1.125,
+        "y": -1.341,
+        "label": "mirror P",
+        "labelOffset": [
+          -9,
+          11
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "E",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "E",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Pm",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_nonCollinear_of_sameSide_1": {
+    "caption": "SameSide P Q A B ⊢ NonCollinear A B P.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -10,
+          14
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          10,
+          14
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.9,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.8,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "P"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_nonCollinear_of_sameSide_2": {
+    "caption": "SameSide P Q A B ⊢ NonCollinear A B Q.",
+    "points": {
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          -10,
+          14
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          10,
+          14
+        ]
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.9,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.8,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "role": "conclusion",
+        "opacity": 0.9
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_same_sbtw_uv_vw": {
+    "caption": "SameSide P Q U V & Sbtw U V W ⊢ SameSide P Q V W.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "W": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.85,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3.1,
+        "y": 1.75,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "U",
+        "to": "V",
+        "role": "given"
+      },
+      {
+        "from": "V",
+        "to": "W",
+        "role": "conclusion",
+        "label": "VW"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_same_sbtw_uv_uw": {
+    "caption": "SameSide P Q U V & Sbtw U V W ⊢ SameSide P Q U W.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "W": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.85,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3.1,
+        "y": 1.75,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "U",
+        "to": "V",
+        "role": "given"
+      },
+      {
+        "from": "U",
+        "to": "W",
+        "role": "conclusion",
+        "label": "UW"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_same_sbtw_uw_uv": {
+    "caption": "SameSide P Q U W & Sbtw U V W ⊢ SameSide P Q U V.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "W": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.85,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3.1,
+        "y": 1.75,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "U",
+        "to": "W",
+        "role": "given"
+      },
+      {
+        "from": "U",
+        "to": "V",
+        "role": "conclusion",
+        "label": "UV"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_diff_sbtw_uv_vw": {
+    "caption": "DiffSide P Q U V & Sbtw U V W ⊢ DiffSide P Q V W.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "W": {
+        "x": 4,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.4,
+        "y": 2.25,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.8,
+        "y": -0.05,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "U",
+        "to": "V",
+        "role": "given"
+      },
+      {
+        "from": "V",
+        "to": "W",
+        "role": "conclusion",
+        "label": "VW"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_diff_sbtw_uv_uw": {
+    "caption": "DiffSide P Q U V & Sbtw U V W ⊢ DiffSide P Q U W.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "W": {
+        "x": 4,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.4,
+        "y": 2.25,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.8,
+        "y": -0.05,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "U",
+        "to": "V",
+        "role": "given"
+      },
+      {
+        "from": "U",
+        "to": "W",
+        "role": "conclusion",
+        "label": "UW"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_diff_sbtw_uw_uv": {
+    "caption": "DiffSide P Q U W & Sbtw U V W ⊢ DiffSide P Q U V.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "W": {
+        "x": 4,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.4,
+        "y": 2.25,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.8,
+        "y": -0.05,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "U",
+        "p2": "W",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "U",
+        "to": "W",
+        "role": "given"
+      },
+      {
+        "from": "U",
+        "to": "V",
+        "role": "conclusion",
+        "label": "UV"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_nc_sbtw_uv_uw": {
+    "caption": "NonCollinear P U V & Sbtw U V W ⊢ NonCollinear P U W.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -12,
+          11
+        ],
+        "role": "conclusion"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 0.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "W": {
+        "x": 4,
+        "y": 0.1,
+        "labelOffset": [
+          12,
+          11
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.9,
+        "y": 2.4,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "P",
+          "U",
+          "W"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "U",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "W",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_nc_sbtw_uv_vw": {
+    "caption": "NonCollinear P U V & Sbtw U V W ⊢ NonCollinear P V W.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -12,
+          11
+        ],
+        "role": "given"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 0.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "W": {
+        "x": 4,
+        "y": 0.1,
+        "labelOffset": [
+          12,
+          11
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.9,
+        "y": 2.4,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "P",
+          "V",
+          "W"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "V",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "W",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_nc_sbtw_uw_uv": {
+    "caption": "NonCollinear P U W & Sbtw U V W ⊢ NonCollinear P U V.",
+    "points": {
+      "U": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -12,
+          11
+        ],
+        "role": "conclusion"
+      },
+      "V": {
+        "x": 2.1,
+        "y": 0.1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "W": {
+        "x": 4,
+        "y": 0.1,
+        "labelOffset": [
+          12,
+          11
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.9,
+        "y": 2.4,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "P",
+          "U",
+          "V"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "lines": [
+      {
+        "p1": "U",
+        "p2": "W",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "U",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "V",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_sbtw_of_diff_collinear": {
+    "caption": "Pasch P4: DiffSide B X A Y & Collinear {B, X, Y} ⊢ Sbtw B Y X.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 1.1,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "given"
+      },
+      "Y": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 1.3,
+        "y": 2.3,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 2.9,
+        "y": -0.1,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "A",
+        "p2": "Y",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "A",
+        "p2": "Y",
+        "side": "right",
+        "role": "aux"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "Y",
+        "role": "given"
+      },
+      {
+        "p1": "B",
+        "p2": "X",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_ss_of_cross_diff": {
+    "caption": "Cross-diagonal lemma: DiffSide A B CD & DiffSide C D AB ⊢ SameSide A C B D.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.8,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "B",
+        "p2": "D",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "D",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::diffdiff": {
+    "caption": "diffdiff: Mutually separating diagonals AB & CD ⊢ A, C, B, D form a convex quadrilateral.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 1.8,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 2,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::dklm_collinear_perm": {
+    "caption": "Collinear {p₁, p₂, p₃} & {p₁, p₂, p₃} = {q₁, q₂, q₃} ⊢ Collinear {q₁, q₂, q₃}.",
+    "points": {
+      "p₁": {
+        "x": 0.3,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "p₂": {
+        "x": 2.1,
+        "y": 1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "p₃": {
+        "x": 3.9,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "p₁",
+        "p2": "p₃",
+        "role": "conclusion"
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.4,
+        "y": 1.6,
+        "text": "{p₁, p₂, p₃} = {q₁, q₂, q₃}",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::set3_perm_123": {
+    "caption": "Identity permutation: {a, b, c} = {a, b, c}.",
+    "points": {
+      "a": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "b": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "c": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "a",
+          "b",
+          "c"
+        ],
+        "role": "given",
+        "opacity": 0.65
+      }
+    ],
+    "segments": [
+      {
+        "from": "a",
+        "to": "b",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2,
+        "y": 0.9,
+        "text": "{a, b, c}",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::set3_perm_213": {
+    "caption": "Swap 1↔2: {a, b, c} = {b, a, c}.",
+    "points": {
+      "a": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "b": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "c": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "a",
+          "b",
+          "c"
+        ],
+        "role": "given",
+        "opacity": 0.65
+      }
+    ],
+    "segments": [
+      {
+        "from": "a",
+        "to": "b",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2,
+        "y": 0.9,
+        "text": "{b, a, c}",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::set3_perm_132": {
+    "caption": "Swap 2↔3: {a, b, c} = {a, c, b}.",
+    "points": {
+      "a": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "b": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "c": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "a",
+          "b",
+          "c"
+        ],
+        "role": "given",
+        "opacity": 0.65
+      }
+    ],
+    "segments": [
+      {
+        "from": "a",
+        "to": "b",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2,
+        "y": 0.9,
+        "text": "{a, c, b}",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::set3_perm_231": {
+    "caption": "Cyclic shift: {a, b, c} = {b, c, a}.",
+    "points": {
+      "a": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "b": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "c": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "a",
+          "b",
+          "c"
+        ],
+        "role": "given",
+        "opacity": 0.65
+      }
+    ],
+    "segments": [
+      {
+        "from": "a",
+        "to": "b",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2,
+        "y": 0.9,
+        "text": "{b, c, a}",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::set3_perm_312": {
+    "caption": "Cyclic shift: {a, b, c} = {c, a, b}.",
+    "points": {
+      "a": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "b": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "c": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "a",
+          "b",
+          "c"
+        ],
+        "role": "given",
+        "opacity": 0.65
+      }
+    ],
+    "segments": [
+      {
+        "from": "a",
+        "to": "b",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2,
+        "y": 0.9,
+        "text": "{c, a, b}",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMTactic::set3_perm_321": {
+    "caption": "Reverse: {a, b, c} = {c, b, a}.",
+    "points": {
+      "a": {
+        "x": 0.4,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "b": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "c": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "a",
+          "b",
+          "c"
+        ],
+        "role": "given",
+        "opacity": 0.65
+      }
+    ],
+    "segments": [
+      {
+        "from": "a",
+        "to": "b",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2,
+        "y": 0.9,
+        "text": "{c, b, a}",
+        "role": "conclusion"
+      }
+    ]
+  }
+}

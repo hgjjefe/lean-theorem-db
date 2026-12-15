@@ -22,9 +22,44 @@
       "relPath": "GeometryTest/Diagrammatic.lean"
     },
     {
+      "id": "SystemE",
+      "label": "SystemE",
+      "relPath": "GeometryTest/SystemE.lean"
+    },
+    {
       "id": "TriangleCenters",
       "label": "TriangleCenters",
       "relPath": "GeometryTest/TriangleCenters.lean"
+    },
+    {
+      "id": "WhatIfTest.Common",
+      "label": "Common",
+      "group": "WhatIfTest",
+      "relPath": "GeometryTest/WhatIfTest/Common.lean"
+    },
+    {
+      "id": "WhatIfTest.DKLMBridge",
+      "label": "DKLMBridge",
+      "group": "WhatIfTest",
+      "relPath": "GeometryTest/WhatIfTest/DKLMBridge.lean"
+    },
+    {
+      "id": "WhatIfTest.DKLMTactic",
+      "label": "DKLMTactic",
+      "group": "WhatIfTest",
+      "relPath": "GeometryTest/WhatIfTest/DKLMTactic.lean"
+    },
+    {
+      "id": "WhatIfTest.RayTest",
+      "label": "RayTest",
+      "group": "WhatIfTest",
+      "relPath": "GeometryTest/WhatIfTest/RayTest.lean"
+    },
+    {
+      "id": "WhatIfTest.SbtwTest",
+      "label": "SbtwTest",
+      "group": "WhatIfTest",
+      "relPath": "GeometryTest/WhatIfTest/SbtwTest.lean"
     }
   ]
 }

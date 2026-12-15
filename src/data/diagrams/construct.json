@@ -1,40 +1,4393 @@
 {
-  "Construct::Construct.line_eq_of_mem": {
-    "caption": "Given: A ∈ L, B ∈ L, A ≠ B. Deduced: line A B = L.",
+  "Construct::Construct.Line": {
+    "caption": "Structure Line: 1D affine span of two distinct points A ≠ B.",
     "points": {
-      "A": { "x": 0.8, "y": 0.7, "labelOffset": [-8, -14], "role": "given" },
-      "B": { "x": 3.4, "y": 1.8, "labelOffset": [-8, -14], "role": "given" }
+      "A": {
+        "x": 0.6,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
     },
     "lines": [
-      { "p1": "A", "p2": "B", "role": "conclusion", "label": "L = A—B" }
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L"
+      }
     ]
   },
-
+  "Construct::Construct.Line.mem_toSubspace": {
+    "caption": "P ∈ L.toSubspace ↔ P ∈ L.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 0.4,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.8,
+        "y": 1.8,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ]
+  },
+  "Construct::Construct.Line.ext": {
+    "caption": "Line extensionality: (∀ P, P ∈ L₁ ↔ P ∈ L₂) ⊢ L₁ = L₂.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 0.5,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.7,
+        "y": 1.7,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L₁ = L₂"
+      }
+    ]
+  },
+  "Construct::Construct.Line.xAxis": {
+    "caption": "Line.xAxis: canonical fallback line through (0, 0) and (1, 0).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "(0,0)",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "U": {
+        "x": 2.2,
+        "y": 0,
+        "label": "(1,0)",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "U",
+        "role": "conclusion",
+        "label": "x-axis"
+      }
+    ]
+  },
+  "Construct::Construct.line": {
+    "caption": "line A B (A—B): unique line through distinct A, B.",
+    "points": {
+      "A": {
+        "x": 0.6,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "A—B"
+      }
+    ]
+  },
+  "Construct::Construct.line_toSubspace": {
+    "caption": "For A ≠ B: (line A B).toSubspace = affineSpan {A, B}.",
+    "points": {
+      "A": {
+        "x": 0.6,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "span{A,B}"
+      }
+    ]
+  },
+  "Construct::Construct.mem_line_iff_mem_affineSpan": {
+    "caption": "P ∈ line A B ↔ P ∈ affineSpan {A, B}.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 2.2,
+        "y": 1.15,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.7,
+        "y": 1.75,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "A—B"
+      }
+    ]
+  },
+  "Construct::Construct.left_mem_line": {
+    "caption": "For A ≠ B: A ∈ line A B.",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.5,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "A—B"
+      }
+    ]
+  },
+  "Construct::Construct.right_mem_line": {
+    "caption": "For A ≠ B: B ∈ line A B.",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.5,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "A—B"
+      }
+    ]
+  },
+  "Construct::Construct.line_comm": {
+    "caption": "line A B = line B A (symmetry of line constructor).",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.5,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "A—B = B—A"
+      }
+    ]
+  },
+  "Construct::Construct.mem_line_iff_collinear": {
+    "caption": "For A ≠ B: P ∈ line A B ↔ Collinear {P, A, B}.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.4,
+        "y": 1.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.9,
+        "y": 1.75,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "P",
+        "role": "given",
+        "label": "A—B"
+      }
+    ]
+  },
   "Construct::Construct.mem_line_iff_onLine": {
     "caption": "For A ≠ B: P ∈ line A B ↔ OnLine P A B.",
     "points": {
-      "A": { "x": 0.5, "y": 0.6, "labelOffset": [0, 15], "role": "given" },
-      "B": { "x": 2.6, "y": 1.4, "labelOffset": [0, 15], "role": "given" },
-      "P": { "x": 3.9, "y": 1.9, "labelOffset": [0, -14], "role": "conclusion" }
+      "A": {
+        "x": 0.5,
+        "y": 0.6,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.6,
+        "y": 1.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.9,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
     },
     "lines": [
-      { "p1": "A", "p2": "B", "role": "given" }
+      {
+        "p1": "A",
+        "p2": "P",
+        "role": "given",
+        "label": "A—B"
+      }
     ]
   },
-
+  "Construct::Construct.Line.exists_two_points": {
+    "caption": "Every Line L contains two distinct points A ≠ B.",
+    "points": {
+      "A": {
+        "x": 0.9,
+        "y": 0.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.3,
+        "y": 1.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ]
+  },
+  "Construct::Construct.Line.collinear_of_mem": {
+    "caption": "A, B, C ∈ L ⊢ Collinear {A, B, C}.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.1,
+        "y": 1.05,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.7,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ]
+  },
+  "Construct::Construct.line_eq_of_mem": {
+    "caption": "Given: A ∈ L, B ∈ L, A ≠ B. Deduced: line A B = L.",
+    "points": {
+      "A": {
+        "x": 0.8,
+        "y": 0.7,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 1.8,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L = A—B"
+      }
+    ]
+  },
+  "Construct::Construct.Line.eq_of_mem_of_mem": {
+    "caption": "Euclid Postulate 1: distinct A, B ∈ L₁ ∩ L₂ ⊢ L₁ = L₂.",
+    "points": {
+      "A": {
+        "x": 0.8,
+        "y": 0.6,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.4,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L₁ = L₂"
+      }
+    ]
+  },
+  "Construct::Construct.Line.mem_of_collinear": {
+    "caption": "A ≠ B ∈ L & Collinear {P, A, B} ⊢ P ∈ L.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 0.5,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.3,
+        "y": 1.15,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.9,
+        "y": 1.73,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "P",
+        "role": "given",
+        "label": "L"
+      }
+    ]
+  },
+  "Construct::Construct.Line.mem_of_wbtw": {
+    "caption": "A, C ∈ L & Wbtw A B C ⊢ B ∈ L.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.1,
+        "y": 1.05,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "given",
+        "label": "L"
+      }
+    ]
+  },
+  "Construct::Construct.Line.mem_of_sbtw": {
+    "caption": "A, C ∈ L & Sbtw A B C ⊢ B ∈ L.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.1,
+        "y": 1.05,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 3.8,
+        "y": 1.7,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": 28,
+        "label": "A–B–C"
+      }
+    ]
+  },
+  "Construct::Construct.Circle": {
+    "caption": "Structure Circle: center + positive radius (0 < radius).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "center",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "dashed": true,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.Circle.mem_iff": {
+    "caption": "P ∈ C ↔ dist C.center P = C.radius.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "dashed": true,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.Circle.mem_iff'": {
+    "caption": "P ∈ C ↔ dist P C.center = C.radius.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "dashed": true,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.Circle.ext_iff_mem": {
+    "caption": "Circle extensionality: C₁ = C₂ ↔ (∀ P, P ∈ C₁ ↔ P ∈ C₂).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "base"
+      },
+      "P": {
+        "x": 1.1,
+        "y": 1.02,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "conclusion"
+      }
+    ],
+    "labels": [
+      {
+        "x": -1.2,
+        "y": 1.2,
+        "text": "C₁ = C₂",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Construct::Construct.circle": {
+    "caption": "circle O A (⊙ O A): collapsing compass centered at O through A.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          13,
+          4
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "label": "r"
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "given",
+        "dashed": false,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.circle_center": {
+    "caption": "(circle O A).center = O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          13,
+          4
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "label": "r"
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "aux",
+        "dashed": false,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.circle_radius": {
+    "caption": "For O ≠ A: (circle O A).radius = dist O A.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          13,
+          4
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "label": "r"
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "dashed": true,
+        "label": "r"
+      }
+    ]
+  },
   "Construct::Construct.mem_circle_iff": {
     "caption": "For O ≠ A: P ∈ circle O A ↔ dist O P = dist O A.",
     "points": {
-      "O": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 8], "role": "given" },
-      "A": { "x": 1.6, "y": 0.0, "labelOffset": [14, 4], "role": "given" },
-      "P": { "x": 0.8, "y": 1.385, "labelOffset": [10, -12], "role": "conclusion" }
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          13,
+          4
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
     },
     "circles": [
-      { "center": "O", "through": "A", "role": "given" }
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
     ],
     "segments": [
-      { "from": "O", "to": "A", "role": "given", "ticks": 1, "label": "r" },
-      { "from": "O", "to": "P", "role": "conclusion", "ticks": 1, "dashed": true, "label": "r" }
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "ticks": 1,
+        "label": "r"
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "ticks": 1,
+        "dashed": true,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.mem_circle_iff'": {
+    "caption": "For O ≠ A: P ∈ circle O A ↔ dist P O = dist A O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          13,
+          4
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.75,
+        "y": 1.299,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "ticks": 1,
+        "label": "r"
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "ticks": 1,
+        "dashed": true,
+        "label": "r"
+      }
+    ]
+  },
+  "Construct::Construct.right_mem_circle": {
+    "caption": "For O ≠ A: A ∈ circle O A.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Construct::Construct.Circle.center_not_mem": {
+    "caption": "C.center ∉ C (since C.radius > 0).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "C.center",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "given"
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": -0.7,
+        "text": "C.center ∉ C",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Construct::Construct.Circle.ne_center_of_mem": {
+    "caption": "P ∈ C ⊢ P ≠ C.center.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.15,
+        "y": 0.96,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "label": "r > 0"
+      }
+    ]
+  },
+  "Construct::Construct.Circle.dist_eq_of_mem": {
+    "caption": "P, Q ∈ C ⊢ dist C.center P = dist C.center Q.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.35,
+        "y": 0.65,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": -0.6,
+        "y": 1.38,
+        "labelOffset": [
+          -10,
+          -12
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "Construct::Construct.circle_eq_of_mem": {
+    "caption": "A ∈ C ⊢ circle C.center A = C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "C.center",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.2,
+        "y": 0.9,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given"
+      }
+    ]
+  },
+  "Construct::Construct.circle_eq_circle_of_dist_eq": {
+    "caption": "O ≠ A & dist O A = dist O B ⊢ circle O A = circle O B.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          13,
+          0
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0.55,
+        "y": 1.39,
+        "labelOffset": [
+          10,
+          -12
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ]
+  },
+  "Construct::Construct.Circle.concyclic_of_mem": {
+    "caption": "A, B, P, Q ∈ C ⊢ Concyclic A B P Q.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "hidden": true
+      },
+      "A": {
+        "x": -1.3,
+        "y": 0.75,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 1,
+        "y": 1.12,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.35,
+        "y": -0.65,
+        "labelOffset": [
+          13,
+          8
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -0.9,
+        "y": -1.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "P",
+          "Q"
+        ],
+        "role": "conclusion",
+        "opacity": 0.6
+      }
+    ]
+  },
+  "Construct::Construct.Line.Parallel": {
+    "caption": "L₁.Parallel L₂ ↔ same 1D direction subspace.",
+    "points": {
+      "a1": {
+        "x": 0.4,
+        "y": 1.7,
+        "hidden": true
+      },
+      "a2": {
+        "x": 3.8,
+        "y": 1.7,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.4,
+        "y": 0.4,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.8,
+        "y": 0.4,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.Line.Parallel.refl": {
+    "caption": "L.Parallel L (reflexivity of line parallelism).",
+    "points": {
+      "a": {
+        "x": 0.5,
+        "y": 0.6,
+        "hidden": true
+      },
+      "b": {
+        "x": 3.7,
+        "y": 1.6,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "a",
+        "p2": "b",
+        "role": "conclusion",
+        "label": "L ∥ L"
+      }
+    ]
+  },
+  "Construct::Construct.Line.Parallel.symm": {
+    "caption": "L₁.Parallel L₂ ⊢ L₂.Parallel L₁.",
+    "points": {
+      "a1": {
+        "x": 0.4,
+        "y": 1.7,
+        "hidden": true
+      },
+      "a2": {
+        "x": 3.8,
+        "y": 1.7,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.4,
+        "y": 0.4,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.8,
+        "y": 0.4,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "given",
+        "parallelMarks": 1,
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.Line.Parallel.trans": {
+    "caption": "L₁ ∥ L₂ & L₂ ∥ L₃ ⊢ L₁ ∥ L₃.",
+    "points": {
+      "a1": {
+        "x": 0.4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 3.8,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.4,
+        "y": 1.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.8,
+        "y": 1.2,
+        "hidden": true
+      },
+      "c1": {
+        "x": 0.4,
+        "y": 0.2,
+        "hidden": true
+      },
+      "c2": {
+        "x": 3.8,
+        "y": 0.2,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "given",
+        "parallelMarks": 1,
+        "label": "L₂"
+      },
+      {
+        "p1": "c1",
+        "p2": "c2",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₃"
+      }
+    ]
+  },
+  "Construct::Construct.Line.mem_iff_exists_smul": {
+    "caption": "For distinct A, B ∈ L: P ∈ L ↔ ∃ t : ℝ, A + t • (B − A) = P.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.2,
+        "y": 1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.9,
+        "y": 1.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true,
+        "label": "t·(B−A)"
+      }
+    ]
+  },
+  "Construct::Construct.Line.parallel_iff_points": {
+    "caption": "L₁.Parallel L₂ ↔ Parallel A B C D for A, B ∈ L₁ and C, D ∈ L₂.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.5,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 0.7,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 3.7,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₁"
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.line_parallel_line_iff": {
+    "caption": "(line A B).Parallel (line C D) ↔ Parallel A B C D.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.5,
+        "y": 1.8,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 0.7,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 3.7,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "conclusion",
+        "parallelMarks": 1
+      }
+    ]
+  },
+  "Construct::Construct.Line.Perp": {
+    "caption": "L₁.Perp L₂ ↔ orthogonal direction vectors (⟨u, v⟩ = 0).",
+    "points": {
+      "O": {
+        "x": 1.8,
+        "y": 1,
+        "hidden": true
+      },
+      "A": {
+        "x": 3.6,
+        "y": 1,
+        "hidden": true
+      },
+      "B": {
+        "x": 1.8,
+        "y": 2.3,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "role": "conclusion",
+        "label": "L₁"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 13
+      }
+    ]
+  },
+  "Construct::Construct.Line.Perp.symm": {
+    "caption": "L₁.Perp L₂ ⊢ L₂.Perp L₁.",
+    "points": {
+      "O": {
+        "x": 1.8,
+        "y": 1,
+        "hidden": true
+      },
+      "A": {
+        "x": 3.6,
+        "y": 1,
+        "hidden": true
+      },
+      "B": {
+        "x": 1.8,
+        "y": 2.3,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 13
+      }
+    ]
+  },
+  "Construct::Construct.Line.perp_iff_inner": {
+    "caption": "L₁.Perp L₂ ↔ ⟨B − A, D − C⟩ = 0.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.6,
+        "y": 1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          8
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2,
+        "y": 2.3,
+        "labelOffset": [
+          13,
+          -8
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2,
+        "y": 1,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "given",
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 13
+      }
+    ]
+  },
+  "Construct::Construct.line_perp_line_iff": {
+    "caption": "(line A B).Perp (line C D) ↔ ⟨B − A, D − C⟩ = 0.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.6,
+        "y": 1,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          8
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2,
+        "y": 2.3,
+        "labelOffset": [
+          13,
+          -8
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2,
+        "y": 1,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion"
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 13
+      }
+    ]
+  },
+  "Construct::Construct.Line.angle_eq_90_of_perp": {
+    "caption": "L₁ ⊥ L₂ meeting at O with A ∈ L₁, B ∈ L₂ ⊢ ∠AOB = 90°.",
+    "points": {
+      "O": {
+        "x": 1.4,
+        "y": 0.6,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 3.6,
+        "y": 0.6,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.4,
+        "y": 2.3,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "given",
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 14
+      }
+    ]
+  },
+  "Construct::Construct.Line.perp_of_angle_eq_90": {
+    "caption": "∠AOB = 90° at O ∈ L₁ ∩ L₂ (blue) ⊢ L₁.Perp L₂ (emerald).",
+    "points": {
+      "O": {
+        "x": 1.4,
+        "y": 0.6,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 3.6,
+        "y": 0.6,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.4,
+        "y": 2.3,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "role": "conclusion",
+        "label": "L₁"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "given",
+        "rightAngle": true,
+        "radius": 14
+      }
+    ]
+  },
+  "Construct::Construct.Line.not_parallel_of_perp": {
+    "caption": "L₁.Perp L₂ ⊢ ¬ L₁.Parallel L₂.",
+    "points": {
+      "O": {
+        "x": 1.8,
+        "y": 1,
+        "hidden": true
+      },
+      "A": {
+        "x": 3.6,
+        "y": 1,
+        "hidden": true
+      },
+      "B": {
+        "x": 1.8,
+        "y": 2.3,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "O",
+        "p2": "B",
+        "role": "given",
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "given",
+        "rightAngle": true,
+        "radius": 13
+      }
+    ],
+    "labels": [
+      {
+        "x": 3,
+        "y": 1.9,
+        "text": "L₁ ∦ L₂",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Construct::Construct.Line.parallel_of_perp_perp": {
+    "caption": "L₁ ⊥ L₃ & L₂ ⊥ L₃ (blue) ⊢ L₁ ∥ L₂ (emerald).",
+    "points": {
+      "O1": {
+        "x": 1.1,
+        "y": 0.4,
+        "hidden": true
+      },
+      "O2": {
+        "x": 3.1,
+        "y": 0.4,
+        "hidden": true
+      },
+      "T1": {
+        "x": 1.1,
+        "y": 2.3,
+        "hidden": true
+      },
+      "T2": {
+        "x": 3.1,
+        "y": 2.3,
+        "hidden": true
+      }
+    },
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "given",
+        "label": "L₃"
+      },
+      {
+        "p1": "O1",
+        "p2": "T1",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₁"
+      },
+      {
+        "p1": "O2",
+        "p2": "T2",
+        "role": "conclusion",
+        "parallelMarks": 1,
+        "label": "L₂"
+      }
+    ],
+    "angles": [
+      {
+        "a": "O2",
+        "vertex": "O1",
+        "c": "T1",
+        "role": "given",
+        "rightAngle": true,
+        "radius": 11
+      },
+      {
+        "a": "O1",
+        "vertex": "O2",
+        "c": "T2",
+        "role": "given",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.Tangent": {
+    "caption": "Tangent L C P: P is the unique intersection of line L and circle C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "base"
+      },
+      "P": {
+        "x": 0,
+        "y": 1.4,
+        "labelOffset": [
+          12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "T": {
+        "x": 2,
+        "y": 1.4,
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "T",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.tangent_iff_perp": {
+    "caption": "Tangent L C P ↔ P ∈ L ∧ P ∈ C ∧ L ⊥ (O—P) (tangent perpendicular to radius).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          10
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0,
+        "y": 1.4,
+        "labelOffset": [
+          12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "T": {
+        "x": 2,
+        "y": 1.4,
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "T",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "O",
+        "vertex": "P",
+        "c": "T",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 12
+      }
+    ]
+  },
+  "Construct::Construct.exists_unique_inter_line_line": {
+    "caption": "¬ L₁.Parallel L₂ ⊢ ∃! P ∈ L₁ ∩ L₂.",
+    "points": {
+      "a1": {
+        "x": 0.2,
+        "y": 0.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.3,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.9,
+        "y": 0.2,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "label": "P",
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "given",
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.exists_inter_line_circle_of_lt": {
+    "caption": "A ∈ L strictly inside C ⊢ ∃ P ≠ Q ∈ L ∩ C with Sbtw P A Q.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "hidden": true
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": -1.35,
+        "y": 0.654,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": 0.15,
+        "y": 0.654,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "Q",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "P",
+        "mid": "A",
+        "to": "Q",
+        "role": "conclusion",
+        "offset": -26,
+        "label": "P–A–Q"
+      }
+    ]
+  },
+  "Construct::Construct.exists_other_inter_line_circle": {
+    "caption": "Non-tangent L through A ∈ C meets C at unique second point B ≠ A.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "A": {
+        "x": -1.2,
+        "y": 0.9,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.exists_diam_opposite": {
+    "caption": "A ∈ C ⊢ unique diametrically opposite point B ∈ (C.center—A) ∩ C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "C.center",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.38,
+        "y": -0.58,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.38,
+        "y": 0.58,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "O",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "Construct::Construct.exists_inter_circle_circle": {
+    "caption": "|r₁−r₂| < d < r₁+r₂ ⊢ ∃ E ≠ F ∈ C₁ ∩ C₂ on opposite sides of O₁O₂.",
+    "points": {
+      "O1": {
+        "x": -0.9,
+        "y": 0,
+        "label": "O₁",
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "label": "O₂",
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.137,
+        "label": "E",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.137,
+        "label": "F",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "E",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "E",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.exists_other_inter_circle_circle": {
+    "caption": "P ∈ C₁ ∩ C₂ off center-line O₁O₂ ⊢ reflection Q ≠ P ∈ C₁ ∩ C₂.",
+    "points": {
+      "O1": {
+        "x": -0.9,
+        "y": 0,
+        "label": "O₁",
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "label": "O₂",
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.137,
+        "label": "P",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.137,
+        "label": "Q",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "E",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "E",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.exists_inter_circle_symm": {
+    "caption": "A ≠ B ⊢ ⊙ A B and ⊙ B A intersect at E ≠ F on opposite sides of AB.",
+    "points": {
+      "O1": {
+        "x": -1,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 1,
+        "y": 0,
+        "label": "B",
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.732,
+        "label": "E",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.732,
+        "label": "F",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "O2",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "O1",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.IsPerpBisector": {
+    "caption": "IsPerpBisector L A B: locus of points P with dist P A = dist P B.",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": true,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "P",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": true,
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "E",
+        "to": "A",
+        "role": "conclusion",
+        "ticks": 2,
+        "dashed": true
+      },
+      {
+        "from": "E",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 2,
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.isPerpBisector_line_of_perpBisects": {
+    "caption": "PerpBisects E F A B ⊢ IsPerpBisector (E—F) A B.",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": true,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "E",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "E—F"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.IsPerpBisector.perp": {
+    "caption": "IsPerpBisector L A B ⊢ L.Perp (A—B).",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": true,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "E",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.IsPerpBisector.midpoint_mem": {
+    "caption": "Midpoint (A + B) / 2 lies on the perpendicular bisector L of AB.",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "M",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "E",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.IsPerpBisector.eq_midpoint_of_inter": {
+    "caption": "M ∈ L ∩ (A—B) ⊢ M = midpoint A B ∧ dist A M = dist M B ∧ Sbtw A M B.",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "M",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "E",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.interLL": {
+    "caption": "interLL L₁ L₂: constructive intersection point of non-parallel lines L₁, L₂.",
+    "points": {
+      "a1": {
+        "x": 0.2,
+        "y": 0.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.3,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.9,
+        "y": 0.2,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "label": "interLL",
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "given",
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.interLL_mem_left": {
+    "caption": "¬ L₁ ∥ L₂ ⊢ interLL L₁ L₂ ∈ L₁.",
+    "points": {
+      "a1": {
+        "x": 0.2,
+        "y": 0.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.3,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.9,
+        "y": 0.2,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "label": "interLL",
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "conclusion",
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "given",
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.interLL_mem_right": {
+    "caption": "¬ L₁ ∥ L₂ ⊢ interLL L₁ L₂ ∈ L₂.",
+    "points": {
+      "a1": {
+        "x": 0.2,
+        "y": 0.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.3,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.9,
+        "y": 0.2,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "label": "interLL",
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "conclusion",
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.interLL_eq_of_mem": {
+    "caption": "¬ L₁ ∥ L₂ & P ∈ L₁ ∩ L₂ ⊢ interLL L₁ L₂ = P.",
+    "points": {
+      "a1": {
+        "x": 0.2,
+        "y": 0.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.3,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.9,
+        "y": 0.2,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "label": "P = interLL",
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "given",
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.interLL_comm": {
+    "caption": "interLL L₁ L₂ = interLL L₂ L₁.",
+    "points": {
+      "a1": {
+        "x": 0.2,
+        "y": 0.2,
+        "hidden": true
+      },
+      "a2": {
+        "x": 4,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b1": {
+        "x": 0.3,
+        "y": 2.2,
+        "hidden": true
+      },
+      "b2": {
+        "x": 3.9,
+        "y": 0.2,
+        "hidden": true
+      },
+      "P": {
+        "x": 2.1,
+        "y": 1.2,
+        "label": "L₁∩L₂ = L₂∩L₁",
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "a1",
+        "p2": "a2",
+        "role": "given",
+        "label": "L₁"
+      },
+      {
+        "p1": "b1",
+        "p2": "b2",
+        "role": "given",
+        "label": "L₂"
+      }
+    ]
+  },
+  "Construct::Construct.interLC": {
+    "caption": "interLC L C: constructive pair (P, Q) of line–circle intersections.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "hidden": true
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": -1.35,
+        "y": 0.654,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          12,
+          -12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "Q",
+        "role": "given",
+        "label": "L"
+      }
+    ]
+  },
+  "Construct::Construct.interLC_spec": {
+    "caption": "interLC_spec: (P, Q) = interLC L C satisfies P ≠ Q, P, Q ∈ L ∩ C, Sbtw P A Q.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "hidden": true
+      },
+      "R": {
+        "x": 1.5,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": -1.35,
+        "y": 0.654,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          12,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": 0.15,
+        "y": 0.654,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "R",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "Q",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "P",
+        "mid": "A",
+        "to": "Q",
+        "role": "conclusion",
+        "offset": -26,
+        "label": "P–A–Q"
+      }
+    ]
+  },
+  "Construct::Construct.otherInterLC": {
+    "caption": "otherInterLC L C A: constructive second intersection B ≠ A of secant L with C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "A": {
+        "x": -1.2,
+        "y": 0.9,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.otherInterLC_spec": {
+    "caption": "otherInterLC_spec: B = otherInterLC L C A satisfies B ≠ A ∧ B ∈ L ∩ C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "A": {
+        "x": -1.2,
+        "y": 0.9,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.otherInterLC_eq_of_mem": {
+    "caption": "Uniqueness: B ≠ A ∈ L ∩ C ⊢ otherInterLC L C A = B.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "A": {
+        "x": -1.2,
+        "y": 0.9,
+        "labelOffset": [
+          -13,
+          -10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.35,
+        "y": 0.654,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given",
+        "label": "L"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.diamOpposite": {
+    "caption": "diamOpposite C A: constructive diametrically opposite point of A on C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "C.center",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.38,
+        "y": -0.58,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.38,
+        "y": 0.58,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "O",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "Construct::Construct.diamOpposite_spec": {
+    "caption": "diamOpposite_spec: B = diamOpposite C A satisfies B ≠ A, B ∈ C, Sbtw A O B.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "C.center",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.38,
+        "y": -0.58,
+        "labelOffset": [
+          -13,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.38,
+        "y": 0.58,
+        "labelOffset": [
+          13,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "O",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "Construct::Construct.interCC": {
+    "caption": "interCC C₁ C₂: constructive pair (E, F) of circle–circle intersections.",
+    "points": {
+      "O1": {
+        "x": -0.9,
+        "y": 0,
+        "label": "O₁",
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "label": "O₂",
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.137,
+        "label": "E",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.137,
+        "label": "F",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "E",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "E",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.interCC_spec": {
+    "caption": "interCC_spec: (E, F) = interCC C₁ C₂ satisfies E ≠ F, E, F ∈ C₁ ∩ C₂, DiffSide E F O₁ O₂.",
+    "points": {
+      "O1": {
+        "x": -0.9,
+        "y": 0,
+        "label": "O₁",
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "label": "O₂",
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.137,
+        "label": "E",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.137,
+        "label": "F",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "E",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "E",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.interCC_symm_spec": {
+    "caption": "interCC_symm_spec: (E, F) = interCC (⊙ A B) (⊙ B A) with DiffSide E F A B.",
+    "points": {
+      "O1": {
+        "x": -1,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 1,
+        "y": 0,
+        "label": "B",
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.732,
+        "label": "E",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.732,
+        "label": "F",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "O2",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "O1",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.otherInterCC": {
+    "caption": "otherInterCC C₁ C₂ P: constructive second intersection Q ≠ P of C₁ and C₂.",
+    "points": {
+      "O1": {
+        "x": -0.9,
+        "y": 0,
+        "label": "O₁",
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "label": "O₂",
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.137,
+        "label": "P",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.137,
+        "label": "Q",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "E",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "E",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.otherInterCC_spec": {
+    "caption": "otherInterCC_spec: Q = otherInterCC C₁ C₂ P satisfies Q ≠ P, Q ∈ C₁ ∩ C₂, DiffSide P Q O₁ O₂.",
+    "points": {
+      "O1": {
+        "x": -0.9,
+        "y": 0,
+        "label": "O₁",
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "label": "O₂",
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.137,
+        "label": "P",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.137,
+        "label": "Q",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "E",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "E",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Construct::Construct.perpBisector": {
+    "caption": "Euclidea L-tool: perpBisector A B built from ⊙ A B and ⊙ B A.",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": true,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "E",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "A",
+        "through": "B",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "center": "B",
+        "through": "A",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "perpBisector"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
+    ]
+  },
+  "Construct::Construct.isPerpBisector_perpBisector": {
+    "caption": "A ≠ B ⊢ IsPerpBisector (perpBisector A B) A B.",
+    "points": {
+      "A": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          13,
+          12
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": 0,
+        "label": "M",
+        "labelOffset": [
+          12,
+          13
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0,
+        "y": 1.65,
+        "label": "E",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 0,
+        "y": -1.65,
+        "label": "F",
+        "labelOffset": [
+          12,
+          10
+        ],
+        "hidden": false,
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "A",
+        "through": "B",
+        "role": "given",
+        "dashed": true
+      },
+      {
+        "center": "B",
+        "through": "A",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "lines": [
+      {
+        "p1": "E",
+        "p2": "F",
+        "role": "conclusion",
+        "label": "perpBisector"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "E",
+        "vertex": "M",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 11
+      }
     ]
   }
 }

@@ -5,6 +5,11 @@ export interface PaginationProps {
   totalPages: number;
   totalItems: number;
   pageSize: number;
+  scopeLabel?: string;
+  showAllDiagrams?: boolean;
+  onToggleShowAllDiagrams?: () => void;
+  diagramSize?: number;
+  onDiagramSizeChange?: (size: number) => void;
   onPageChange: (page: number) => void;
   onPageSizeChange?: (size: number) => void;
   compact?: boolean;
@@ -32,6 +37,11 @@ export const Pagination: React.FC<PaginationProps> = ({
   totalPages,
   totalItems,
   pageSize,
+  scopeLabel,
+  showAllDiagrams,
+  onToggleShowAllDiagrams,
+  diagramSize,
+  onDiagramSizeChange,
   onPageChange,
   onPageSizeChange,
   compact = false,
@@ -49,7 +59,14 @@ export const Pagination: React.FC<PaginationProps> = ({
     >
       <div className="pagination-info">
         <span>
-          Showing <strong>{startIdx}–{endIdx}</strong> of <strong>{totalItems}</strong>
+          Showing <strong>{startIdx}–{endIdx}</strong> of <strong>{totalItems}</strong>{' '}
+          {totalItems === 1 ? 'item' : 'items'}
+          {scopeLabel ? (
+            <>
+              {' '}
+              of <strong>{scopeLabel}</strong>
+            </>
+          ) : null}
         </span>
 
         {onPageSizeChange && (
@@ -66,6 +83,34 @@ export const Pagination: React.FC<PaginationProps> = ({
                 </option>
               ))}
             </select>
+          </label>
+        )}
+
+        {onToggleShowAllDiagrams && (
+          <button
+            type="button"
+            className={`show-diagrams-btn ${showAllDiagrams ? 'show-diagrams-btn-active' : ''}`}
+            onClick={onToggleShowAllDiagrams}
+            aria-pressed={Boolean(showAllDiagrams)}
+            title="Show or hide SVG diagrams inline on all rows"
+          >
+            {showAllDiagrams ? 'Hide all diagrams' : 'Show all diagrams'}
+          </button>
+        )}
+
+        {onDiagramSizeChange && diagramSize !== undefined && (
+          <label className="diagram-size-control" title="Adjust SVG diagram display width">
+            <span>Size:</span>
+            <input
+              type="range"
+              min={160}
+              max={520}
+              step={10}
+              value={diagramSize}
+              onChange={(e) => onDiagramSizeChange(Number(e.target.value))}
+              aria-label="Diagram display size"
+            />
+            <span className="diagram-size-val">{diagramSize}px</span>
           </label>
         )}
       </div>

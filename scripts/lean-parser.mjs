@@ -158,9 +158,49 @@ export function splitTopLevel(text, delimiter) {
 }
 
 /**
- * Extract top-level binder groups (`{...}`, `(...)`, `[...]`) appearing before the
- * top-level `:` return type separator.
+ * Split a Lean return type into leading top-level implication premises and final conclusion,
+ * stopping before quantifiers (`∀`, `∃`), conjunctions (`∧`), or biconditionals (`↔`) so
+ * arrows inside `P ↔ ∀ x, ... → ...` or `A ∧ ∀ E, E ∈ L → ...` are never torn apart.
  */
+function splitImplicationChain(text) {
+  const parts = [];
+  let paren = 0;
+  let brace = 0;
+  let bracket = 0;
+  let inString = false;
+  let start = 0;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (ch === '\\') i++;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      continue;
+    }
+    if (ch === '(') paren++;
+    else if (ch === ')') paren = Math.max(0, paren - 1);
+    else if (ch === '{') brace++;
+    else if (ch === '}') brace = Math.max(0, brace - 1);
+    else if (ch === '[') bracket++;
+    else if (ch === ']') bracket = Math.max(0, bracket - 1);
+    else if (paren === 0 && brace === 0 && bracket === 0) {
+      // Once we encounter a top-level quantifier, iff, or conjunction, the remainder is the conclusion
+      if (ch === '∀' || ch === '∃' || ch === '↔' || ch === '∧') {
+        break;
+      }
+      if (ch === '→') {
+        parts.push(text.slice(start, i));
+        start = i + 1;
+      }
+    }
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
 function parseBindersAndReturnType(headerRest) {
   const clean = stripComments(headerRest).trim();
   const binders = [];
@@ -626,6 +666,19 @@ export function parseLeanFile(source, fileMeta) {
           break;
         }
         if (
+          (kind === 'def' || kind === 'abbrev') &&
+          ch === '\n'
+        ) {
+          // Detect equation-compiler pattern match arms (`\n  | ...`) without `:=`
+          let k = pos + 1;
+          while (k < normalized.length && (normalized[k] === ' ' || normalized[k] === '\t')) k++;
+          if (k > pos + 1 && normalized[k] === '|') {
+            terminator = '|';
+            termOffset = pos;
+            break;
+          }
+        }
+        if (
           kind === 'structure' &&
           normalized.startsWith('where', pos) &&
           (pos === 0 || /\s/.test(normalized[pos - 1])) &&
@@ -661,7 +714,7 @@ export function parseLeanFile(source, fileMeta) {
     let defBody = null;
 
     if (kind === 'theorem' || kind === 'lemma') {
-      const arrowParts = splitTopLevel(returnType, '→')
+      const arrowParts = splitImplicationChain(returnType)
         .map(compactSingleLine)
         .filter(Boolean);
       if (arrowParts.length > 1) {
@@ -692,6 +745,20 @@ export function parseLeanFile(source, fileMeta) {
       }
       defBody = fields.join('\n');
       conclusion = compactSingleLine(fields.join(' ; ')) || compactSingleLine(returnType);
+    } else if ((kind === 'def' || kind === 'abbrev') && terminator === '|') {
+      // Collect equation-compiler pattern-matching arms (`  | ... => ...`)
+      const startLine = offsetToLine(termOffset); // 1-indexed line of header end -> 0-indexed next line
+      const armLines = [];
+      let aLine = startLine;
+      while (aLine < lines.length && armLines.length < 10) {
+        const al = lines[aLine];
+        if (!al.trim()) break;
+        if (!/^\s+/.test(al)) break;
+        armLines.push(al);
+        aLine++;
+      }
+      defBody = armLines.join('\n');
+      conclusion = compactSingleLine(armLines.join(' ')) || compactSingleLine(returnType);
     } else if ((kind === 'def' || kind === 'abbrev') && terminator === ':=') {
       // Collect short definition body (up to first blank line or next top-level line, max 10 lines)
       const afterAssign = normalized.slice(termOffset + 2);
@@ -721,6 +788,8 @@ export function parseLeanFile(source, fileMeta) {
     let statement = `${prefixParts.join(' ')}${headerRest}`.trimEnd();
     if (kind === 'structure' && defBody) {
       statement = `${statement} where\n${defBody}`;
+    } else if ((kind === 'def' || kind === 'abbrev') && terminator === '|' && defBody) {
+      statement = `${statement}\n${defBody}`;
     } else if ((kind === 'def' || kind === 'abbrev') && defBody) {
       const multiline = defBody.includes('\n');
       statement = multiline ? `${statement} :=\n  ${defBody.replace(/\n/g, '\n')}` : `${statement} := ${defBody}`;

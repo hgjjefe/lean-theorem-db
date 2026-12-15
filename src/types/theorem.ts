@@ -28,6 +28,7 @@ export interface TheoremEntry {
 export interface FileSummary {
   id: string;
   label: string;
+  group?: string;
   relPath: string;
   absPath: string;
   totalCount: number;

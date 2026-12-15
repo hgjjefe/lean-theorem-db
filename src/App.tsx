@@ -33,6 +33,7 @@ function getInitialTheme(): ThemeMode {
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeTab, setActiveTab] = useState<ActiveTab>('All');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState<SearchQuery>({
     mode: 'all',
     text: '',
@@ -45,6 +46,9 @@ export const App: React.FC = () => {
   const [showPrivate, setShowPrivate] = useState(false);
   const [diagramRulesOnly, setDiagramRulesOnly] = useState(false);
   const [hasDiagramOnly, setHasDiagramOnly] = useState(false);
+  const [showAllDiagrams, setShowAllDiagrams] = useState(false);
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [diagramSize, setDiagramSize] = useState(300);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);
   const [modalTarget, setModalTarget] = useState<{
@@ -64,14 +68,15 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
-  // Press `/` anywhere outside inputs to jump straight into the search bar
+  // Press `/` anywhere outside inputs to open and focus the search bar
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       e.preventDefault();
-      searchInputRef.current?.focus();
+      setSearchOpen(true);
+      window.setTimeout(() => searchInputRef.current?.focus(), 0);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -92,14 +97,19 @@ export const App: React.FC = () => {
     return searchTheorems(basePool, query);
   }, [basePool, query]);
 
-  // Step 3: Compute live count badges for All, Definitions, and each file tab
+  // Step 3: Compute live count badges for All, Definitions, each file tab, and each group tab
   const tabCounts = useMemo(() => {
+    const fileGroupMap = new Map<string, string>();
     const counts: Record<string, number> = {
       All: searchedPool.length,
       Definitions: 0,
     };
     for (const f of theoremIndex.files) {
       counts[f.id] = 0;
+      if (f.group) {
+        fileGroupMap.set(f.id, f.group);
+        counts[`group:${f.group}`] = 0;
+      }
     }
     for (const match of searchedPool) {
       const e = match.entry;
@@ -107,6 +117,10 @@ export const App: React.FC = () => {
         counts.Definitions += 1;
       }
       counts[e.fileId] = (counts[e.fileId] ?? 0) + 1;
+      const grp = fileGroupMap.get(e.fileId);
+      if (grp) {
+        counts[`group:${grp}`] = (counts[`group:${grp}`] ?? 0) + 1;
+      }
     }
     return counts;
   }, [searchedPool]);
@@ -116,6 +130,13 @@ export const App: React.FC = () => {
     if (activeTab === 'All') return searchedPool;
     if (activeTab === 'Definitions') {
       return searchedPool.filter((m) => isDefinitionKind(m.entry.kind));
+    }
+    if (activeTab.startsWith('group:')) {
+      const grpName = activeTab.slice('group:'.length);
+      const groupFileIds = new Set(
+        theoremIndex.files.filter((f) => f.group === grpName).map((f) => f.id)
+      );
+      return searchedPool.filter((m) => groupFileIds.has(m.entry.fileId));
     }
     return searchedPool.filter((m) => m.entry.fileId === activeTab);
   }, [searchedPool, activeTab]);
@@ -148,11 +169,42 @@ export const App: React.FC = () => {
   );
   const totalPrivate = theoremIndex.theorems.length - totalPublic;
 
+  const hasSearchQuery = Boolean(
+    query.text.trim() || query.premiseText.trim() || query.conclusionText.trim()
+  );
+
   const hasActiveFilters =
-    showPrivate ||
-    diagramRulesOnly ||
-    hasDiagramOnly ||
-    Boolean(query.text.trim() || query.premiseText.trim() || query.conclusionText.trim());
+    showPrivate || diagramRulesOnly || hasDiagramOnly || hasSearchQuery;
+
+  const handleToggleShowAllDiagrams = () => {
+    setShowAllDiagrams((prev) => {
+      if (prev) {
+        // When hiding all diagrams, also collapse any rows expanded manually
+        setExpandedIds(new Set());
+        return false;
+      }
+      return true;
+    });
+  };
+
+  const handleToggleExpand = (id: string) => {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleToggleSearch = () => {
+    setSearchOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        window.setTimeout(() => searchInputRef.current?.focus(), 0);
+      }
+      return next;
+    });
+  };
 
   const resetAll = () => {
     setQuery({ mode: 'all', text: '', premiseText: '', conclusionText: '' });
@@ -161,6 +213,13 @@ export const App: React.FC = () => {
     setHasDiagramOnly(false);
     setActiveTab('All');
   };
+
+  const activeScopeLabel =
+    activeTab === 'All'
+      ? undefined
+      : activeTab.startsWith('group:')
+        ? activeTab.slice('group:'.length)
+        : activeTab;
 
   return (
     <div className="app-shell">
@@ -221,10 +280,25 @@ export const App: React.FC = () => {
           counts={tabCounts}
         />
 
-        <SearchBar query={query} onChange={setQuery} inputRef={searchInputRef} />
-
         <div className="filter-toolbar" ref={listTopRef}>
           <div className="toggle-group">
+            <button
+              type="button"
+              className={`search-toggle-btn ${searchOpen ? 'search-toggle-open' : ''} ${
+                hasSearchQuery ? 'search-toggle-has-query' : ''
+              }`}
+              onClick={handleToggleSearch}
+              aria-expanded={searchOpen}
+              title="Toggle search panel (shortcut: /)"
+            >
+              <span aria-hidden="true">⌕</span>
+              <span>Search</span>
+              {hasSearchQuery && <span className="search-active-dot" aria-label="Search active" />}
+              <span className="search-toggle-caret" aria-hidden="true">
+                {searchOpen ? '▾' : '▸'}
+              </span>
+            </button>
+
             <label className="toggle-pill">
               <input
                 type="checkbox"
@@ -280,19 +354,18 @@ export const App: React.FC = () => {
             </label>
           </div>
 
-          <div className="result-meta">
-            <span>
-              Showing <strong>{visibleMatches.length}</strong>{' '}
-              {visibleMatches.length === 1 ? 'item' : 'items'}
-              {activeTab !== 'All' ? ` in ${activeTab}` : ''}
-            </span>
-            {hasActiveFilters && (
+          {hasActiveFilters && (
+            <div className="result-meta">
               <button type="button" className="reset-link" onClick={resetAll}>
                 Reset filters
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
+
+        {searchOpen && (
+          <SearchBar query={query} onChange={setQuery} inputRef={searchInputRef} />
+        )}
 
         {visibleMatches.length === 0 ? (
           <div className="empty-state">
@@ -312,12 +385,21 @@ export const App: React.FC = () => {
               totalPages={totalPages}
               totalItems={visibleMatches.length}
               pageSize={pageSize}
+              scopeLabel={activeScopeLabel}
+              showAllDiagrams={showAllDiagrams}
+              onToggleShowAllDiagrams={handleToggleShowAllDiagrams}
+              diagramSize={diagramSize}
+              onDiagramSizeChange={setDiagramSize}
               onPageChange={(p) => handlePageChange(p, false)}
               onPageSizeChange={setPageSize}
               compact
             />
 
-            <section className="theorem-list" aria-label="Theorem list">
+            <section
+              className="theorem-list"
+              aria-label="Theorem list"
+              style={{ '--diagram-width': `${diagramSize}px` } as React.CSSProperties}
+            >
               {pagedMatches.map(({ entry, matchedFields }, idx) => {
                 const rowNumber =
                   pageSize === 0 ? idx + 1 : (currentPage - 1) * pageSize + idx + 1;
@@ -328,9 +410,12 @@ export const App: React.FC = () => {
                     entry={entry}
                     diagram={getDiagramForTheorem(entry.id)}
                     matchedFields={matchedFields}
+                    expanded={expandedIds.has(entry.id)}
+                    onToggleExpand={() => handleToggleExpand(entry.id)}
                     showNameHeader={showNameHeader}
                     showPremiseConclusion={showPremiseConclusion}
                     showFileLine={showFileLine}
+                    showDiagramInline={showAllDiagrams}
                     onExpandDiagram={(e, d) => setModalTarget({ entry: e, diagram: d })}
                   />
                 );
@@ -342,6 +427,7 @@ export const App: React.FC = () => {
               totalPages={totalPages}
               totalItems={visibleMatches.length}
               pageSize={pageSize}
+              scopeLabel={activeScopeLabel}
               onPageChange={(p) => handlePageChange(p, true)}
               onPageSizeChange={setPageSize}
             />

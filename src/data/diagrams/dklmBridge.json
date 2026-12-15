@@ -1,0 +1,2434 @@
+{
+  "WhatIfTest.DKLMBridge::mirror_invol": {
+    "caption": "mirror O (mirror O X) = X (180° reflection is an involution).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 1.631,
+        "y": 0.761,
+        "label": "X",
+        "labelOffset": [
+          13,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "MX": {
+        "x": -1.631,
+        "y": -0.761,
+        "label": "mirror O X",
+        "labelOffset": [
+          -14,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "X",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "MX",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "through": "X",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::mirror_sbtw_of_ne": {
+    "caption": "X ≠ O ⊢ Sbtw X O (mirror O X).",
+    "points": {
+      "X": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "MX": {
+        "x": 4,
+        "y": 0,
+        "label": "mirror O X",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "X",
+        "to": "O",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "MX",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "X",
+        "mid": "O",
+        "to": "MX",
+        "role": "conclusion",
+        "offset": -26,
+        "label": "X–O–mirror(X)"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::exists_rayPoint": {
+    "caption": "P ≠ O ⊢ ∃ θ, r > 0 with P = rayPoint O θ r.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 2.2,
+        "y": 0,
+        "hidden": true
+      },
+      "P": {
+        "x": 1.532,
+        "y": 1.286,
+        "label": "P",
+        "labelOffset": [
+          11,
+          -9
+        ],
+        "role": "given"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "X",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true,
+        "label": "r > 0"
+      }
+    ],
+    "angles": [
+      {
+        "a": "X",
+        "vertex": "O",
+        "c": "P",
+        "role": "conclusion",
+        "radius": 26,
+        "label": "θ"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRaysCCW.mem_ne_origin": {
+    "caption": "OrderedRaysCCW O ps & P ∈ ps ⊢ P ≠ O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.434,
+        "y": 1.004,
+        "label": "P",
+        "labelOffset": [
+          11,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -1.028,
+        "y": 1.226,
+        "label": "·",
+        "labelOffset": [
+          -9,
+          -11
+        ],
+        "role": "aux"
+      },
+      "R": {
+        "x": -0.676,
+        "y": -1.45,
+        "label": "·",
+        "labelOffset": [
+          -6,
+          13
+        ],
+        "role": "aux"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true,
+        "label": "P ≠ O"
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.mem_ne_origin": {
+    "caption": "OrderedRays O ps & P ∈ ps ⊢ P ≠ O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.301,
+        "y": 1.171,
+        "label": "P",
+        "labelOffset": [
+          10,
+          -9
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -1.311,
+        "y": 0.918,
+        "label": "·",
+        "labelOffset": [
+          -11,
+          -8
+        ],
+        "role": "aux"
+      },
+      "R": {
+        "x": -0.139,
+        "y": -1.594,
+        "label": "·",
+        "labelOffset": [
+          -1,
+          14
+        ],
+        "role": "aux"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true,
+        "label": "P ≠ O"
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRaysCCW.not_reverse_triple": {
+    "caption": "Orientation uniqueness: [A, B, C] and [C, B, A] cannot both be CCW around O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.642,
+        "y": 0.44,
+        "label": "A",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": -1.093,
+        "y": 1.302,
+        "label": "B",
+        "labelOffset": [
+          -9,
+          -11
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -0.44,
+        "y": -1.642,
+        "label": "C",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "radius": 0.85,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.45,
+        "y": -1.3,
+        "text": "↺ ∧ ↻ → ⊥",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom": {
+    "caption": "SameRayFrom O P Q ↔ P ≠ O ∧ ∃ k > 0, Q − O = k · (P − O).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.9,
+        "y": 0.9,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3.6,
+        "y": 1.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.ne_left": {
+    "caption": "SameRayFrom O P Q ⊢ P ≠ O.",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 2,
+        "y": 0.95,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3.7,
+        "y": 1.65,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "label": "P ≠ O"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.ne_right": {
+    "caption": "SameRayFrom O P Q ⊢ Q ≠ O.",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 2,
+        "y": 0.95,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3.7,
+        "y": 1.65,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "label": "Q ≠ O"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.refl": {
+    "caption": "P ≠ O ⊢ SameRayFrom O P P.",
+    "points": {
+      "O": {
+        "x": 0.3,
+        "y": 0.3,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.2,
+        "y": 1.4,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "P",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.symm": {
+    "caption": "SameRayFrom O P Q ⊢ SameRayFrom O Q P.",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.9,
+        "y": 0.9,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3.6,
+        "y": 1.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "conclusion"
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.7,
+        "y": 0.7,
+        "text": "P ↔ Q",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.trans": {
+    "caption": "SameRayFrom O P Q & SameRayFrom O Q R ⊢ SameRayFrom O P R.",
+    "points": {
+      "O": {
+        "x": 0.1,
+        "y": 0.2,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.4,
+        "y": 0.7,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 2.6,
+        "y": 1.15,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 3.9,
+        "y": 1.65,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "R",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.of_sbtw_right": {
+    "caption": "Sbtw O P Q (blue) ⊢ SameRayFrom O P Q (emerald).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3.9,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "conclusion"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "O",
+        "mid": "P",
+        "to": "Q",
+        "role": "given",
+        "offset": -26,
+        "label": "O–P–Q"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.of_sbtw_left": {
+    "caption": "Sbtw O Q P (blue) ⊢ SameRayFrom O P Q (emerald).",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 3.9,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "P",
+        "role": "conclusion"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "O",
+        "mid": "Q",
+        "to": "P",
+        "role": "given",
+        "offset": -26,
+        "label": "O–Q–P"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.of_orderedOnLine_sublist": {
+    "caption": "OrderedOnLine ps & [O, P, Q].Sublist ps ⊢ SameRayFrom O P Q.",
+    "points": {
+      "P0": {
+        "x": 0,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "O": {
+        "x": 0.9,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 2.3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3.7,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P0",
+        "p2": "Q",
+        "role": "given"
+      }
+    ],
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.of_orderedOnLine_sublist_rev": {
+    "caption": "OrderedOnLine ps & [Q, P, O].Sublist ps ⊢ SameRayFrom O P Q.",
+    "points": {
+      "Q": {
+        "x": 0.3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.8,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "O": {
+        "x": 3.3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P3": {
+        "x": 4.3,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      }
+    },
+    "lines": [
+      {
+        "p1": "Q",
+        "p2": "P3",
+        "role": "given"
+      }
+    ],
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.angle_eq": {
+    "caption": "SameRayFrom O A A′ & SameRayFrom O B B′ ⊢ ∠AOB = ∠A′OB′.",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -13,
+          11
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Ap": {
+        "x": 3.8,
+        "y": 0.2,
+        "label": "A′",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 1.5,
+        "y": 1.45,
+        "labelOffset": [
+          -13,
+          -8
+        ],
+        "role": "given"
+      },
+      "Bp": {
+        "x": 2.8,
+        "y": 2.6,
+        "label": "B′",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "rays": [
+      {
+        "from": "O",
+        "through": "Ap",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "through": "Bp",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "given",
+        "radius": 22,
+        "label": "θ"
+      },
+      {
+        "a": "Ap",
+        "vertex": "O",
+        "c": "Bp",
+        "role": "conclusion",
+        "radius": 33,
+        "label": "θ"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.sameSide_pts": {
+    "caption": "SameRayFrom O P Q & NonCollinear O A P ⊢ SameSide P Q O A.",
+    "points": {
+      "O": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 3.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.9,
+        "y": 1.25,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 3.1,
+        "y": 2.05,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "rays": [
+      {
+        "from": "O",
+        "through": "Q",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.sameSide_line": {
+    "caption": "SameRayFrom O A A′ & SameSide P Q O A ⊢ SameSide P Q O A′.",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 2.1,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Ap": {
+        "x": 4,
+        "y": 0.2,
+        "label": "A′",
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.2,
+        "y": 1.8,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 3,
+        "y": 1.7,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "Ap",
+        "side": "left",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "Ap",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::SameRayFrom.diffSide_line": {
+    "caption": "SameRayFrom O A A′ & DiffSide P Q O A ⊢ DiffSide P Q O A′.",
+    "points": {
+      "O": {
+        "x": 0.2,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 2.1,
+        "y": 1.1,
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "given"
+      },
+      "Ap": {
+        "x": 4,
+        "y": 1.1,
+        "label": "A′",
+        "labelOffset": [
+          0,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "P": {
+        "x": 1.4,
+        "y": 2.2,
+        "labelOffset": [
+          -12,
+          -8
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 2.8,
+        "y": 0,
+        "labelOffset": [
+          12,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "O",
+        "p2": "Ap",
+        "side": "left",
+        "role": "given"
+      },
+      {
+        "p1": "O",
+        "p2": "Ap",
+        "side": "right",
+        "role": "conclusion"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "Ap",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRaysCCW.replace_forall₂": {
+    "caption": "Replace every point pᵢ in OrderedRaysCCW O ps by qᵢ on the same ray from O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "p1": {
+        "x": 0.987,
+        "y": 0.359,
+        "label": "p₁",
+        "labelOffset": [
+          13,
+          -5
+        ],
+        "role": "given"
+      },
+      "q1": {
+        "x": 1.738,
+        "y": 0.633,
+        "label": "q₁",
+        "labelOffset": [
+          13,
+          -5
+        ],
+        "role": "conclusion"
+      },
+      "p2": {
+        "x": -0.602,
+        "y": 0.86,
+        "label": "p₂",
+        "labelOffset": [
+          -8,
+          -11
+        ],
+        "role": "given"
+      },
+      "q2": {
+        "x": -1.061,
+        "y": 1.515,
+        "label": "q₂",
+        "labelOffset": [
+          -8,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "p3": {
+        "x": -0.359,
+        "y": -0.987,
+        "label": "p₃",
+        "labelOffset": [
+          -5,
+          13
+        ],
+        "role": "given"
+      },
+      "q3": {
+        "x": -0.633,
+        "y": -1.738,
+        "label": "q₃",
+        "labelOffset": [
+          -5,
+          13
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "q1",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "q2",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "q3",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.replace_forall₂": {
+    "caption": "Replace every point pᵢ in OrderedRays O ps by qᵢ on the same ray from O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "p1": {
+        "x": 1.014,
+        "y": 0.272,
+        "label": "p₁",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "q1": {
+        "x": 1.787,
+        "y": 0.479,
+        "label": "q₁",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "p2": {
+        "x": -0.675,
+        "y": 0.804,
+        "label": "p₂",
+        "labelOffset": [
+          -9,
+          -11
+        ],
+        "role": "given"
+      },
+      "q2": {
+        "x": -1.189,
+        "y": 1.417,
+        "label": "q₂",
+        "labelOffset": [
+          -9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "p3": {
+        "x": -0.272,
+        "y": -1.014,
+        "label": "p₃",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "given"
+      },
+      "q3": {
+        "x": -0.479,
+        "y": -1.787,
+        "label": "q₃",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "q1",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "q2",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "q3",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.replace_at": {
+    "caption": "Replace a single point P in OrderedRays O (xs ++ P :: ys) by Q on the same ray.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 1.55,
+        "y": 0.564,
+        "label": "x",
+        "labelOffset": [
+          13,
+          -5
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": -0.342,
+        "y": 0.94,
+        "label": "P",
+        "labelOffset": [
+          -5,
+          -13
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": -0.633,
+        "y": 1.738,
+        "label": "Q",
+        "labelOffset": [
+          -5,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": -0.825,
+        "y": -1.429,
+        "label": "y",
+        "labelOffset": [
+          -7,
+          12
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "X",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Y",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.replace_head": {
+    "caption": "Replace head point P in OrderedRays O (P :: ys) by Q on the same ray.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.906,
+        "y": 0.423,
+        "label": "P",
+        "labelOffset": [
+          13,
+          -6
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 1.677,
+        "y": 0.782,
+        "label": "Q",
+        "labelOffset": [
+          13,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Y1": {
+        "x": -1.167,
+        "y": 1.167,
+        "label": "y₁",
+        "labelOffset": [
+          -10,
+          -10
+        ],
+        "role": "given"
+      },
+      "Y2": {
+        "x": -0.564,
+        "y": -1.55,
+        "label": "y₂",
+        "labelOffset": [
+          -5,
+          13
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Y1",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Y2",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedOnLine.nonCollinear_of_sublist": {
+    "caption": "NonCollinear O A B transfers to NonCollinear O C D for any two points C, D on the same OrderedOnLine chain.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 2.7,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "O": {
+        "x": 2,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "O",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.85
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "D",
+        "role": "given"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedOnLine.project_to_rays": {
+    "caption": "Line-to-Ray Projection: collinear chain [P, Q, R, S] projects radially from off-line O to OrderedRays O [P, Q, R, S, mirror O P].",
+    "points": {
+      "O": {
+        "x": 2,
+        "y": 2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.3,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 1.4,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "R": {
+        "x": 2.6,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "S": {
+        "x": 3.7,
+        "y": 0.3,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Pm": {
+        "x": 3.1,
+        "y": 3.1,
+        "label": "mirror O P",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "S",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "R",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "S",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Pm",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.of_sbtw_off_line": {
+    "caption": "Sbtw A B C & NonCollinear O A C ⊢ OrderedRays O [A, B, C, mirror O A].",
+    "points": {
+      "O": {
+        "x": 1.9,
+        "y": 2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 0.3,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.9,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 3.6,
+        "y": 0.2,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "Am": {
+        "x": 2.9,
+        "y": 3.12,
+        "label": "mirror O A",
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Am",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.of_interior": {
+    "caption": "P inside ∠AOB (SameSide P B OA & P A OB) ⊢ OrderedRays O [A, P, B, mirror O A].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.047,
+        "y": 1.34,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -0.822,
+        "y": 1.545,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "Am": {
+        "x": -1.9,
+        "y": 0,
+        "label": "mirror A",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "Am",
+        "p2": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Am",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.of_sameSide_diffSide": {
+    "caption": "SameSide C D OA & DiffSide A D OC ⊢ OrderedRays O [A, C, D, mirror O A].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 0.979,
+        "y": 1.451,
+        "label": "C",
+        "labelOffset": [
+          8,
+          -12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": -1.077,
+        "y": 1.379,
+        "label": "D",
+        "labelOffset": [
+          -9,
+          -11
+        ],
+        "role": "given"
+      },
+      "Am": {
+        "x": -1.9,
+        "y": 0,
+        "label": "mirror A",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "Am",
+        "p2": "A",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O",
+        "p2": "C",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "D",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Am",
+        "role": "conclusion",
+        "arrow": true,
+        "dashed": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.interior_of_halfplane": {
+    "caption": "OrderedRays O [A, P, B, mirror O A] ⊢ SameSide P B OA ∧ SameSide P A OB (P inside ∠AOB).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.047,
+        "y": 1.34,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -0.822,
+        "y": 1.545,
+        "label": "B",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "given"
+      },
+      "Am": {
+        "x": -1.9,
+        "y": 0,
+        "label": "mirror A",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "aux"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "O",
+          "A",
+          "P",
+          "B"
+        ],
+        "role": "conclusion",
+        "opacity": 0.7
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.trichotomy_of_sameSide": {
+    "caption": "SameSide P Q OA ⊢ SameRayFrom O P Q ∨ [A, P, Q, A′] ∨ [A, Q, P, A′].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.9,
+        "y": 0,
+        "label": "A",
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.093,
+        "y": 1.302,
+        "label": "P",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": -0.901,
+        "y": 1.442,
+        "label": "Q",
+        "labelOffset": [
+          -7,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "Am": {
+        "x": -1.9,
+        "y": 0,
+        "label": "mirror A",
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "aux"
+      }
+    },
+    "halfPlanes": [
+      {
+        "p1": "Am",
+        "p2": "A",
+        "side": "left",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "Am",
+        "p2": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": 1.55,
+        "text": "same ray ∨ P<Q ∨ Q<P",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRaysCCW.insert_between": {
+    "caption": "CCW DAG merge: insert ray chain ms between consecutive rays A, B.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.642,
+        "y": 0.44,
+        "label": "A",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "m1": {
+        "x": 0.946,
+        "y": 1.352,
+        "label": "m₁",
+        "labelOffset": [
+          8,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "m2": {
+        "x": -0.144,
+        "y": 1.644,
+        "label": "m₂",
+        "labelOffset": [
+          -1,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -1.302,
+        "y": 1.093,
+        "label": "B",
+        "labelOffset": [
+          -11,
+          -9
+        ],
+        "role": "given"
+      },
+      "Y": {
+        "x": -0.427,
+        "y": -1.594,
+        "label": "y",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "m1",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "m2",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "Y",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.insert_between": {
+    "caption": "Unoriented DAG merge: shared anchor [A, B, C] aligns orientation to insert ms between A and B.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.674,
+        "y": 0.295,
+        "label": "A",
+        "labelOffset": [
+          14,
+          -2
+        ],
+        "role": "given"
+      },
+      "m1": {
+        "x": 1.016,
+        "y": 1.3,
+        "label": "m₁",
+        "labelOffset": [
+          9,
+          -11
+        ],
+        "role": "conclusion"
+      },
+      "m2": {
+        "x": -0.058,
+        "y": 1.649,
+        "label": "m₂",
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -1.263,
+        "y": 1.138,
+        "label": "B",
+        "labelOffset": [
+          -10,
+          -9
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -0.44,
+        "y": -1.642,
+        "label": "C",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "m1",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "m2",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.insert_between_head": {
+    "caption": "Insert ms right after head A (between A and B) using shared anchor [A, B, C].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.69,
+        "y": 0.453,
+        "label": "A (head)",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "m1": {
+        "x": 0.775,
+        "y": 1.457,
+        "label": "ms",
+        "labelOffset": [
+          7,
+          -12
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -1.047,
+        "y": 1.34,
+        "label": "B",
+        "labelOffset": [
+          -9,
+          -11
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -0.581,
+        "y": -1.597,
+        "label": "C",
+        "labelOffset": [
+          -5,
+          13
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "m1",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  },
+  "WhatIfTest.DKLMBridge::OrderedRays.insert_one": {
+    "caption": "Insert single ray X between consecutive A, B using shared anchor [A, B, C].",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          13
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": 1.642,
+        "y": 0.44,
+        "label": "A",
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 0.482,
+        "y": 1.682,
+        "label": "X",
+        "labelOffset": [
+          4,
+          -13
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": -1.202,
+        "y": 1.202,
+        "label": "B",
+        "labelOffset": [
+          -10,
+          -10
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -0.44,
+        "y": -1.642,
+        "label": "C",
+        "labelOffset": [
+          -4,
+          14
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "X",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ]
+  }
+}

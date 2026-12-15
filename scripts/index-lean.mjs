@@ -37,6 +37,7 @@ for (const fileSpec of config.files) {
   fileSummaries.push({
     id: fileSpec.id,
     label: fileSpec.label,
+    ...(fileSpec.group ? { group: fileSpec.group } : {}),
     relPath: fileSpec.relPath,
     absPath,
     totalCount: entries.length,

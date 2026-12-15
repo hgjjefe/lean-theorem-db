@@ -1,103 +1,2462 @@
 {
+  "TriangleCenters::nonCollinear_iff_cross2_ne_zero": {
+    "caption": "NonCollinear A B C ↔ cross2 (B − A) (C − A) ≠ 0.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.1,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "B": {
+        "x": 3.8,
+        "y": 0.1,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.6,
+        "y": 2.4,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.8
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.8,
+        "y": 0.9,
+        "text": "cross2 ≠ 0",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "TriangleCenters::pos_bary_of_inside_triangle": {
+    "caption": "P inside △ABC ⊢ ∃ α, β, γ > 0 with α+β+γ = 1 and P = αA + βB + γC.",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "P": {
+        "x": 1.85,
+        "y": 0.95,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "P",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.6
+      },
+      {
+        "vertices": [
+          "P",
+          "C",
+          "A"
+        ],
+        "role": "conclusion",
+        "opacity": 0.6
+      },
+      {
+        "vertices": [
+          "P",
+          "A",
+          "B"
+        ],
+        "role": "aux",
+        "opacity": 0.6
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "P",
+        "to": "C",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.85,
+        "y": 0.35,
+        "text": "α",
+        "role": "given"
+      },
+      {
+        "x": 2.4,
+        "y": 1.2,
+        "text": "β",
+        "role": "conclusion"
+      },
+      {
+        "x": 1.15,
+        "y": 1.2,
+        "text": "γ",
+        "role": "base"
+      }
+    ]
+  },
+  "TriangleCenters::centroid": {
+    "caption": "Direct constructor: centroid A B C = (1/3) • (A + B + C).",
+    "points": {
+      "A": {
+        "x": 1.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "G": {
+        "x": 1.766,
+        "y": 0.933,
+        "label": "centroid",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Ma": {
+        "x": 1.9,
+        "y": 0.1,
+        "hidden": true
+      },
+      "Mb": {
+        "x": 2.65,
+        "y": 1.4,
+        "hidden": true
+      },
+      "Mc": {
+        "x": 0.75,
+        "y": 1.3,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base",
+        "opacity": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Ma",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Mb",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Mc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
   "TriangleCenters::isCentroid_centroid": {
     "caption": "Centroid G = (A + B + C) / 3 lies at the intersection of the three medians.",
     "points": {
-      "A": { "x": 1.5, "y": 2.6, "labelOffset": [0, -14] },
-      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
-      "C": { "x": 3.8, "y": 0.2, "labelOffset": [13, 10] },
-      "G": { "x": 1.766, "y": 0.933, "labelOffset": [12, -10], "role": "conclusion" },
-      "Ma": { "x": 1.9, "y": 0.1, "hidden": true },
-      "Mb": { "x": 2.65, "y": 1.4, "hidden": true },
-      "Mc": { "x": 0.75, "y": 1.3, "hidden": true }
+      "A": {
+        "x": 1.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "G": {
+        "x": 1.766,
+        "y": 0.933,
+        "label": "G",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Ma": {
+        "x": 1.9,
+        "y": 0.1,
+        "hidden": true
+      },
+      "Mb": {
+        "x": 2.65,
+        "y": 1.4,
+        "hidden": true
+      },
+      "Mc": {
+        "x": 0.75,
+        "y": 1.3,
+        "hidden": true
+      }
     },
     "polygons": [
-      { "vertices": ["A", "B", "C"], "role": "base" }
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base",
+        "opacity": 1
+      }
     ],
     "segments": [
-      { "from": "A", "to": "B", "role": "given" },
-      { "from": "B", "to": "C", "role": "given" },
-      { "from": "C", "to": "A", "role": "given" },
-      { "from": "A", "to": "Ma", "role": "conclusion", "dashed": true },
-      { "from": "B", "to": "Mb", "role": "conclusion", "dashed": true },
-      { "from": "C", "to": "Mc", "role": "conclusion", "dashed": true }
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Ma",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Mb",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Mc",
+        "role": "conclusion",
+        "dashed": true
+      }
     ]
   },
-
+  "TriangleCenters::IsCentroid.eq_centroid": {
+    "caption": "IsCentroid G A B C ⊢ G = centroid A B C.",
+    "points": {
+      "A": {
+        "x": 1.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "G": {
+        "x": 1.766,
+        "y": 0.933,
+        "label": "G = (A+B+C)/3",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Ma": {
+        "x": 1.9,
+        "y": 0.1,
+        "hidden": true
+      },
+      "Mb": {
+        "x": 2.65,
+        "y": 1.4,
+        "hidden": true
+      },
+      "Mc": {
+        "x": 0.75,
+        "y": 1.3,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base",
+        "opacity": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Ma",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Mb",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Mc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "TriangleCenters::IsCentroid.unique": {
+    "caption": "Uniqueness of centroid: IsCentroid G₁ & IsCentroid G₂ ⊢ G₁ = G₂.",
+    "points": {
+      "A": {
+        "x": 1.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "G": {
+        "x": 1.766,
+        "y": 0.933,
+        "label": "G₁ = G₂",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Ma": {
+        "x": 1.9,
+        "y": 0.1,
+        "hidden": true
+      },
+      "Mb": {
+        "x": 2.65,
+        "y": 1.4,
+        "hidden": true
+      },
+      "Mc": {
+        "x": 0.75,
+        "y": 1.3,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base",
+        "opacity": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Ma",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Mb",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Mc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "TriangleCenters::exists_centroid": {
+    "caption": "NonCollinear A B C ⊢ ∃! G, IsCentroid G A B C.",
+    "points": {
+      "A": {
+        "x": 1.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "G": {
+        "x": 1.766,
+        "y": 0.933,
+        "label": "∃! G",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Ma": {
+        "x": 1.9,
+        "y": 0.1,
+        "hidden": true
+      },
+      "Mb": {
+        "x": 2.65,
+        "y": 1.4,
+        "hidden": true
+      },
+      "Mc": {
+        "x": 0.75,
+        "y": 1.3,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base",
+        "opacity": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Ma",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Mb",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Mc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "TriangleCenters::IsCentroid.inside": {
+    "caption": "IsCentroid G A B C ⊢ InsideConvexHull G {A, B, C} (centroid lies strictly inside △ABC).",
+    "points": {
+      "A": {
+        "x": 1.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0.2,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "G": {
+        "x": 1.766,
+        "y": 0.933,
+        "label": "G",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "Ma": {
+        "x": 1.9,
+        "y": 0.1,
+        "hidden": true
+      },
+      "Mb": {
+        "x": 2.65,
+        "y": 1.4,
+        "hidden": true
+      },
+      "Mc": {
+        "x": 0.75,
+        "y": 1.3,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.75
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Ma",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Mb",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Mc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ]
+  },
+  "TriangleCenters::circumcenter": {
+    "caption": "Direct constructor for the circumcenter O of △ABC.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "circumcenter",
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -0.35,
+        "y": 1.56,
+        "labelOffset": [
+          -6,
+          -13
+        ]
+      },
+      "B": {
+        "x": -1.42,
+        "y": -0.74,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.48,
+        "y": -0.6,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
   "TriangleCenters::isCircumcenter_circumcenter": {
     "caption": "Circumcenter O satisfies OA = OB = OC (center of circumcircle of △ABC).",
     "points": {
-      "O": { "x": 0.0, "y": 0.0, "labelOffset": [12, 10], "role": "conclusion" },
-      "A": { "x": -0.35, "y": 1.56, "labelOffset": [-6, -13] },
-      "B": { "x": -1.42, "y": -0.74, "labelOffset": [-14, 10] },
-      "C": { "x": 1.48, "y": -0.6, "labelOffset": [14, 10] }
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -0.35,
+        "y": 1.56,
+        "labelOffset": [
+          -6,
+          -13
+        ]
+      },
+      "B": {
+        "x": -1.42,
+        "y": -0.74,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.48,
+        "y": -0.6,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
     },
     "circles": [
-      { "center": "O", "through": "A", "role": "conclusion", "dashed": true }
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
     ],
     "segments": [
-      { "from": "A", "to": "B", "role": "given" },
-      { "from": "B", "to": "C", "role": "given" },
-      { "from": "C", "to": "A", "role": "given" },
-      { "from": "O", "to": "A", "role": "conclusion", "ticks": 1 },
-      { "from": "O", "to": "B", "role": "conclusion", "ticks": 1 },
-      { "from": "O", "to": "C", "role": "conclusion", "ticks": 1 }
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "ticks": 1
+      }
     ]
   },
-
+  "TriangleCenters::IsCircumcenter.unique": {
+    "caption": "Uniqueness of circumcenter: IsCircumcenter O₁ & O₂ ⊢ O₁ = O₂.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O₁ = O₂",
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -0.35,
+        "y": 1.56,
+        "labelOffset": [
+          -6,
+          -13
+        ]
+      },
+      "B": {
+        "x": -1.42,
+        "y": -0.74,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.48,
+        "y": -0.6,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "TriangleCenters::IsCircumcenter.eq_circumcenter": {
+    "caption": "IsCircumcenter O A B C ⊢ O = circumcenter A B C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -0.35,
+        "y": 1.56,
+        "labelOffset": [
+          -6,
+          -13
+        ]
+      },
+      "B": {
+        "x": -1.42,
+        "y": -0.74,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.48,
+        "y": -0.6,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "TriangleCenters::exists_circumcenter": {
+    "caption": "NonCollinear A B C ⊢ ∃! O, IsCircumcenter O A B C.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "label": "∃! O",
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -0.35,
+        "y": 1.56,
+        "labelOffset": [
+          -6,
+          -13
+        ]
+      },
+      "B": {
+        "x": -1.42,
+        "y": -0.74,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.48,
+        "y": -0.6,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "TriangleCenters::orthocenter": {
+    "caption": "Direct constructor: orthocenter A B C = A + B + C − 2 • circumcenter A B C.",
+    "points": {
+      "A": {
+        "x": 1.3,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.5,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "H": {
+        "x": 1.3,
+        "y": 1.1,
+        "label": "orthocenter",
+        "labelOffset": [
+          15,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Da": {
+        "x": 1.3,
+        "y": 0,
+        "hidden": true
+      },
+      "Db": {
+        "x": 2.04,
+        "y": 1.726,
+        "hidden": true
+      },
+      "Dc": {
+        "x": 0.7,
+        "y": 1.4,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Da",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Db",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Dc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "Da",
+        "c": "C",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "B",
+        "vertex": "Db",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "C",
+        "vertex": "Dc",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      }
+    ]
+  },
   "TriangleCenters::isOrthocenter_orthocenter": {
     "caption": "Orthocenter H satisfies HA ⊥ BC, HB ⊥ CA, HC ⊥ AB.",
     "points": {
-      "A": { "x": 1.3, "y": 2.6, "labelOffset": [0, -14] },
-      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
-      "C": { "x": 3.5, "y": 0.0, "labelOffset": [13, 10] },
-      "H": { "x": 1.3, "y": 1.1, "labelOffset": [13, -6], "role": "conclusion" },
-      "Da": { "x": 1.3, "y": 0.0, "hidden": true },
-      "Db": { "x": 2.04, "y": 1.726, "hidden": true },
-      "Dc": { "x": 0.7, "y": 1.4, "hidden": true }
+      "A": {
+        "x": 1.3,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.5,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "H": {
+        "x": 1.3,
+        "y": 1.1,
+        "label": "H",
+        "labelOffset": [
+          15,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Da": {
+        "x": 1.3,
+        "y": 0,
+        "hidden": true
+      },
+      "Db": {
+        "x": 2.04,
+        "y": 1.726,
+        "hidden": true
+      },
+      "Dc": {
+        "x": 0.7,
+        "y": 1.4,
+        "hidden": true
+      }
     },
     "polygons": [
-      { "vertices": ["A", "B", "C"], "role": "base" }
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
     ],
     "segments": [
-      { "from": "A", "to": "B", "role": "given" },
-      { "from": "B", "to": "C", "role": "given" },
-      { "from": "C", "to": "A", "role": "given" },
-      { "from": "A", "to": "Da", "role": "conclusion", "dashed": true },
-      { "from": "B", "to": "Db", "role": "conclusion", "dashed": true },
-      { "from": "C", "to": "Dc", "role": "conclusion", "dashed": true }
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Da",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Db",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Dc",
+        "role": "conclusion",
+        "dashed": true
+      }
     ],
     "angles": [
-      { "a": "A", "vertex": "Da", "c": "C", "role": "conclusion", "rightAngle": true, "radius": 10 },
-      { "a": "B", "vertex": "Db", "c": "A", "role": "conclusion", "rightAngle": true, "radius": 10 },
-      { "a": "C", "vertex": "Dc", "c": "A", "role": "conclusion", "rightAngle": true, "radius": 10 }
+      {
+        "a": "A",
+        "vertex": "Da",
+        "c": "C",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "B",
+        "vertex": "Db",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "C",
+        "vertex": "Dc",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      }
     ]
   },
-
+  "TriangleCenters::IsOrthocenter.unique": {
+    "caption": "Uniqueness of orthocenter: IsOrthocenter H₁ & H₂ ⊢ H₁ = H₂.",
+    "points": {
+      "A": {
+        "x": 1.3,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.5,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "H": {
+        "x": 1.3,
+        "y": 1.1,
+        "label": "H₁ = H₂",
+        "labelOffset": [
+          15,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Da": {
+        "x": 1.3,
+        "y": 0,
+        "hidden": true
+      },
+      "Db": {
+        "x": 2.04,
+        "y": 1.726,
+        "hidden": true
+      },
+      "Dc": {
+        "x": 0.7,
+        "y": 1.4,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Da",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Db",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Dc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "Da",
+        "c": "C",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "B",
+        "vertex": "Db",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "C",
+        "vertex": "Dc",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      }
+    ]
+  },
+  "TriangleCenters::IsOrthocenter.eq_orthocenter": {
+    "caption": "IsOrthocenter H A B C ⊢ H = orthocenter A B C.",
+    "points": {
+      "A": {
+        "x": 1.3,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.5,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "H": {
+        "x": 1.3,
+        "y": 1.1,
+        "label": "H",
+        "labelOffset": [
+          15,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Da": {
+        "x": 1.3,
+        "y": 0,
+        "hidden": true
+      },
+      "Db": {
+        "x": 2.04,
+        "y": 1.726,
+        "hidden": true
+      },
+      "Dc": {
+        "x": 0.7,
+        "y": 1.4,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Da",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Db",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Dc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "Da",
+        "c": "C",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "B",
+        "vertex": "Db",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "C",
+        "vertex": "Dc",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      }
+    ]
+  },
+  "TriangleCenters::exists_orthocenter": {
+    "caption": "NonCollinear A B C ⊢ ∃! H, IsOrthocenter H A B C.",
+    "points": {
+      "A": {
+        "x": 1.3,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.5,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "H": {
+        "x": 1.3,
+        "y": 1.1,
+        "label": "∃! H",
+        "labelOffset": [
+          15,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Da": {
+        "x": 1.3,
+        "y": 0,
+        "hidden": true
+      },
+      "Db": {
+        "x": 2.04,
+        "y": 1.726,
+        "hidden": true
+      },
+      "Dc": {
+        "x": 0.7,
+        "y": 1.4,
+        "hidden": true
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "Da",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "Db",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "Dc",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "Da",
+        "c": "C",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "B",
+        "vertex": "Db",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      },
+      {
+        "a": "C",
+        "vertex": "Dc",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true,
+        "radius": 10
+      }
+    ]
+  },
+  "TriangleCenters::IsOrthocenter.eq_add_sub_two_smul_circumcenter": {
+    "caption": "Sylvester's Theorem: H = A + B + C − 2·O (linking orthocenter H and circumcenter O along the Euler line).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      },
+      "H": {
+        "x": -0.29,
+        "y": 0.22,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -0.35,
+        "y": 1.56,
+        "labelOffset": [
+          -6,
+          -13
+        ]
+      },
+      "B": {
+        "x": -1.42,
+        "y": -0.74,
+        "labelOffset": [
+          -14,
+          10
+        ]
+      },
+      "C": {
+        "x": 1.48,
+        "y": -0.6,
+        "labelOffset": [
+          14,
+          10
+        ]
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "to": "H",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": -1.25,
+        "text": "H = A + B + C − 2O",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "TriangleCenters::incenter": {
+    "caption": "Direct barycentric constructor: incenter = (aA + bB + cC) / (a + b + c).",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "I": {
+        "x": 1.72,
+        "y": 0.96,
+        "label": "incenter",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "circles": [
+      {
+        "center": "I",
+        "radius": 0.96,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "I",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 18
+      },
+      {
+        "a": "I",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 22
+      }
+    ]
+  },
   "TriangleCenters::isIncenter_incenter": {
     "caption": "Incenter I lies inside △ABC on all three internal angle bisectors.",
     "points": {
-      "A": { "x": 1.6, "y": 2.6, "labelOffset": [0, -14] },
-      "B": { "x": 0.0, "y": 0.0, "labelOffset": [-13, 10] },
-      "C": { "x": 3.8, "y": 0.0, "labelOffset": [13, 10] },
-      "I": { "x": 1.71, "y": 0.96, "labelOffset": [12, -10], "role": "conclusion" }
+      "A": {
+        "x": 1.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "I": {
+        "x": 1.72,
+        "y": 0.96,
+        "label": "I",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      }
     },
     "polygons": [
-      { "vertices": ["A", "B", "C"], "role": "base" }
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
     ],
     "circles": [
-      { "center": "I", "radius": 0.96, "role": "conclusion", "dashed": true }
+      {
+        "center": "I",
+        "radius": 0.96,
+        "role": "conclusion",
+        "dashed": true
+      }
     ],
     "segments": [
-      { "from": "A", "to": "B", "role": "given" },
-      { "from": "B", "to": "C", "role": "given" },
-      { "from": "C", "to": "A", "role": "given" },
-      { "from": "A", "to": "I", "role": "conclusion", "dashed": true },
-      { "from": "B", "to": "I", "role": "conclusion", "dashed": true },
-      { "from": "C", "to": "I", "role": "conclusion", "dashed": true }
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      }
     ],
     "angles": [
-      { "a": "B", "vertex": "A", "c": "I", "role": "conclusion", "arcs": 1, "radius": 18 },
-      { "a": "I", "vertex": "A", "c": "C", "role": "conclusion", "arcs": 1, "radius": 22 }
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "I",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 18
+      },
+      {
+        "a": "I",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 22
+      }
+    ]
+  },
+  "TriangleCenters::IsIncenter.eq_incenter": {
+    "caption": "IsIncenter I A B C ⊢ I = incenter A B C.",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "I": {
+        "x": 1.72,
+        "y": 0.96,
+        "label": "I",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "circles": [
+      {
+        "center": "I",
+        "radius": 0.96,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "I",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 18
+      },
+      {
+        "a": "I",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 22
+      }
+    ]
+  },
+  "TriangleCenters::IsIncenter.unique": {
+    "caption": "Uniqueness of incenter: IsIncenter I₁ & I₂ ⊢ I₁ = I₂.",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "I": {
+        "x": 1.72,
+        "y": 0.96,
+        "label": "I₁ = I₂",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "circles": [
+      {
+        "center": "I",
+        "radius": 0.96,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "I",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 18
+      },
+      {
+        "a": "I",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 22
+      }
+    ]
+  },
+  "TriangleCenters::exists_incenter": {
+    "caption": "NonCollinear A B C ⊢ ∃! I, IsIncenter I A B C.",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ]
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -13,
+          10
+        ]
+      },
+      "C": {
+        "x": 3.8,
+        "y": 0,
+        "labelOffset": [
+          13,
+          10
+        ]
+      },
+      "I": {
+        "x": 1.72,
+        "y": 0.96,
+        "label": "∃! I",
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "base"
+      }
+    ],
+    "circles": [
+      {
+        "center": "I",
+        "radius": 0.96,
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "B",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      },
+      {
+        "from": "C",
+        "to": "I",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "I",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 18
+      },
+      {
+        "a": "I",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1,
+        "radius": 22
+      }
     ]
   }
 }

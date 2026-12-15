@@ -1,0 +1,909 @@
+{
+  "WhatIfTest.SbtwTest::OrderedOnLine": {
+    "caption": "OrderedOnLine [P₁, P₂, P₃, P₄]: strictly increasing positions t₁ < t₂ < t₃ < t₄ along a line.",
+    "points": {
+      "P₁": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P₂": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P₃": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P₄": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P₁",
+        "p2": "P₄",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P₁",
+        "to": "P₂",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "P₂",
+        "to": "P₃",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "P₃",
+        "to": "P₄",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.25,
+        "y": 0.65,
+        "text": "t₁ < t₂ < t₃ < t₄",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.of_sbtw": {
+    "caption": "Sbtw A B C (blue) ⊢ OrderedOnLine [A, B, C] (emerald chain).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "given",
+        "offset": -26,
+        "label": "Sbtw A B C"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.to_sbtw": {
+    "caption": "OrderedOnLine [X, Y, Z] (blue) ⊢ Sbtw X Y Z (emerald).",
+    "points": {
+      "X": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "Y": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Z": {
+        "x": 4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "X",
+        "p2": "Z",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "X",
+        "to": "Y",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "Y",
+        "to": "Z",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "X",
+        "mid": "Y",
+        "to": "Z",
+        "role": "conclusion",
+        "offset": -26,
+        "label": "Sbtw X Y Z"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::orderedOnLine_triple_iff": {
+    "caption": "Exact equivalence for 3 points: OrderedOnLine [A, B, C] ↔ Sbtw A B C.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "C",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "conclusion",
+        "offset": -26,
+        "label": "[A, B, C] ↔ A–B–C"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.reverse": {
+    "caption": "OrderedOnLine [P₁, P₂, P₃, P₄] ⊢ OrderedOnLine [P₄, P₃, P₂, P₁].",
+    "points": {
+      "P₁": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P₂": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P₃": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "P₄": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P₁",
+        "p2": "P₄",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P₄",
+        "to": "P₃",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "P₃",
+        "to": "P₂",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "P₂",
+        "to": "P₁",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.25,
+        "y": 0.65,
+        "text": "← reversed order",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.sublist": {
+    "caption": "OrderedOnLine ps & qs.Sublist ps ⊢ OrderedOnLine qs (highlighted subset).",
+    "points": {
+      "P₁": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P₂": {
+        "x": 1.1,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "aux"
+      },
+      "P₃": {
+        "x": 2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P₄": {
+        "x": 3.3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "aux"
+      },
+      "P₅": {
+        "x": 4.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P₁",
+        "p2": "P₅",
+        "role": "base"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "P₁",
+        "mid": "P₃",
+        "to": "P₅",
+        "role": "conclusion",
+        "offset": -26,
+        "label": "qs ⊆ ps"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.sbtw_of_sublist": {
+    "caption": "OrderedOnLine ps & [X, Y, Z].Sublist ps ⊢ Sbtw X Y Z (forward extraction).",
+    "points": {
+      "P0": {
+        "x": 0,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "X": {
+        "x": 1,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Z": {
+        "x": 3.7,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P4": {
+        "x": 4.6,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P0",
+        "p2": "P4",
+        "role": "given"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "X",
+        "mid": "Y",
+        "to": "Z",
+        "role": "conclusion",
+        "offset": -28,
+        "label": "Sbtw X Y Z"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.sbtw_of_sublist_rev": {
+    "caption": "OrderedOnLine ps & [Z, Y, X].Sublist ps ⊢ Sbtw X Y Z (reverse extraction).",
+    "points": {
+      "P0": {
+        "x": 0,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "Z": {
+        "x": 1,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "X": {
+        "x": 3.7,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P4": {
+        "x": 4.6,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P0",
+        "p2": "P4",
+        "role": "given"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "Z",
+        "mid": "Y",
+        "to": "X",
+        "role": "conclusion",
+        "offset": -28,
+        "label": "Sbtw X Y Z (rev)"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.ne_of_sublist": {
+    "caption": "OrderedOnLine ps & [X, Y].Sublist ps ⊢ X ≠ Y.",
+    "points": {
+      "P0": {
+        "x": 0,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "X": {
+        "x": 1.3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "P3": {
+        "x": 4.5,
+        "y": 0,
+        "label": "·",
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P0",
+        "p2": "P3",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "X",
+        "to": "Y",
+        "role": "conclusion",
+        "label": "X ≠ Y"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.tail": {
+    "caption": "OrderedOnLine (P :: ps) ⊢ OrderedOnLine ps (dropping head P).",
+    "points": {
+      "P": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "aux"
+      },
+      "Q": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "S": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "S",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "Q",
+        "to": "R",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "R",
+        "to": "S",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3,
+        "y": 0.65,
+        "text": "tail ps",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.extend_right": {
+    "caption": "OrderedOnLine (ps ++ [X, Y]) & Sbtw X Y Z (blue) ⊢ OrderedOnLine (ps ++ [X, Y, Z]) (emerald).",
+    "points": {
+      "P": {
+        "x": 0,
+        "y": 0,
+        "label": "p",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "Y": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "Z": {
+        "x": 4.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "Z",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "X",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "X",
+        "to": "Y",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "Y",
+        "to": "Z",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "X",
+        "mid": "Y",
+        "to": "Z",
+        "role": "given",
+        "offset": -26,
+        "label": "Sbtw X Y Z"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.extend_left": {
+    "caption": "Sbtw X Y Z & OrderedOnLine (Y :: Z :: qs) (blue) ⊢ OrderedOnLine (X :: Y :: Z :: qs) (emerald).",
+    "points": {
+      "X": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "Z": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 4.5,
+        "y": 0,
+        "label": "q",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "X",
+        "p2": "Q",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "X",
+        "to": "Y",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "Y",
+        "to": "Z",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "Z",
+        "to": "Q",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "X",
+        "mid": "Y",
+        "to": "Z",
+        "role": "given",
+        "offset": -26,
+        "label": "Sbtw X Y Z"
+      }
+    ]
+  },
+  "WhatIfTest.SbtwTest::OrderedOnLine.merge_two": {
+    "caption": "Merge overlapping chains: (ps ++ [X, Y]) & (X :: Y :: qs) ⊢ (ps ++ X :: Y :: qs).",
+    "points": {
+      "P": {
+        "x": 0,
+        "y": 0,
+        "label": "p",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 1.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Q": {
+        "x": 4.5,
+        "y": 0,
+        "label": "q",
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "P",
+        "p2": "Q",
+        "role": "base"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "X",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "X",
+        "to": "Y",
+        "role": "conclusion",
+        "arrow": true,
+        "label": "overlap"
+      },
+      {
+        "from": "Y",
+        "to": "Q",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "P",
+        "mid": "X",
+        "to": "Y",
+        "role": "given",
+        "offset": -26,
+        "label": "ps ++ [X, Y]"
+      },
+      {
+        "from": "X",
+        "mid": "Y",
+        "to": "Q",
+        "role": "given",
+        "offset": 30,
+        "label": "X :: Y :: qs"
+      }
+    ]
+  }
+}
