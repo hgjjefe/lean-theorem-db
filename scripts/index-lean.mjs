@@ -10,6 +10,21 @@ const projectRoot = path.resolve(__dirname, '..');
 const configPath = path.join(projectRoot, 'lean-db.config.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
+const outputDir = path.join(projectRoot, 'src', 'data');
+const outputPath = path.join(outputDir, 'theorems.json');
+
+if (!fs.existsSync(config.leanProjectRoot)) {
+  if (fs.existsSync(outputPath)) {
+    console.log(
+      `Lean project root not found (${config.leanProjectRoot}); using committed src/data/theorems.json`
+    );
+    process.exit(0);
+  }
+  throw new Error(
+    `Lean project root not found (${config.leanProjectRoot}) and no committed src/data/theorems.json exists.`
+  );
+}
+
 const allTheorems = [];
 const fileSummaries = [];
 const globalDiagramRules = new Map();
@@ -60,10 +75,7 @@ for (const entry of allTheorems) {
   }
 }
 
-const outputDir = path.join(projectRoot, 'src', 'data');
 fs.mkdirSync(outputDir, { recursive: true });
-
-const outputPath = path.join(outputDir, 'theorems.json');
 const payload = {
   generatedAt: new Date().toISOString(),
   leanProjectRoot: config.leanProjectRoot,
