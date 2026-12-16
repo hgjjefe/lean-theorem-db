@@ -48,7 +48,7 @@ export const KNOWN_PREDICATES = [
  * Strip Lean comments (`-- ...` and nested `/- ... -/`) while preserving string literals
  * and replacing comments with spaces to keep offsets intact.
  */
-function stripComments(text) {
+export function stripComments(text) {
   let out = '';
   let i = 0;
   let blockDepth = 0;
@@ -105,6 +105,91 @@ function stripComments(text) {
     }
   }
   return out;
+}
+
+/**
+ * Strip double-quoted string literal contents while keeping offsets intact.
+ */
+export function stripStrings(text) {
+  let out = '';
+  let i = 0;
+  let inString = false;
+
+  while (i < text.length) {
+    const ch = text[i];
+    const next = text[i + 1];
+    if (inString) {
+      if (ch === '\\' && i + 1 < text.length) {
+        out += '  ';
+        i += 2;
+      } else if (ch === '"') {
+        inString = false;
+        out += ' ';
+        i++;
+      } else {
+        out += ch === '\n' ? '\n' : ' ';
+        i++;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      out += ' ';
+      i++;
+    } else {
+      out += ch;
+      i++;
+    }
+  }
+  return out;
+}
+
+/**
+ * Extract project `import GeometryTest.*` module IDs from a Lean source file.
+ */
+export function parseFileImports(source) {
+  const imports = [];
+  const stripped = stripComments(source.replace(/\r\n/g, '\n'));
+  for (const line of stripped.split('\n')) {
+    const m = line.trim().match(/^import\s+GeometryTest\.([A-Za-z_][\w.]*)/);
+    if (m) imports.push(m[1]);
+  }
+  return imports;
+}
+
+/**
+ * Extract opened non-system namespaces (`open Foo Bar`) from a Lean source file.
+ */
+export function parseFileOpenNamespaces(source) {
+  const opened = new Set();
+  const IGNORED_ROOTS = new Set([
+    'scoped',
+    'Lean',
+    'Meta',
+    'Elab',
+    'Tactic',
+    'Command',
+    'Classical',
+    'Real',
+    'Set',
+    'List',
+    'Finset',
+    'Function',
+    'EuclideanGeometry',
+    'Affine',
+  ]);
+  const stripped = stripComments(source.replace(/\r\n/g, '\n'));
+  for (const line of stripped.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('open ') || trimmed.startsWith('open scoped ')) continue;
+    const rest = trimmed.slice(5).replace(/\b(?:in|hiding|renaming)\b.*$/, '').trim();
+    for (const tok of rest.split(/\s+/)) {
+      if (!tok || !/^[A-Za-z_][\w.]*$/.test(tok)) continue;
+      if (IGNORED_ROOTS.has(tok.split('.')[0])) continue;
+      opened.add(tok);
+    }
+  }
+  return [...opened];
 }
 
 /**
@@ -408,12 +493,17 @@ export function parseDiagramRuleAttributes(source) {
   return ruleMap;
 }
 
+const TOP_LEVEL_CMD_RE =
+  /^(?:@\[|(?:private|protected|noncomputable|partial|unsafe|local|scoped)\s+|(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|example|alias|mutual|namespace|section|end|open|export|variable|universe|attribute|macro|macro_rules|notation|infix|infixl|infixr|prefix|postfix|syntax|elab|set_option|import|axiom|opaque|deriving)\b|#)/;
+
 /**
  * Parse a complete `.lean` file and extract all structured theorem/lemma/def/abbrev/structure entries.
  */
-export function parseLeanFile(source, fileMeta) {
+export function parseLeanFile(source, fileMeta, options = {}) {
   const normalized = source.replace(/\r\n/g, '\n');
   const lines = normalized.split('\n');
+  const stripped = stripComments(normalized);
+  const strippedLines = stripped.split('\n');
   const diagramRules = parseDiagramRuleAttributes(normalized);
 
   // Build line start offsets for accurate line-number lookup
@@ -816,6 +906,21 @@ export function parseLeanFile(source, fileMeta) {
       .digest('hex')
       .slice(0, 12);
 
+    let rawBody;
+    if (options.includeRawBody) {
+      const termLineIdx = Math.max(lineIdx, offsetToLine(termOffset) - 1);
+      let endLineIdx = strippedLines.length;
+      for (let k = Math.max(lineIdx + 1, termLineIdx); k < strippedLines.length; k++) {
+        if (k > lineIdx && TOP_LEVEL_CMD_RE.test(strippedLines[k])) {
+          endLineIdx = k;
+          break;
+        }
+      }
+      const declEndOffset =
+        endLineIdx < lineStarts.length ? lineStarts[endLineIdx] : normalized.length;
+      rawBody = stripStrings(stripped.slice(afterNameOffset, declEndOffset));
+    }
+
     entries.push({
       id: `${fileMeta.id}::${fullName}`,
       fileId: fileMeta.id,
@@ -839,6 +944,7 @@ export function parseLeanFile(source, fileMeta) {
       ...(diagramRule ? { diagramRule } : {}),
       ...(attrs.length > 0 ? { attributes: attrs } : {}),
       signatureHash,
+      ...(options.includeRawBody ? { _rawBody: rawBody } : {}),
     });
 
     // Advance lineIdx past the declaration header
@@ -856,4 +962,357 @@ export function parseLeanFile(source, fileMeta) {
   }
 
   return entries;
+}
+
+const GENERIC_DOT_METHODS = new Set([
+  'symm',
+  'trans',
+  'refl',
+  'comm',
+  "comm'",
+  'ext',
+  'mp',
+  'mpr',
+  'left',
+  'right',
+  '1',
+  '2',
+  'reverse',
+  'sublist',
+  'length',
+  'map',
+  'mem',
+  'ne',
+  'eq',
+  'lt',
+  'le',
+  'gt',
+  'ge',
+  'neg',
+  'add',
+  'sub',
+  'mul',
+  'div',
+  'inv',
+  'zero',
+  'one',
+  'top',
+  'bot',
+  'coe',
+  'val',
+  'mk',
+  'rec',
+  'casesOn',
+  'elim',
+  'intro',
+  'inl',
+  'inr',
+  'fst',
+  'snd',
+  'head',
+  'tail',
+  'nil',
+  'cons',
+  'some',
+  'none',
+  'toList',
+  'toFinset',
+  'toSet',
+  'of_eq',
+  'of_ne',
+  'not',
+  'and',
+  'or',
+  'iff',
+  'size',
+  'push',
+  'get',
+  'set',
+  'foldl',
+  'foldr',
+  'filter',
+  'any',
+  'all',
+  'find',
+  'contains',
+  'isEmpty',
+  'toString',
+  'repr',
+]);
+
+const CUSTOM_NOTATION_DEPS = [
+  { symbol: 'reflex∠', targetFullName: 'reflexAngle' },
+  { symbol: '∥', targetFullName: 'Parallel' },
+  { symbol: '△', targetFullName: 'AreaOfTriangle' },
+  { symbol: '—', targetFullName: 'Construct.line' },
+  { symbol: '⊙', targetFullName: 'Construct.circle' },
+];
+
+const IDENT_PATH_RE = /[A-Za-z_][\w'₀-₉]*(?:\.[A-Za-z_][\w'₀-₉]*)*/g;
+const DOT_SUFFIX_RE = /\.([A-Za-z_][\w'₀-₉]*)/g;
+
+/**
+ * Compute `dependsOn` and `usedBy` project-local dependency ID lists across all parsed entries.
+ *
+ * @param {Array} entries - Parsed entries with `_rawBody` attached (via `{ includeRawBody: true }`).
+ * @param {Map<string, { imports: string[], openNamespaces: string[], order: number }>} fileInfoMap
+ */
+export function computeDependencies(entries, fileInfoMap = new Map()) {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const byFullName = new Map();
+  for (const e of entries) {
+    if (!byFullName.has(e.fullName)) byFullName.set(e.fullName, e);
+  }
+
+  // Compute transitive imports per fileId
+  const transitiveImports = new Map();
+  for (const [fileId] of fileInfoMap) {
+    const visited = new Set();
+    const stack = [...(fileInfoMap.get(fileId)?.imports || [])];
+    while (stack.length > 0) {
+      const imp = stack.pop();
+      if (!imp || imp === fileId || visited.has(imp)) continue;
+      visited.add(imp);
+      const next = fileInfoMap.get(imp)?.imports || [];
+      for (const n of next) {
+        if (!visited.has(n)) stack.push(n);
+      }
+    }
+    transitiveImports.set(fileId, visited);
+  }
+
+  // Index declarations by scope prefix -> relative name -> entries[]
+  // e.g. namespace "Construct.SystemE", name "foo":
+  //   scope "" -> "Construct.SystemE.foo"
+  //   scope "Construct" -> "SystemE.foo"
+  //   scope "Construct.SystemE" -> "foo"
+  const scopedIndex = new Map();
+  const addScoped = (scope, relName, entry) => {
+    let bucket = scopedIndex.get(scope);
+    if (!bucket) {
+      bucket = new Map();
+      scopedIndex.set(scope, bucket);
+    }
+    let list = bucket.get(relName);
+    if (!list) {
+      list = [];
+      bucket.set(relName, list);
+    }
+    list.push(entry);
+  };
+
+  // Index dotted methods (e.g. `IsCyclicQuad.opp_angs`) by trailing method name
+  const dotMethodIndex = new Map();
+
+  for (const e of entries) {
+    addScoped('', e.fullName, e);
+    if (e.namespace) {
+      const parts = e.namespace.split('.');
+      for (let i = 0; i < parts.length; i++) {
+        const scope = parts.slice(0, i + 1).join('.');
+        const remNs = parts.slice(i + 1).join('.');
+        const rel = remNs ? `${remNs}.${e.name}` : e.name;
+        addScoped(scope, rel, e);
+      }
+    }
+
+    const lastDot = e.name.lastIndexOf('.');
+    if (lastDot > 0) {
+      const ownerShort = e.name.slice(0, lastDot);
+      const methodName = e.name.slice(lastDot + 1);
+      if (methodName && !GENERIC_DOT_METHODS.has(methodName)) {
+        const ownerFull = e.namespace ? `${e.namespace}.${ownerShort}` : ownerShort;
+        let list = dotMethodIndex.get(methodName);
+        if (!list) {
+          list = [];
+          dotMethodIndex.set(methodName, list);
+        }
+        list.push({ entry: e, ownerFull });
+      }
+    }
+  }
+
+  const isVisible = (src, cand, visibleImports) => {
+    if (cand.id === src.id) return false;
+    if (cand.fileId === src.fileId) {
+      return cand.line < src.line;
+    }
+    if (cand.isPrivate) return false;
+    if (visibleImports) return visibleImports.has(cand.fileId);
+    return true;
+  };
+
+  const getActiveScopes = (src) => {
+    const scopes = [];
+    const seen = new Set();
+    const push = (s) => {
+      if (!seen.has(s)) {
+        seen.add(s);
+        scopes.push(s);
+      }
+    };
+    if (src.namespace) {
+      const parts = src.namespace.split('.');
+      for (let i = parts.length; i >= 1; i--) {
+        push(parts.slice(0, i).join('.'));
+      }
+    }
+    const openNs = fileInfoMap.get(src.fileId)?.openNamespaces || [];
+    for (const ns of openNs) {
+      push(ns);
+    }
+    push('');
+    return scopes;
+  };
+
+  const resolveToken = (token, src, activeScopes, visibleImports) => {
+    for (const scope of activeScopes) {
+      const bucket = scopedIndex.get(scope);
+      if (!bucket) continue;
+      const cands = bucket.get(token);
+      if (!cands) continue;
+      const visible = cands.filter((c) => isVisible(src, c, visibleImports));
+      if (visible.length === 0) continue;
+      // Prefer same-file declaration (closest preceding line) over imported file
+      const sameFile = visible.filter((c) => c.fileId === src.fileId);
+      if (sameFile.length > 0) {
+        sameFile.sort((a, b) => b.line - a.line);
+        return sameFile[0];
+      }
+      return visible[0];
+    }
+    return null;
+  };
+
+  const usedByMap = new Map();
+  for (const e of entries) {
+    usedByMap.set(e.id, new Set());
+  }
+
+  const isDefKind = (k) => k === 'def' || k === 'abbrev' || k === 'structure';
+  const fileOrder = (fid) => fileInfoMap.get(fid)?.order ?? 999;
+
+  const sortDeps = (ids) =>
+    [...ids].sort((aId, bId) => {
+      const a = byId.get(aId);
+      const b = byId.get(bId);
+      if (!a || !b) return aId.localeCompare(bId);
+      const aDef = isDefKind(a.kind) ? 1 : 0;
+      const bDef = isDefKind(b.kind) ? 1 : 0;
+      if (aDef !== bDef) return aDef - bDef;
+      // Keep ubiquitous `Point` at the very end of definitions
+      const aPoint = a.fullName === 'Point' ? 1 : 0;
+      const bPoint = b.fullName === 'Point' ? 1 : 0;
+      if (aPoint !== bPoint) return aPoint - bPoint;
+      const fo = fileOrder(a.fileId) - fileOrder(b.fileId);
+      if (fo !== 0) return fo;
+      return a.line - b.line;
+    });
+
+  const sortUsedBy = (srcFileId, ids) =>
+    [...ids].sort((aId, bId) => {
+      const a = byId.get(aId);
+      const b = byId.get(bId);
+      if (!a || !b) return aId.localeCompare(bId);
+      const aSame = a.fileId === srcFileId ? 0 : 1;
+      const bSame = b.fileId === srcFileId ? 0 : 1;
+      if (aSame !== bSame) return aSame - bSame;
+      const fo = fileOrder(a.fileId) - fileOrder(b.fileId);
+      if (fo !== 0) return fo;
+      return a.line - b.line;
+    });
+
+  for (const src of entries) {
+    const rawBody = src._rawBody ?? src.statement ?? '';
+    const visibleImports = fileInfoMap.has(src.fileId)
+      ? transitiveImports.get(src.fileId)
+      : null;
+    const activeScopes = getActiveScopes(src);
+    const depIds = new Set();
+
+    // 1. Direct & qualified identifier paths
+    const seenPaths = new Set();
+    for (const match of rawBody.matchAll(IDENT_PATH_RE)) {
+      const pathStr = match[0];
+      if (seenPaths.has(pathStr)) continue;
+      seenPaths.add(pathStr);
+
+      const resolved = resolveToken(pathStr, src, activeScopes, visibleImports);
+      if (resolved) {
+        depIds.add(resolved.id);
+      }
+
+      // If dotted path (e.g. `IsCyclicQuad.opp_angs` or `Line.Perp`), also check owner prefix
+      if (pathStr.includes('.')) {
+        const segs = pathStr.split('.');
+        for (let len = segs.length - 1; len >= 1; len--) {
+          const prefix = segs.slice(0, len).join('.');
+          const prefixResolved = resolveToken(prefix, src, activeScopes, visibleImports);
+          if (prefixResolved) {
+            depIds.add(prefixResolved.id);
+            break;
+          }
+        }
+      }
+    }
+
+    // 2. Custom project notations
+    for (const { symbol, targetFullName } of CUSTOM_NOTATION_DEPS) {
+      if (!rawBody.includes(symbol)) continue;
+      const cand = byFullName.get(targetFullName);
+      if (cand && isVisible(src, cand, visibleImports)) {
+        depIds.add(cand.id);
+      }
+    }
+
+    // 3. Dot-notation method calls (e.g. `h.opp_angs`, `h.isConvexQuad`, `L.Perp`)
+    // Resolve iteratively (up to 2 passes for chained calls like `h.isParallelogram.opp_sides`)
+    const dotMethods = new Set();
+    for (const m of rawBody.matchAll(DOT_SUFFIX_RE)) {
+      const method = m[1];
+      if (!GENERIC_DOT_METHODS.has(method) && dotMethodIndex.has(method)) {
+        dotMethods.add(method);
+      }
+    }
+
+    if (dotMethods.size > 0) {
+      for (let pass = 0; pass < 2; pass++) {
+        const referencedOwners = new Set();
+        for (const id of depIds) {
+          const d = byId.get(id);
+          if (d) referencedOwners.add(d.fullName);
+        }
+        // Also include the owner of `src` itself if `src` is a dotted method
+        const srcLastDot = src.name.lastIndexOf('.');
+        if (srcLastDot > 0) {
+          const srcOwnerShort = src.name.slice(0, srcLastDot);
+          referencedOwners.add(src.namespace ? `${src.namespace}.${srcOwnerShort}` : srcOwnerShort);
+        }
+
+        let addedAny = false;
+        for (const method of dotMethods) {
+          const cands = dotMethodIndex.get(method) || [];
+          for (const { entry: cand, ownerFull } of cands) {
+            if (depIds.has(cand.id)) continue;
+            if (!isVisible(src, cand, visibleImports)) continue;
+            if (referencedOwners.has(ownerFull)) {
+              depIds.add(cand.id);
+              addedAny = true;
+            }
+          }
+        }
+        if (!addedAny) break;
+      }
+    }
+
+    depIds.delete(src.id);
+    src.dependsOn = sortDeps(depIds);
+    for (const depId of src.dependsOn) {
+      usedByMap.get(depId)?.add(src.id);
+    }
+  }
+
+  for (const e of entries) {
+    e.usedBy = sortUsedBy(e.fileId, usedByMap.get(e.id) || []);
+  }
 }

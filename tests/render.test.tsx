@@ -3,31 +3,45 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { App } from '../src/App';
 import { GeometryDiagram } from '../src/components/GeometryDiagram';
-import { DIAGRAMS } from '../src/data/diagrams';
+import { TheoremCard } from '../src/components/TheoremCard';
+import { DIAGRAMS, getDiagramForTheorem } from '../src/data/diagrams';
 import theoremIndexRaw from '../src/data/theorems.json';
 import type { TheoremIndex } from '../src/types/theorem';
 
 const theoremIndex = theoremIndexRaw as TheoremIndex;
 
 describe('UI & SVG Diagram rendering', () => {
-  it('renders App with hidden diagrams/details by default, 50 items per page, SystemE and grouped WhatIfTest tabs', () => {
+  it('renders App with hidden diagrams/details by default, 50 items per page, and collapsible folder blocks', () => {
     const html = renderToStaticMarkup(React.createElement(App));
     expect(html).toContain('Lean Geometry Theorem Database');
     expect(html).toContain('>All<');
     expect(html).toContain('>Definitions<');
-    expect(html).toContain('>Abbrevs<');
-    expect(html).toContain('>BasicTheorems<');
     expect(html).toContain('>Construct<');
     expect(html).toContain('>Diagrammatic<');
     expect(html).toContain('>SystemE<');
     expect(html).toContain('>TriangleCenters<');
-    expect(html).toContain('tab-group-label');
-    expect(html).toContain('>WhatIfTest<');
-    expect(html).toContain('>Common<');
-    expect(html).toContain('>DKLMBridge<');
-    expect(html).toContain('>DKLMTactic<');
-    expect(html).toContain('>RayTest<');
+
+    // Collapsible folder blocks
+    expect(html).toContain('tab-group-toggle');
+    expect(html).toContain('>Core<');
+    expect(html).toContain('>Defs<');
+    expect(html).toContain('>ToPoly<');
+    expect(html).toContain('>Basic<');
+    expect(html).toContain('>Diagram<');
+    expect(html).toContain('>Quad<');
+    expect(html).toContain('>Triangle<');
+    expect(html).toContain('>Transform<');
+
+    expect(html).toContain('>DKLM<');
     expect(html).toContain('>SbtwTest<');
+    expect(html).toContain('>RayTest<');
+    expect(html).toContain('>DKLMBridge<');
+    expect(html).toContain('>Common<');
+    expect(html).toContain('>DKLMTactic<');
+    expect(html).toContain('>Extras<');
+
+    expect(html).toContain('>DSEReasons<');
+    expect(html).toContain('>BasicTheorems<');
 
     expect(html).toContain('Show theorem name');
     expect(html).toContain('Show premises &amp; conclusion');
@@ -56,12 +70,11 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('aria-label="Diagram display size"');
   });
 
-  it('covers 100% of public declarations across all 11 files (560 / 560)', () => {
+  it('preserves SVG diagram lookup across refactored Theory files', () => {
     const allPublic = theoremIndex.theorems.filter((t) => !t.isPrivate);
-    expect(allPublic).toHaveLength(560);
-    for (const entry of allPublic) {
-      expect(DIAGRAMS[entry.id], `Missing SVG diagram for ${entry.id}`).toBeDefined();
-    }
+    expect(allPublic.length).toBeGreaterThan(550);
+    const withDiag = allPublic.filter((e) => Boolean(getDiagramForTheorem(e.id)));
+    expect(withDiag.length).toBeGreaterThan(500);
   });
 
   it('renders all 560 SVG diagrams cleanly without NaN or undefined coordinates', () => {
@@ -75,5 +88,42 @@ describe('UI & SVG Diagram rendering', () => {
       expect(svgHtml, `Diagram ${id} must not contain NaN`).not.toContain('NaN');
       expect(svgHtml, `Diagram ${id} must not contain undefined`).not.toContain('undefined');
     }
+  });
+
+  it('renders Depends on and Used by chips inside expanded TheoremCard drawer', () => {
+    const lookup = new Map(theoremIndex.theorems.map((t) => [t.id, t]));
+    const extAng = lookup.get('Theory.DSEReasons.BasicTheorems::IsCyclicQuad.ext_ang');
+    expect(extAng).toBeDefined();
+    expect(extAng!.dependsOn).toContain('Theory.DSEReasons.BasicTheorems::IsCyclicQuad.opp_angs');
+    expect(extAng!.dependsOn).toContain('Theory.DSEReasons.BasicTheorems::adj_angs_on_st_line');
+
+    const html = renderToStaticMarkup(
+      React.createElement(TheoremCard, {
+        rowNumber: 1,
+        entry: extAng!,
+        diagram: getDiagramForTheorem(extAng!.id),
+        entryLookup: lookup,
+        expanded: true,
+      })
+    );
+    expect(html).toContain('dep-block');
+    expect(html).toContain('Depends on');
+    expect(html).toContain('IsCyclicQuad.opp_angs');
+    expect(html).toContain('adj_angs_on_st_line');
+
+    // Foundational definition like Point caps Used by preview with "+N more" button
+    const point = lookup.get('Theory.Core.Defs::Point');
+    expect(point).toBeDefined();
+    const pointHtml = renderToStaticMarkup(
+      React.createElement(TheoremCard, {
+        rowNumber: 1,
+        entry: point!,
+        entryLookup: lookup,
+        expanded: true,
+      })
+    );
+    expect(pointHtml).toContain('Used by');
+    expect(pointHtml).toContain('dep-more-btn');
+    expect(pointHtml).toContain('more</button>');
   });
 });

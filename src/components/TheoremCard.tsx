@@ -8,9 +8,11 @@ export interface TheoremCardProps {
   rowNumber?: number;
   entry: TheoremEntry;
   diagram?: DiagramSpec;
+  entryLookup?: Map<string, TheoremEntry>;
   matchedFields?: Array<'name' | 'description' | 'premises' | 'conclusion'>;
   expanded?: boolean;
   onToggleExpand?: () => void;
+  onSelectDependency?: (target: TheoremEntry) => void;
   showNameHeader?: boolean;
   showPremiseConclusion?: boolean;
   showFileLine?: boolean;
@@ -18,13 +20,17 @@ export interface TheoremCardProps {
   onExpandDiagram?: (entry: TheoremEntry, diagram: DiagramSpec) => void;
 }
 
+const USED_BY_PREVIEW_LIMIT = 16;
+
 export const TheoremCard: React.FC<TheoremCardProps> = ({
   rowNumber,
   entry,
   diagram,
+  entryLookup,
   matchedFields = [],
   expanded: controlledExpanded,
   onToggleExpand,
+  onSelectDependency,
   showNameHeader = false,
   showPremiseConclusion = false,
   showFileLine = false,
@@ -32,6 +38,7 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
   onExpandDiagram,
 }) => {
   const [localExpanded, setLocalExpanded] = useState(false);
+  const [showAllUsedBy, setShowAllUsedBy] = useState(false);
   const expanded = controlledExpanded ?? localExpanded;
   const toggleExpanded = () => {
     if (onToggleExpand) onToggleExpand();
@@ -64,12 +71,55 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
   };
 
   const vscodeHref = `vscode://file/${entry.absPath}:${entry.line}`;
-  const displayFile = entry.relPath.replace(/^GeometryTest\//, '');
+  const displayFile = entry.relPath.replace(/^GeometryTest\/(?:Theory\/)?/, '');
   const isDef = isDefinitionKind(entry.kind);
   const hasCompactBadges =
     !showNameHeader &&
     !expanded &&
     (showFileLine || entry.isPrivate || Boolean(entry.diagramRule));
+
+  const dependsOnEntries: TheoremEntry[] = (entry.dependsOn ?? [])
+    .map((id) => entryLookup?.get(id))
+    .filter((item): item is TheoremEntry => Boolean(item));
+  const usedByEntries: TheoremEntry[] = (entry.usedBy ?? [])
+    .map((id) => entryLookup?.get(id))
+    .filter((item): item is TheoremEntry => Boolean(item));
+  const visibleUsedBy = showAllUsedBy
+    ? usedByEntries
+    : usedByEntries.slice(0, USED_BY_PREVIEW_LIMIT);
+  const hiddenUsedByCount = usedByEntries.length - visibleUsedBy.length;
+
+  const renderDepChip = (dep: TheoremEntry, direction: 'depends' | 'usedBy') => {
+    const depIsDef = isDefinitionKind(dep.kind);
+    const depFile = dep.relPath.replace(/^GeometryTest\/(?:Theory\/)?/, '');
+    const chipClass = [
+      'dep-chip',
+      direction === 'usedBy'
+        ? depIsDef
+          ? 'dep-chip-used-def'
+          : 'dep-chip-used-thm'
+        : depIsDef
+          ? 'dep-chip-def'
+          : 'dep-chip-thm',
+      dep.isPrivate ? 'dep-chip-private' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return (
+      <button
+        key={dep.id}
+        type="button"
+        className={chipClass}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelectDependency?.(dep);
+        }}
+        title={`${dep.kind}${dep.isPrivate ? ' (private)' : ''} · ${depFile}:${dep.line} — Click to jump`}
+      >
+        {dep.fullName}
+      </button>
+    );
+  };
 
   return (
     <article
@@ -289,6 +339,62 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
                       <code className="pc-chip pc-chip-conclusion">{entry.conclusion}</code>
                     </div>
                   </div>
+                </div>
+              )}
+
+              {entryLookup && (
+                <div className="dep-block">
+                  <div className="dep-row">
+                    <span className="expanded-meta-label dep-label dep-label-depends">
+                      Depends on
+                      {dependsOnEntries.length > 0 && (
+                        <span className="dep-count">{dependsOnEntries.length}</span>
+                      )}
+                    </span>
+                    <div className="dep-chips">
+                      {dependsOnEntries.length > 0 ? (
+                        dependsOnEntries.map((dep) => renderDepChip(dep, 'depends'))
+                      ) : (
+                        <span className="pc-none">None (Mathlib / root)</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {usedByEntries.length > 0 && (
+                    <div className="dep-row">
+                      <span className="expanded-meta-label dep-label dep-label-usedby">
+                        Used by
+                        <span className="dep-count">{usedByEntries.length}</span>
+                      </span>
+                      <div className="dep-chips">
+                        {visibleUsedBy.map((dep) => renderDepChip(dep, 'usedBy'))}
+                        {hiddenUsedByCount > 0 && (
+                          <button
+                            type="button"
+                            className="dep-more-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowAllUsedBy(true);
+                            }}
+                          >
+                            +{hiddenUsedByCount} more
+                          </button>
+                        )}
+                        {showAllUsedBy && usedByEntries.length > USED_BY_PREVIEW_LIMIT && (
+                          <button
+                            type="button"
+                            className="dep-more-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowAllUsedBy(false);
+                            }}
+                          >
+                            Show less
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseLeanFile, parseDiagramRuleAttributes } from './lean-parser.mjs';
+import {
+  parseLeanFile,
+  parseDiagramRuleAttributes,
+  parseFileImports,
+  parseFileOpenNamespaces,
+  computeDependencies,
+} from './lean-parser.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,8 +34,10 @@ if (!fs.existsSync(config.leanProjectRoot)) {
 const allTheorems = [];
 const fileSummaries = [];
 const globalDiagramRules = new Map();
+const fileInfoMap = new Map();
 
-for (const fileSpec of config.files) {
+for (let idx = 0; idx < config.files.length; idx++) {
+  const fileSpec = config.files[idx];
   const absPath = path
     .resolve(config.leanProjectRoot, fileSpec.relPath)
     .replace(/\\/g, '/');
@@ -39,14 +47,24 @@ for (const fileSpec of config.files) {
   }
 
   const source = fs.readFileSync(absPath, 'utf8');
+  fileInfoMap.set(fileSpec.id, {
+    imports: parseFileImports(source),
+    openNamespaces: parseFileOpenNamespaces(source),
+    order: idx,
+  });
+
   for (const [k, v] of parseDiagramRuleAttributes(source)) {
     globalDiagramRules.set(k, v);
   }
-  const entries = parseLeanFile(source, {
-    id: fileSpec.id,
-    relPath: fileSpec.relPath,
-    absPath,
-  });
+  const entries = parseLeanFile(
+    source,
+    {
+      id: fileSpec.id,
+      relPath: fileSpec.relPath,
+      absPath,
+    },
+    { includeRawBody: true }
+  );
 
   allTheorems.push(...entries);
   fileSummaries.push({
@@ -61,6 +79,42 @@ for (const fileSpec of config.files) {
       (e) => !e.isPrivate && (e.kind === 'def' || e.kind === 'abbrev' || e.kind === 'structure')
     ).length,
   });
+}
+
+// Resolve any intermediate barrel import modules (e.g. `Theory.Abbrevs`) so transitive imports stay intact
+const pendingModules = [];
+for (const info of fileInfoMap.values()) {
+  for (const imp of info.imports) {
+    if (!fileInfoMap.has(imp)) pendingModules.push(imp);
+  }
+}
+while (pendingModules.length > 0) {
+  const modId = pendingModules.pop();
+  if (!modId || fileInfoMap.has(modId)) continue;
+  const modPath = path.resolve(
+    config.leanProjectRoot,
+    'GeometryTest',
+    ...modId.split('.')
+  ) + '.lean';
+  if (!fs.existsSync(modPath)) continue;
+  const modSource = fs.readFileSync(modPath, 'utf8');
+  const modImports = parseFileImports(modSource);
+  fileInfoMap.set(modId, {
+    imports: modImports,
+    openNamespaces: parseFileOpenNamespaces(modSource),
+    order: 999,
+  });
+  for (const imp of modImports) {
+    if (!fileInfoMap.has(imp)) pendingModules.push(imp);
+  }
+}
+
+// Compute project-local `dependsOn` and `usedBy` references across all files
+computeDependencies(allTheorems, fileInfoMap);
+
+// Strip temporary `_rawBody` before serializing JSON
+for (const entry of allTheorems) {
+  delete entry._rawBody;
 }
 
 // Apply cross-file `[Diagram]` Aesop attributes (e.g. declared in Diagrammatic.lean for Abbrevs.lean lemmas)

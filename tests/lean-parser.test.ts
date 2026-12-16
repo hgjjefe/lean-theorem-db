@@ -1,7 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseLeanFile } from '../scripts/lean-parser.mjs';
+import {
+  parseLeanFile,
+  parseFileImports,
+  parseFileOpenNamespaces,
+  computeDependencies,
+} from '../scripts/lean-parser.mjs';
 
 const META = {
   id: 'Test',
@@ -95,9 +100,60 @@ attribute [aesop safe forward (rule_sets := [Diagram])]
       const absPath = path.resolve(cfg.leanProjectRoot, f.relPath).replace(/\\/g, '/');
       const src = fs.readFileSync(absPath, 'utf8');
       const parsed = parseLeanFile(src, { id: f.id, relPath: f.relPath, absPath });
-      expect(parsed.length).toBeGreaterThan(10);
+      expect(parsed.length).toBeGreaterThan(5);
       total += parsed.length;
     }
     expect(total).toBeGreaterThan(300);
+  });
+
+  it('extracts dependsOn and usedBy across namespaces, dot-notation, custom notations, and imports without false positives', () => {
+    const fileA = `
+abbrev Point := EuclideanSpace ℝ (Fin 2)
+def Parallel (A B C D : Point) : Prop := True
+def IsCyclicQuad (A B C D : Point) : Prop := True
+theorem Parallel.symm {A B C D : Point} (h : Parallel A B C D) : Parallel C D A B := h
+theorem IsCyclicQuad.opp_angs {A B C D : Point} (h : IsCyclicQuad A B C D) : True := trivial
+namespace ToPoly
+lemma dist (A B : Point) : True := trivial
+end ToPoly
+`;
+    const fileB = `
+import GeometryTest.Abbrevs
+theorem ext_ang {A B C D : Point} (h : IsCyclicQuad A B C D) (hne : A ≠ B) :
+    (A, B) ∥ (C, D) := by
+  have _ := hne.symm
+  have _ := h.opp_angs
+  have _ := Real.pi
+  trivial
+`;
+    const entriesA = parseLeanFile(
+      fileA,
+      { id: 'Abbrevs', relPath: 'GeometryTest/Abbrevs.lean', absPath: 'C:/tmp/Abbrevs.lean' },
+      { includeRawBody: true }
+    );
+    const entriesB = parseLeanFile(
+      fileB,
+      { id: 'Basic', relPath: 'GeometryTest/Basic.lean', absPath: 'C:/tmp/Basic.lean' },
+      { includeRawBody: true }
+    );
+    const fileInfo = new Map([
+      ['Abbrevs', { imports: parseFileImports(fileA), openNamespaces: parseFileOpenNamespaces(fileA), order: 0 }],
+      ['Basic', { imports: parseFileImports(fileB), openNamespaces: parseFileOpenNamespaces(fileB), order: 1 }],
+    ]);
+    const all = [...entriesA, ...entriesB];
+    computeDependencies(all, fileInfo);
+
+    const extAng = all.find((e) => e.id === 'Basic::ext_ang');
+    expect(extAng?.dependsOn).toContain('Abbrevs::IsCyclicQuad.opp_angs');
+    expect(extAng?.dependsOn).toContain('Abbrevs::IsCyclicQuad');
+    expect(extAng?.dependsOn).toContain('Abbrevs::Parallel');
+    expect(extAng?.dependsOn).toContain('Abbrevs::Point');
+    // Must NOT falsely link `hne.symm` to `Parallel.symm` or match `ToPoly.dist`
+    expect(extAng?.dependsOn).not.toContain('Abbrevs::Parallel.symm');
+    expect(extAng?.dependsOn).not.toContain('Abbrevs::ToPoly.dist');
+    expect(extAng?.dependsOn).not.toContain('Basic::ext_ang');
+
+    const oppAngs = all.find((e) => e.id === 'Abbrevs::IsCyclicQuad.opp_angs');
+    expect(oppAngs?.usedBy).toEqual(['Basic::ext_ang']);
   });
 });

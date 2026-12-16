@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import theoremIndexRaw from './data/theorems.json';
-import { DIAGRAMS, getDiagramForTheorem } from './data/diagrams';
+import { getDiagramForTheorem } from './data/diagrams';
 import { searchTheorems } from './lib/search';
 import {
   isDefinitionKind,
@@ -82,12 +82,17 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const entryById = useMemo(
+    () => new Map(theoremIndex.theorems.map((t) => [t.id, t])),
+    []
+  );
+
   // Step 1: Apply visibility toggles across the entire indexed corpus
   const basePool = useMemo(() => {
     return theoremIndex.theorems.filter((entry) => {
       if (!showPrivate && entry.isPrivate) return false;
       if (diagramRulesOnly && !entry.diagramRule) return false;
-      if (hasDiagramOnly && !DIAGRAMS[entry.id]) return false;
+      if (hasDiagramOnly && !getDiagramForTheorem(entry.id)) return false;
       return true;
     });
   }, [showPrivate, diagramRulesOnly, hasDiagramOnly]);
@@ -162,7 +167,12 @@ export const App: React.FC = () => {
     }
   };
 
-  const totalDiagrams = Object.keys(DIAGRAMS).length;
+  const totalDiagrams = useMemo(
+    () =>
+      theoremIndex.theorems.filter((t) => !t.isPrivate && Boolean(getDiagramForTheorem(t.id)))
+        .length,
+    []
+  );
   const totalPublic = useMemo(
     () => theoremIndex.theorems.filter((t) => !t.isPrivate).length,
     []
@@ -196,6 +206,31 @@ export const App: React.FC = () => {
     });
   };
 
+  const handleSelectDependency = (target: TheoremEntry) => {
+    setActiveTab(target.fileId);
+    if (target.isPrivate) {
+      setShowPrivate(true);
+    }
+    if (diagramRulesOnly && !target.diagramRule) {
+      setDiagramRulesOnly(false);
+    }
+    if (hasDiagramOnly && !getDiagramForTheorem(target.id)) {
+      setHasDiagramOnly(false);
+    }
+    setQuery({
+      mode: 'name',
+      text: target.fullName,
+      premiseText: '',
+      conclusionText: '',
+    });
+    setSearchOpen(true);
+    setExpandedIds(new Set([target.id]));
+    setPage(1);
+    if (listTopRef.current) {
+      listTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleToggleSearch = () => {
     setSearchOpen((prev) => {
       const next = !prev;
@@ -219,7 +254,7 @@ export const App: React.FC = () => {
       ? undefined
       : activeTab.startsWith('group:')
         ? activeTab.slice('group:'.length)
-        : activeTab;
+        : activeTab.replace(/^Theory\./, '');
 
   return (
     <div className="app-shell">
@@ -409,9 +444,11 @@ export const App: React.FC = () => {
                     rowNumber={rowNumber}
                     entry={entry}
                     diagram={getDiagramForTheorem(entry.id)}
+                    entryLookup={entryById}
                     matchedFields={matchedFields}
                     expanded={expandedIds.has(entry.id)}
                     onToggleExpand={() => handleToggleExpand(entry.id)}
+                    onSelectDependency={handleSelectDependency}
                     showNameHeader={showNameHeader}
                     showPremiseConclusion={showPremiseConclusion}
                     showFileLine={showFileLine}

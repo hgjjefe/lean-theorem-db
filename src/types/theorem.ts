@@ -23,6 +23,8 @@ export interface TheoremEntry {
   diagramRule?: string;
   attributes?: string[];
   signatureHash: string;
+  dependsOn?: string[];
+  usedBy?: string[];
 }
 
 export interface FileSummary {

@@ -25,6 +25,22 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
   ...(dklmTactic as unknown as Record<string, DiagramSpec>),
 };
 
+const DIAGRAMS_BY_FULLNAME: Record<string, DiagramSpec> = {};
+for (const [key, spec] of Object.entries(DIAGRAMS)) {
+  const sep = key.indexOf('::');
+  if (sep !== -1) {
+    const fullName = key.slice(sep + 2);
+    if (!DIAGRAMS_BY_FULLNAME[fullName]) {
+      DIAGRAMS_BY_FULLNAME[fullName] = spec;
+    }
+  }
+}
+
 export function getDiagramForTheorem(id: string): DiagramSpec | undefined {
-  return DIAGRAMS[id];
+  if (DIAGRAMS[id]) return DIAGRAMS[id];
+  const sep = id.indexOf('::');
+  if (sep !== -1) {
+    return DIAGRAMS_BY_FULLNAME[id.slice(sep + 2)];
+  }
+  return undefined;
 }

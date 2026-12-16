@@ -2,64 +2,108 @@
   "leanProjectRoot": "C:/Users/someone/Desktop/lean_theorem_prover/my_project",
   "files": [
     {
-      "id": "Abbrevs",
-      "label": "Abbrevs",
-      "relPath": "GeometryTest/Abbrevs.lean"
-    },
-    {
-      "id": "BasicTheorems",
-      "label": "BasicTheorems",
-      "relPath": "GeometryTest/BasicTheorems.lean"
-    },
-    {
-      "id": "Construct",
+      "id": "Theory.Construct",
       "label": "Construct",
-      "relPath": "GeometryTest/Construct.lean"
+      "relPath": "GeometryTest/Theory/Construct.lean"
     },
     {
-      "id": "Diagrammatic",
+      "id": "Theory.Diagrammatic",
       "label": "Diagrammatic",
-      "relPath": "GeometryTest/Diagrammatic.lean"
+      "relPath": "GeometryTest/Theory/Diagrammatic.lean"
     },
     {
-      "id": "SystemE",
+      "id": "Theory.SystemE",
       "label": "SystemE",
-      "relPath": "GeometryTest/SystemE.lean"
+      "relPath": "GeometryTest/Theory/SystemE.lean"
     },
     {
-      "id": "TriangleCenters",
+      "id": "Theory.TriangleCenters",
       "label": "TriangleCenters",
-      "relPath": "GeometryTest/TriangleCenters.lean"
+      "relPath": "GeometryTest/Theory/TriangleCenters.lean"
     },
     {
-      "id": "WhatIfTest.Common",
-      "label": "Common",
-      "group": "WhatIfTest",
-      "relPath": "GeometryTest/WhatIfTest/Common.lean"
+      "id": "Theory.Core.Defs",
+      "label": "Defs",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/Defs.lean"
     },
     {
-      "id": "WhatIfTest.DKLMBridge",
-      "label": "DKLMBridge",
-      "group": "WhatIfTest",
-      "relPath": "GeometryTest/WhatIfTest/DKLMBridge.lean"
+      "id": "Theory.Core.ToPoly",
+      "label": "ToPoly",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/ToPoly.lean"
     },
     {
-      "id": "WhatIfTest.DKLMTactic",
-      "label": "DKLMTactic",
-      "group": "WhatIfTest",
-      "relPath": "GeometryTest/WhatIfTest/DKLMTactic.lean"
+      "id": "Theory.Core.Basic",
+      "label": "Basic",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/Basic.lean"
     },
     {
-      "id": "WhatIfTest.RayTest",
-      "label": "RayTest",
-      "group": "WhatIfTest",
-      "relPath": "GeometryTest/WhatIfTest/RayTest.lean"
+      "id": "Theory.Core.Diagram",
+      "label": "Diagram",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/Diagram.lean"
     },
     {
-      "id": "WhatIfTest.SbtwTest",
+      "id": "Theory.Core.Quad",
+      "label": "Quad",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/Quad.lean"
+    },
+    {
+      "id": "Theory.Core.Triangle",
+      "label": "Triangle",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/Triangle.lean"
+    },
+    {
+      "id": "Theory.Core.Transform",
+      "label": "Transform",
+      "group": "Core",
+      "relPath": "GeometryTest/Theory/Core/Transform.lean"
+    },
+    {
+      "id": "Theory.DKLM.SbtwTest",
       "label": "SbtwTest",
-      "group": "WhatIfTest",
-      "relPath": "GeometryTest/WhatIfTest/SbtwTest.lean"
+      "group": "DKLM",
+      "relPath": "GeometryTest/Theory/DKLM/SbtwTest.lean"
+    },
+    {
+      "id": "Theory.DKLM.RayTest",
+      "label": "RayTest",
+      "group": "DKLM",
+      "relPath": "GeometryTest/Theory/DKLM/RayTest.lean"
+    },
+    {
+      "id": "Theory.DKLM.DKLMBridge",
+      "label": "DKLMBridge",
+      "group": "DKLM",
+      "relPath": "GeometryTest/Theory/DKLM/DKLMBridge.lean"
+    },
+    {
+      "id": "Theory.DKLM.Common",
+      "label": "Common",
+      "group": "DKLM",
+      "relPath": "GeometryTest/Theory/DKLM/Common.lean"
+    },
+    {
+      "id": "Theory.DKLM.DKLMTactic",
+      "label": "DKLMTactic",
+      "group": "DKLM",
+      "relPath": "GeometryTest/Theory/DKLM/DKLMTactic.lean"
+    },
+    {
+      "id": "Theory.DKLM.Extras",
+      "label": "Extras",
+      "group": "DKLM",
+      "relPath": "GeometryTest/Theory/DKLM/Extras.lean"
+    },
+    {
+      "id": "Theory.DSEReasons.BasicTheorems",
+      "label": "BasicTheorems",
+      "group": "DSEReasons",
+      "relPath": "GeometryTest/Theory/DSEReasons/BasicTheorems.lean"
     }
   ]
 }
