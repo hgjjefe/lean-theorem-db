@@ -42,6 +42,8 @@ describe('UI & SVG Diagram rendering', () => {
 
     expect(html).toContain('>DSEReasons<');
     expect(html).toContain('>BasicTheorems<');
+    expect(html).toContain('dep-graph-btn');
+    expect(html).toContain('>Dependency Graph<');
 
     expect(html).toContain('Show theorem name');
     expect(html).toContain('Show premises &amp; conclusion');

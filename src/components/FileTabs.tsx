@@ -6,6 +6,7 @@ export interface FileTabsProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
   counts: Record<string, number>;
+  onOpenDependencyGraph?: () => void;
 }
 
 export const FileTabs: React.FC<FileTabsProps> = ({
@@ -13,6 +14,7 @@ export const FileTabs: React.FC<FileTabsProps> = ({
   activeTab,
   onSelectTab,
   counts,
+  onOpenDependencyGraph,
 }) => {
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set());
 
@@ -79,6 +81,18 @@ export const FileTabs: React.FC<FileTabsProps> = ({
             </button>
           );
         })}
+
+        {onOpenDependencyGraph && (
+          <button
+            type="button"
+            className="file-tab dep-graph-btn"
+            onClick={onOpenDependencyGraph}
+            title="Open interactive file dependency graph popup"
+          >
+            <span aria-hidden="true">☍</span>
+            <span className="file-tab-label">Dependency Graph</span>
+          </button>
+        )}
       </div>
 
       {groupOrder.length > 0 && (

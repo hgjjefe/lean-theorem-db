@@ -14,6 +14,7 @@ import { FileTabs } from './components/FileTabs';
 import { SearchBar } from './components/SearchBar';
 import { TheoremCard } from './components/TheoremCard';
 import { DiagramModal } from './components/DiagramModal';
+import { DependencyGraphModal } from './components/DependencyGraphModal';
 import { Pagination } from './components/Pagination';
 
 const theoremIndex = theoremIndexRaw as TheoremIndex;
@@ -55,6 +56,7 @@ export const App: React.FC = () => {
     entry: TheoremEntry;
     diagram: DiagramSpec;
   } | null>(null);
+  const [depGraphOpen, setDepGraphOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const listTopRef = useRef<HTMLDivElement | null>(null);
@@ -313,6 +315,7 @@ export const App: React.FC = () => {
           activeTab={activeTab}
           onSelectTab={setActiveTab}
           counts={tabCounts}
+          onOpenDependencyGraph={() => setDepGraphOpen(true)}
         />
 
         <div className="filter-toolbar" ref={listTopRef}>
@@ -477,6 +480,17 @@ export const App: React.FC = () => {
           entry={modalTarget.entry}
           diagram={modalTarget.diagram}
           onClose={() => setModalTarget(null)}
+        />
+      )}
+
+      {depGraphOpen && (
+        <DependencyGraphModal
+          theme={theme}
+          onClose={() => setDepGraphOpen(false)}
+          onSelectFileTab={(fileId) => {
+            setActiveTab(fileId);
+            setPage(1);
+          }}
         />
       )}
     </div>

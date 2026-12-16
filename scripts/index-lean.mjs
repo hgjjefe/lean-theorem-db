@@ -139,6 +139,19 @@ const payload = {
 
 fs.writeFileSync(outputPath, JSON.stringify(payload, null, 2), 'utf8');
 
+// Keep public/dependencies.html synced from GeometryTest/datafile/dependencies.html if present
+const depGraphSource = path.resolve(
+  config.leanProjectRoot,
+  'GeometryTest',
+  'datafile',
+  'dependencies.html'
+);
+if (fs.existsSync(depGraphSource)) {
+  const publicDir = path.join(projectRoot, 'public');
+  fs.mkdirSync(publicDir, { recursive: true });
+  fs.copyFileSync(depGraphSource, path.join(publicDir, 'dependencies.html'));
+}
+
 console.log(
   `Indexed ${allTheorems.length} declarations across ${fileSummaries.length} files -> src/data/theorems.json`
 );
