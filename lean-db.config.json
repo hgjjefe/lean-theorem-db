@@ -2,11 +2,6 @@
   "leanProjectRoot": "C:/Users/someone/Desktop/lean_theorem_prover/my_project",
   "files": [
     {
-      "id": "Theory.Construct",
-      "label": "Construct",
-      "relPath": "GeometryTest/Theory/Construct.lean"
-    },
-    {
       "id": "Theory.Diagrammatic",
       "label": "Diagrammatic",
       "relPath": "GeometryTest/Theory/Diagrammatic.lean"
@@ -64,6 +59,48 @@
       "relPath": "GeometryTest/Theory/Core/Transform.lean"
     },
     {
+      "id": "Theory.Construct.Line",
+      "label": "Line",
+      "group": "Construct",
+      "relPath": "GeometryTest/Theory/Construct/Line.lean"
+    },
+    {
+      "id": "Theory.Construct.Circle",
+      "label": "Circle",
+      "group": "Construct",
+      "relPath": "GeometryTest/Theory/Construct/Circle.lean"
+    },
+    {
+      "id": "Theory.Construct.Tangent",
+      "label": "Tangent",
+      "group": "Construct",
+      "relPath": "GeometryTest/Theory/Construct/Tangent.lean"
+    },
+    {
+      "id": "Theory.Construct.Inter",
+      "label": "Inter",
+      "group": "Construct",
+      "relPath": "GeometryTest/Theory/Construct/Inter.lean"
+    },
+    {
+      "id": "Theory.DSEReasons.BasicTheorems",
+      "label": "BasicTheorems",
+      "group": "DSEReasons",
+      "relPath": "GeometryTest/Theory/DSEReasons/BasicTheorems.lean"
+    },
+    {
+      "id": "Theory.DSEReasons.CircleTheorems",
+      "label": "CircleTheorems",
+      "group": "DSEReasons",
+      "relPath": "GeometryTest/Theory/DSEReasons/CircleTheorems.lean"
+    },
+    {
+      "id": "Theory.Olympiad.Circles",
+      "label": "Circles",
+      "group": "Olympiad",
+      "relPath": "GeometryTest/Theory/Olympiad/Circles.lean"
+    },
+    {
       "id": "Theory.DKLM.SbtwTest",
       "label": "SbtwTest",
       "group": "DKLM",
@@ -98,12 +135,6 @@
       "label": "Extras",
       "group": "DKLM",
       "relPath": "GeometryTest/Theory/DKLM/Extras.lean"
-    },
-    {
-      "id": "Theory.DSEReasons.BasicTheorems",
-      "label": "BasicTheorems",
-      "group": "DSEReasons",
-      "relPath": "GeometryTest/Theory/DSEReasons/BasicTheorems.lean"
     }
   ]
 }

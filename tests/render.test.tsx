@@ -16,7 +16,6 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('Lean Geometry Theorem Database');
     expect(html).toContain('>All<');
     expect(html).toContain('>Definitions<');
-    expect(html).toContain('>Construct<');
     expect(html).toContain('>Diagrammatic<');
     expect(html).toContain('>SystemE<');
     expect(html).toContain('>TriangleCenters<');
@@ -32,6 +31,19 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('>Triangle<');
     expect(html).toContain('>Transform<');
 
+    expect(html).toContain('>Construct<');
+    expect(html).toContain('>Line<');
+    expect(html).toContain('>Circle<');
+    expect(html).toContain('>Tangent<');
+    expect(html).toContain('>Inter<');
+
+    expect(html).toContain('>DSEReasons<');
+    expect(html).toContain('>BasicTheorems<');
+    expect(html).toContain('>CircleTheorems<');
+
+    expect(html).toContain('>Olympiad<');
+    expect(html).toContain('>Circles<');
+
     expect(html).toContain('>DKLM<');
     expect(html).toContain('>SbtwTest<');
     expect(html).toContain('>RayTest<');
@@ -40,8 +52,6 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('>DKLMTactic<');
     expect(html).toContain('>Extras<');
 
-    expect(html).toContain('>DSEReasons<');
-    expect(html).toContain('>BasicTheorems<');
     expect(html).toContain('dep-graph-btn');
     expect(html).toContain('>Dependency Graph<');
 
@@ -72,16 +82,17 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('aria-label="Diagram display size"');
   });
 
-  it('preserves SVG diagram lookup across refactored Theory files', () => {
+  it('covers 100% of public declarations across all 23 Theory files with SVG diagrams', () => {
     const allPublic = theoremIndex.theorems.filter((t) => !t.isPrivate);
-    expect(allPublic.length).toBeGreaterThan(550);
-    const withDiag = allPublic.filter((e) => Boolean(getDiagramForTheorem(e.id)));
-    expect(withDiag.length).toBeGreaterThan(500);
+    expect(allPublic.length).toBeGreaterThanOrEqual(737);
+    for (const entry of allPublic) {
+      expect(getDiagramForTheorem(entry.id), `Missing SVG diagram for ${entry.id}`).toBeDefined();
+    }
   });
 
-  it('renders all 560 SVG diagrams cleanly without NaN or undefined coordinates', () => {
+  it('renders all SVG diagrams cleanly without NaN or undefined coordinates', () => {
     const entries = Object.entries(DIAGRAMS);
-    expect(entries.length).toBeGreaterThanOrEqual(560);
+    expect(entries.length).toBeGreaterThanOrEqual(770);
     for (const [id, spec] of entries) {
       const svgHtml = renderToStaticMarkup(
         React.createElement(GeometryDiagram, { spec, width: 340, height: 210 })
@@ -94,9 +105,9 @@ describe('UI & SVG Diagram rendering', () => {
 
   it('renders Depends on and Used by chips inside expanded TheoremCard drawer', () => {
     const lookup = new Map(theoremIndex.theorems.map((t) => [t.id, t]));
-    const extAng = lookup.get('Theory.DSEReasons.BasicTheorems::IsCyclicQuad.ext_ang');
+    const extAng = lookup.get('Theory.DSEReasons.CircleTheorems::IsCyclicQuad.ext_ang');
     expect(extAng).toBeDefined();
-    expect(extAng!.dependsOn).toContain('Theory.DSEReasons.BasicTheorems::IsCyclicQuad.opp_angs');
+    expect(extAng!.dependsOn).toContain('Theory.DSEReasons.CircleTheorems::IsCyclicQuad.opp_angs');
     expect(extAng!.dependsOn).toContain('Theory.DSEReasons.BasicTheorems::adj_angs_on_st_line');
 
     const html = renderToStaticMarkup(

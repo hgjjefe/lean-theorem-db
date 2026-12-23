@@ -10,6 +10,10 @@ import sbtwTest from './sbtwTest.json';
 import common from './common.json';
 import dklmBridge from './dklmBridge.json';
 import dklmTactic from './dklmTactic.json';
+import coreExtras from './coreExtras.json';
+import constructExtras from './constructExtras.json';
+import olympiadDse from './olympiadDse.json';
+import dklmExtras from './dklmExtras.json';
 
 export const DIAGRAMS: Record<string, DiagramSpec> = {
   ...(abbrevs as unknown as Record<string, DiagramSpec>),
@@ -23,6 +27,10 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
   ...(common as unknown as Record<string, DiagramSpec>),
   ...(dklmBridge as unknown as Record<string, DiagramSpec>),
   ...(dklmTactic as unknown as Record<string, DiagramSpec>),
+  ...(coreExtras as unknown as Record<string, DiagramSpec>),
+  ...(constructExtras as unknown as Record<string, DiagramSpec>),
+  ...(olympiadDse as unknown as Record<string, DiagramSpec>),
+  ...(dklmExtras as unknown as Record<string, DiagramSpec>),
 };
 
 const DIAGRAMS_BY_FULLNAME: Record<string, DiagramSpec> = {};

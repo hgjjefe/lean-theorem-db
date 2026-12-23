@@ -1,0 +1,6896 @@
+{
+  "Theory.DSEReasons.BasicTheorems::corr_angs_equal": {
+    "caption": "R05. Equal corresponding angles (∠ABD = ∠CDE) imply AB ∥ CD.",
+    "points": {
+      "B": {
+        "x": 1.5,
+        "y": 2.2,
+        "labelOffset": [
+          -14,
+          -8
+        ],
+        "role": "base"
+      },
+      "A": {
+        "x": 4.4,
+        "y": 2.2,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 0.9,
+        "y": 0.8,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 4,
+        "y": 0.8,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "E": {
+        "x": 0.4,
+        "y": -0.37,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "A",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "D",
+        "p2": "C",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "E",
+        "p2": "B",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "B",
+        "c": "D",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "C",
+        "vertex": "D",
+        "c": "E",
+        "role": "given",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::alt_angs_equal": {
+    "caption": "R07. Equal alternate angles (∠ABC = ∠BCD, DiffSide A D B C) imply AB ∥ CD.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 2.4,
+        "labelOffset": [
+          -14,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 2.9,
+        "y": 2.4,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 1.8,
+        "y": 0.4,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 0.4,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "C",
+        "p2": "D",
+        "role": "conclusion",
+        "parallelMarks": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "B",
+        "c": "C",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "B",
+        "vertex": "C",
+        "c": "D",
+        "role": "given",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::int_angs_supp": {
+    "caption": "R09. Supplementary interior angles (∠ABD + ∠BDC = 180°) imply AB ∥ CD.",
+    "points": {
+      "B": {
+        "x": 1.2,
+        "y": 2.4,
+        "labelOffset": [
+          -14,
+          -8
+        ],
+        "role": "base"
+      },
+      "A": {
+        "x": 4.5,
+        "y": 2.4,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 0.5,
+        "y": 0.4,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 4.2,
+        "y": 0.4,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "conclusion"
+      }
+    },
+    "lines": [
+      {
+        "p1": "B",
+        "p2": "A",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "D",
+        "p2": "C",
+        "role": "conclusion",
+        "parallelMarks": 1
+      }
+    ],
+    "segments": [
+      {
+        "from": "B",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "B",
+        "c": "D",
+        "role": "given",
+        "arcs": 1,
+        "label": "α"
+      },
+      {
+        "a": "B",
+        "vertex": "D",
+        "c": "C",
+        "role": "given",
+        "arcs": 2,
+        "label": "180°−α"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::prop_of_isos_tri": {
+    "caption": "R13. In isosceles △ABC (AB = AC), median, altitude, and angle bisector from A coincide.",
+    "points": {
+      "A": {
+        "x": 2.2,
+        "y": 3.3,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 4.4,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "ticks": 2
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given",
+        "ticks": 2
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "D",
+        "c": "A",
+        "role": "conclusion",
+        "rightAngle": true
+      },
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "conclusion",
+        "arcs": 1
+      },
+      {
+        "a": "D",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::cong_AAS": {
+    "caption": "R22. AAS congruence: ∠B = ∠E, ∠C = ∠F, AB = DE ⟹ △ABC ≅ △DEF.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2.1,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.5,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5.1,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "base"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "B",
+        "c": "A",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "B",
+        "role": "given",
+        "arcs": 2
+      },
+      {
+        "a": "F",
+        "vertex": "E",
+        "c": "D",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "D",
+        "vertex": "F",
+        "c": "E",
+        "role": "given",
+        "arcs": 2
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::cong_RHS": {
+    "caption": "R23. RHS congruence: ∠B = ∠E = 90°, hypotenuse AC = DF, leg AB = DE ⟹ △ABC ≅ △DEF.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 2.2,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.2,
+        "y": 2.2,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given",
+        "ticks": 2
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "base"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "given",
+        "ticks": 2
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "B",
+        "c": "A",
+        "role": "given",
+        "rightAngle": true
+      },
+      {
+        "a": "F",
+        "vertex": "E",
+        "c": "D",
+        "role": "given",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::three_sides_prop": {
+    "caption": "R27. Three sides proportional (AB/DE = BC/EF = CA/FD = k) ⟹ △ABC ~ △DEF.",
+    "points": {
+      "A": {
+        "x": 0.8,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.9,
+        "y": 1.73,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "label": "kc"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given",
+        "label": "ka"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "given",
+        "label": "kb"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "given",
+        "label": "c"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "given",
+        "label": "a"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "given",
+        "label": "b"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::ratio_of_2_sides_inc_ang": {
+    "caption": "R28. Two sides proportional with equal included angle ∠B = ∠E ⟹ △ABC ~ △DEF.",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.85,
+        "y": 1.73,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "label": "kc"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given",
+        "label": "ka"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "given",
+        "label": "c"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "given",
+        "label": "a"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "B",
+        "c": "A",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "F",
+        "vertex": "E",
+        "c": "D",
+        "role": "given",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::Similar.corr_sides_AB_BC": {
+    "caption": "R29. Similar △ABC ~ △DEF ⟹ AB / DE = BC / EF.",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.85,
+        "y": 1.67,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.1
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "given",
+        "opacity": 0.1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "conclusion"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "conclusion"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "base"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::Similar.corr_sides_BC_CA": {
+    "caption": "Similar △ABC ~ △DEF ⟹ BC / EF = CA / FD.",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.85,
+        "y": 1.67,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.1
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "given",
+        "opacity": 0.1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "base"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "conclusion"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::Similar.corr_sides_CA_AB": {
+    "caption": "Similar △ABC ~ △DEF ⟹ CA / FD = AB / DE.",
+    "points": {
+      "A": {
+        "x": 0.7,
+        "y": 2.5,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 3.85,
+        "y": 1.67,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "base"
+      },
+      "F": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "given",
+        "opacity": 0.1
+      },
+      {
+        "vertices": [
+          "D",
+          "E",
+          "F"
+        ],
+        "role": "given",
+        "opacity": 0.1
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "role": "conclusion"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "base"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::triangle_inequality": {
+    "caption": "R31. Triangle inequality: AB + BC > AC (and cyclic permutations) for non-collinear A, B, C.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.9,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 4.8,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion",
+        "label": "c"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion",
+        "label": "a"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given",
+        "label": "b < a + c"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::prop_of_incenter": {
+    "caption": "R32. Incenter I lies on all three internal angle bisectors of △ABC.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "A",
+        "to": "I",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "I",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "I",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "I",
+        "role": "conclusion",
+        "arcs": 1
+      },
+      {
+        "a": "I",
+        "vertex": "A",
+        "c": "C",
+        "role": "conclusion",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::prop_of_centroid": {
+    "caption": "R33. Centroid G: cevian through G hits the opposite side at its midpoint (X, Y, Z).",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 3.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "G": {
+        "x": 2.2,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "X": {
+        "x": 2.5,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      },
+      "Y": {
+        "x": 3.3,
+        "y": 1.8,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "Z": {
+        "x": 0.8,
+        "y": 1.8,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "A",
+        "to": "X",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "Y",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "Z",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::prop_of_orthocenter": {
+    "caption": "R34. Orthocenter H: lines AH, BH, CH are perpendicular to opposite sides BC, CA, AB.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.8,
+        "y": 3.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "H": {
+        "x": 1.8,
+        "y": 1.6,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 1.8,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "aux",
+        "label": ""
+      },
+      "R": {
+        "x": 1,
+        "y": 2,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "aux",
+        "label": ""
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "Q",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "R",
+        "role": "conclusion"
+      },
+      {
+        "from": "A",
+        "to": "H",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "C",
+        "vertex": "Q",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true
+      },
+      {
+        "a": "B",
+        "vertex": "R",
+        "c": "C",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::prop_of_circumcenter": {
+    "caption": "R35. Circumcenter O lies on the perpendicular bisectors of all three sides.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "Mab": {
+        "x": 2.6,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "aux",
+        "label": ""
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "Mab",
+        "role": "base",
+        "ticks": 1
+      },
+      {
+        "from": "Mab",
+        "to": "B",
+        "role": "base",
+        "ticks": 1
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "to": "Mab",
+        "role": "conclusion"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "Mab",
+        "c": "O",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::opp_sides_equal": {
+    "caption": "R38. Opposite sides equal (AB = CD and BC = DA) ⟹ ABCD is a parallelogram.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 3.6,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 4.6,
+        "y": 2.4,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 1,
+        "y": 2.4,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "ticks": 1,
+        "parallelMarks": 1
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "ticks": 1,
+        "parallelMarks": 1
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given",
+        "ticks": 2,
+        "parallelMarks": 2
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "given",
+        "ticks": 2,
+        "parallelMarks": 2
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::isConvexQuad_rot": {
+    "caption": "Cyclic rotation of vertices preserves convexity: IsConvexQuad A B C D → IsConvexQuad B C D A.",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 4.8,
+        "y": 2.6,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1,
+        "y": 3,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::convexQuad_opp_cross_neg": {
+    "caption": "In convex quad ABCD, cross2(A−B, C−B) and cross2(A−D, C−D) have opposite signs (B, D across AC).",
+    "points": {
+      "A": {
+        "x": 0.2,
+        "y": 0.2,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 4.2,
+        "y": 0.2,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 4.7,
+        "y": 2.7,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 0.9,
+        "y": 2.9,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::opp_angs_equal": {
+    "caption": "R39. Opposite angles equal (∠B = ∠D and ∠C = ∠A) in convex quad ⟹ parallelogram.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 3.6,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 4.6,
+        "y": 2.4,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 1,
+        "y": 2.4,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion",
+        "parallelMarks": 2
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "conclusion",
+        "parallelMarks": 2
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "A",
+        "c": "D",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "D",
+        "vertex": "C",
+        "c": "B",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "C",
+        "vertex": "B",
+        "c": "A",
+        "role": "given",
+        "arcs": 2
+      },
+      {
+        "a": "A",
+        "vertex": "D",
+        "c": "C",
+        "role": "given",
+        "arcs": 2
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::diags_bisect_each_other": {
+    "caption": "R40. Diagonals AC and BD bisecting each other at E ⟹ ABCD is a parallelogram.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 3.6,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 4.6,
+        "y": 2.4,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 1,
+        "y": 2.4,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "base"
+      },
+      "E": {
+        "x": 2.3,
+        "y": 1.2,
+        "labelOffset": [
+          0,
+          -16
+        ],
+        "role": "given"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "A",
+        "to": "E",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "E",
+        "to": "C",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "B",
+        "to": "E",
+        "role": "given",
+        "ticks": 2
+      },
+      {
+        "from": "E",
+        "to": "D",
+        "role": "given",
+        "ticks": 2
+      }
+    ]
+  },
+  "Theory.DSEReasons.BasicTheorems::opp_sides_equal_and_prll": {
+    "caption": "R41. One pair of opposite sides equal and parallel (AB = CD, AB ∥ CD) ⟹ parallelogram.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 3.6,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 4.6,
+        "y": 2.4,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "base"
+      },
+      "D": {
+        "x": 1,
+        "y": 2.4,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "base"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "role": "conclusion",
+        "opacity": 0.12
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given",
+        "ticks": 1,
+        "parallelMarks": 1
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "ticks": 1,
+        "parallelMarks": 1
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "A",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::perp_from_center_to_chord_bisects_chord": {
+    "caption": "C01. Perpendicular OM from center O to chord AB bisects AB (AM = MB).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.6,
+        "y": -1.2,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.6,
+        "y": -1.2,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": -1.2,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "M",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "M",
+        "c": "O",
+        "role": "given",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::line_joining_center_to_midpt_of_chord_perp_chord": {
+    "caption": "C02. Segment joining center O to midpoint M of chord AB is perpendicular to AB.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.6,
+        "y": -1.2,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.6,
+        "y": -1.2,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": -1.2,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "M",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "M",
+        "c": "O",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::perp_bisector_of_chord_passes_through_center": {
+    "caption": "C03. Perpendicular bisector of chord AB passes through the circle center O.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -1.6,
+        "y": -1.2,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.6,
+        "y": -1.2,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 0,
+        "y": -1.2,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": 0,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "M",
+        "p2": "T",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "M",
+        "role": "given",
+        "ticks": 1
+      },
+      {
+        "from": "M",
+        "to": "B",
+        "role": "given",
+        "ticks": 1
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "M",
+        "c": "O",
+        "role": "given",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::ang_at_center_twice_ang_at_circum": {
+    "caption": "C06. Angle at center ∠AOB = 2 · ∠APB for P on the major arc.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          14,
+          -2
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.72,
+        "y": -1.205,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.72,
+        "y": -1.205,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": -0.544,
+        "y": 2.028,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "O",
+        "c": "B",
+        "role": "conclusion",
+        "arcs": 2,
+        "label": "2θ"
+      },
+      {
+        "a": "A",
+        "vertex": "P",
+        "c": "B",
+        "role": "given",
+        "arcs": 1,
+        "label": "θ"
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::ang_at_center_twice_ang_at_circum_reflex": {
+    "caption": "C06b. Reflex angle at center reflex∠AOB = 2 · ∠APB for P on the minor arc.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          -16
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.973,
+        "y": -0.718,
+        "labelOffset": [
+          -14,
+          8
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.973,
+        "y": -0.718,
+        "labelOffset": [
+          14,
+          8
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0,
+        "y": -2.1,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "B",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "P",
+        "c": "B",
+        "role": "given",
+        "arcs": 1,
+        "label": "θ"
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": 1,
+        "text": "reflex∠AOB = 2θ",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::ang_in_semi_circle": {
+    "caption": "C07. Angle in a semicircle: diameter AB subtends ∠ACB = 90°.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -2.1,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.1,
+        "y": 0,
+        "labelOffset": [
+          14,
+          4
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -0.986,
+        "y": 1.854,
+        "labelOffset": [
+          -6,
+          -14
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "B",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::converse_of_ang_in_semi_circle": {
+    "caption": "C08. Converse of angle in a semicircle: ∠ACB = 90° on Ω ⟹ AB is a diameter.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": -2.1,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.1,
+        "y": 0,
+        "labelOffset": [
+          14,
+          4
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 0.986,
+        "y": 1.854,
+        "labelOffset": [
+          8,
+          -14
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "O",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "B",
+        "role": "given",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::ang_in_the_same_segment": {
+    "caption": "C09. Angles in the same segment: C, D on same side of chord AB ⟹ ∠ACB = ∠ADB.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "A": {
+        "x": -1.819,
+        "y": -1.05,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.819,
+        "y": -1.05,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.205,
+        "y": 1.72,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.113,
+        "y": 1.781,
+        "labelOffset": [
+          12,
+          -12
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "role": "conclusion"
+      },
+      {
+        "from": "D",
+        "to": "B",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "B",
+        "role": "conclusion",
+        "arcs": 1
+      },
+      {
+        "a": "A",
+        "vertex": "D",
+        "c": "B",
+        "role": "conclusion",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::tangent_perp_radius": {
+    "caption": "C21. Tangent line l at T ∈ Ω is perpendicular to radius OT.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": 0,
+        "y": 1.9,
+        "labelOffset": [
+          -12,
+          -14
+        ],
+        "role": "given"
+      },
+      "L1": {
+        "x": -2.8,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 2.8,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "T",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "given",
+        "label": "l"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "T",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "L2",
+        "vertex": "T",
+        "c": "O",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::converse_of_tangent_perp_radius": {
+    "caption": "C22. Converse: line l through T ∈ Ω with l ⟂ OT is tangent to Ω at T.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": 0,
+        "y": 1.9,
+        "labelOffset": [
+          -12,
+          -14
+        ],
+        "role": "given"
+      },
+      "L1": {
+        "x": -2.8,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 2.8,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "T",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "l"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "T",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "L2",
+        "vertex": "T",
+        "c": "O",
+        "role": "given",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::tangent_prop": {
+    "caption": "C23. Two tangents from T to Ω: TP = TQ, ∠TOP = ∠TOQ, and ∠OTP = ∠OTQ.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": 3.4,
+        "y": 0,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.753,
+        "y": 1.412,
+        "labelOffset": [
+          4,
+          -14
+        ],
+        "role": "given"
+      },
+      "Q": {
+        "x": 0.753,
+        "y": -1.412,
+        "labelOffset": [
+          4,
+          16
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "T",
+        "to": "P",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "T",
+        "to": "Q",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "O",
+        "to": "P",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "Q",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "T",
+        "role": "conclusion",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "P",
+        "vertex": "T",
+        "c": "O",
+        "role": "conclusion",
+        "arcs": 1
+      },
+      {
+        "a": "O",
+        "vertex": "T",
+        "c": "Q",
+        "role": "conclusion",
+        "arcs": 1
+      },
+      {
+        "a": "T",
+        "vertex": "O",
+        "c": "P",
+        "role": "conclusion",
+        "arcs": 2
+      },
+      {
+        "a": "Q",
+        "vertex": "O",
+        "c": "T",
+        "role": "conclusion",
+        "arcs": 2
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::ang_in_alt_segment": {
+    "caption": "C24. Alternate segment theorem: tangent l at A, chord AB ⟹ ∠BAP = ∠BCA.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "A": {
+        "x": 0,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.722,
+        "y": 0.803,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.221,
+        "y": 1.455,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 2.6,
+        "y": -1.9,
+        "labelOffset": [
+          10,
+          14
+        ],
+        "role": "given"
+      },
+      "L1": {
+        "x": -2.4,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "P",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "P",
+        "vertex": "A",
+        "c": "B",
+        "role": "conclusion",
+        "arcs": 1
+      },
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "B",
+        "role": "conclusion",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::converse_of_ang_in_alt_segment": {
+    "caption": "C25. Converse: if ∠BAP = ∠BCA (P, C opposite sides of AB), then AP is tangent to Ω at A.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "A": {
+        "x": 0,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.722,
+        "y": 0.803,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.221,
+        "y": 1.455,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 2.6,
+        "y": -1.9,
+        "labelOffset": [
+          10,
+          14
+        ],
+        "role": "given"
+      },
+      "L1": {
+        "x": -2.4,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "P",
+        "role": "conclusion",
+        "label": "l"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ],
+    "angles": [
+      {
+        "a": "P",
+        "vertex": "A",
+        "c": "B",
+        "role": "given",
+        "arcs": 1
+      },
+      {
+        "a": "A",
+        "vertex": "C",
+        "c": "B",
+        "role": "given",
+        "arcs": 1
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::prop_of_two_touching_circles": {
+    "caption": "C26. Centers O₁, O₂ and tangency point A of two touching circles are collinear.",
+    "points": {
+      "O1": {
+        "x": -1.7,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::prop_of_two_touching_circles_ext": {
+    "caption": "C26 (external). Externally tangent circles satisfy Sbtw O₁ A O₂.",
+    "points": {
+      "O1": {
+        "x": -1.7,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O1",
+        "to": "O2",
+        "role": "conclusion"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "O1",
+        "mid": "A",
+        "to": "O2",
+        "role": "conclusion",
+        "offset": -22
+      }
+    ]
+  },
+  "Theory.DSEReasons.CircleTheorems::prop_of_two_touching_circles_int": {
+    "caption": "C26 (internal). Internally tangent circles: smaller center lies strictly between larger center and A.",
+    "points": {
+      "O1": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 0.9,
+        "y": 0,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "conclusion",
+        "label": "O₂"
+      },
+      "A": {
+        "x": 2.1,
+        "y": 0,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O1",
+        "to": "A",
+        "role": "conclusion"
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "O1",
+        "mid": "O2",
+        "to": "A",
+        "role": "conclusion",
+        "offset": 20
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power": {
+    "caption": "power P Ω = OP² − R² (positive outside, 0 on Ω, negative inside).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.2,
+        "y": 0.8,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "R": {
+        "x": 1.8,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.8,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "label": "OP² − R²"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_eq_zero_iff": {
+    "caption": "power P Ω = 0 ↔ P ∈ Ω.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 1.338,
+        "y": 1.204,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "P",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "label": "OP = R"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_pos_iff": {
+    "caption": "power P Ω > 0 ↔ P lies strictly outside Ω (R < dist O P).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 3.1,
+        "y": 0.9,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.7,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "label": "OP > R"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_neg_iff": {
+    "caption": "power P Ω < 0 ↔ P lies strictly inside Ω (dist O P < R).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": 0.95,
+        "y": 0.55,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.9,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "P",
+        "role": "conclusion",
+        "label": "OP < R"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_of_point": {
+    "caption": "Unified Power of a Point: ⟨A − P, B − P⟩ = power P Ω for any secant, chord, or tangent.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.748,
+        "y": 0.074,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.618,
+        "y": 0.667,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion"
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": -2.2,
+        "text": "⟨A−P, B−P⟩ = power P Ω",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::dist_mul_dist_eq_abs_power": {
+    "caption": "Unsigned Power of a Point: PA · PB = |power P Ω|.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.748,
+        "y": 0.074,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.618,
+        "y": 0.667,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "A",
+        "role": "conclusion"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      }
+    ],
+    "labels": [
+      {
+        "x": 0,
+        "y": -2.2,
+        "text": "PA · PB = |power P Ω|",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_of_point_inner_eq": {
+    "caption": "Two-line Power of a Point (signed): ⟨A − P, B − P⟩ = ⟨C − P, D − P⟩.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.748,
+        "y": 0.074,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.618,
+        "y": 0.667,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.611,
+        "y": -0.684,
+        "labelOffset": [
+          -10,
+          14
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.003,
+        "y": -1.434,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_of_point_eq": {
+    "caption": "Two-line Power of a Point (unsigned): PA · PB = PC · PD (covers chord, secant, tangent).",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.748,
+        "y": 0.074,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.618,
+        "y": 0.667,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.611,
+        "y": -0.684,
+        "labelOffset": [
+          -10,
+          14
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.003,
+        "y": -1.434,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "P",
+        "to": "D",
+        "role": "conclusion"
+      }
+    ],
+    "labels": [
+      {
+        "x": -0.2,
+        "y": -2.25,
+        "text": "PA · PB = PC · PD",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_of_point_tangent": {
+    "caption": "Tangent case of Power of a Point: PT² = power P Ω.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "given"
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": -0.835,
+        "y": -1.538,
+        "labelOffset": [
+          -4,
+          -15
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "T",
+        "role": "conclusion",
+        "label": "PT² = power"
+      },
+      {
+        "from": "O",
+        "to": "T",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "P",
+        "vertex": "T",
+        "c": "O",
+        "role": "aux",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_of_point_chord": {
+    "caption": "Intersecting chord case (Sbtw A P B): PA · PB = −power P Ω.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "aux"
+      },
+      "P": {
+        "x": -0.45,
+        "y": -0.2,
+        "labelOffset": [
+          0,
+          -15
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.616,
+        "y": -0.671,
+        "labelOffset": [
+          -14,
+          8
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.629,
+        "y": 0.64,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.476,
+        "y": 0.94,
+        "labelOffset": [
+          -12,
+          -12
+        ],
+        "role": "aux"
+      },
+      "D": {
+        "x": 0.78,
+        "y": -1.566,
+        "labelOffset": [
+          12,
+          12
+        ],
+        "role": "aux"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::power_of_point_secant": {
+    "caption": "External secant case (Sbtw P A B): PA · PB = power P Ω.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          14
+        ],
+        "role": "aux"
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.748,
+        "y": 0.074,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.618,
+        "y": 0.667,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "B",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::concyclic_of_power_of_point": {
+    "caption": "Converse of Power of a Point: ⟨A−P, B−P⟩ = ⟨C−P, D−P⟩ ⟹ A, B, C, D are concyclic.",
+    "points": {
+      "O": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "P": {
+        "x": -3.3,
+        "y": -0.2,
+        "labelOffset": [
+          -14,
+          4
+        ],
+        "role": "given"
+      },
+      "A": {
+        "x": -1.748,
+        "y": 0.074,
+        "labelOffset": [
+          -8,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 1.618,
+        "y": 0.667,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": -1.611,
+        "y": -0.684,
+        "labelOffset": [
+          -10,
+          14
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 1.003,
+        "y": -1.434,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "radius": 1.75,
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "P",
+        "to": "D",
+        "role": "given"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis": {
+    "caption": "IsRadicalAxis L Ω₁ Ω₂: locus of points P with power P Ω₁ = power P Ω₂.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "P": {
+        "x": 0.29,
+        "y": 2.1,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::radicalAxis": {
+    "caption": "radicalAxis Ω₁ Ω₂: explicit line constructor for the radical axis of Ω₁ and Ω₂.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "M": {
+        "x": 0.29,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "aux"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "radAxis"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O1",
+        "to": "O2",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::isRadicalAxis_radicalAxis": {
+    "caption": "If O₁ ≠ O₂, then radicalAxis Ω₁ Ω₂ satisfies IsRadicalAxis.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.unique": {
+    "caption": "Uniqueness: two radical axes of Ω₁, Ω₂ must coincide (L₁ = L₂).",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "L₁ = L₂"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.eq_radicalAxis": {
+    "caption": "Any radical axis L of Ω₁, Ω₂ equals radicalAxis Ω₁ Ω₂.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::exists_unique_radicalAxis": {
+    "caption": "Two non-concentric circles Ω₁, Ω₂ have a unique radical axis (∃! L).",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "∃! L"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.symm": {
+    "caption": "Symmetry: IsRadicalAxis L Ω₁ Ω₂ → IsRadicalAxis L Ω₂ Ω₁.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::radicalAxis_comm": {
+    "caption": "radicalAxis Ω₁ Ω₂ = radicalAxis Ω₂ Ω₁.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.mem_of_mem_inter": {
+    "caption": "Any intersection point A ∈ Ω₁ ∩ Ω₂ lies on the radical axis L.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "A": {
+        "x": 0.29,
+        "y": 1.009,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion",
+        "label": "L"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.eq_line_of_inter": {
+    "caption": "For two intersecting circles meeting at A ≠ B, their radical axis is the line AB.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "A": {
+        "x": 0.29,
+        "y": 1.009,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0.29,
+        "y": -1.009,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A",
+        "p2": "B",
+        "role": "conclusion",
+        "label": "L = A—B"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.perp_centers": {
+    "caption": "The radical axis L of Ω₁, Ω₂ is perpendicular to the line of centers O₁O₂.",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "M": {
+        "x": 0.29,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          14
+        ],
+        "role": "aux",
+        "label": ""
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2": {
+        "x": 0.29,
+        "y": 2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "L2",
+        "role": "conclusion"
+      },
+      {
+        "p1": "O1",
+        "p2": "O2",
+        "role": "given"
+      }
+    ],
+    "angles": [
+      {
+        "a": "O2",
+        "vertex": "M",
+        "c": "L2",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::IsRadicalAxis.dist_tangent_eq": {
+    "caption": "Tangents from any point P on the radical axis to Ω₁ and Ω₂ have equal length (PT₁ = PT₂).",
+    "points": {
+      "O1": {
+        "x": -1.2,
+        "y": 0,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.4,
+        "y": 0,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "P": {
+        "x": 0.29,
+        "y": 2.5,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      },
+      "T1": {
+        "x": -1.845,
+        "y": 1.68,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "conclusion",
+        "label": "T₁"
+      },
+      "T2": {
+        "x": 2.213,
+        "y": 1.261,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion",
+        "label": "T₂"
+      },
+      "L1": {
+        "x": 0.29,
+        "y": -2.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.8,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.5,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "L1",
+        "p2": "P",
+        "role": "aux",
+        "dashed": true
+      }
+    ],
+    "segments": [
+      {
+        "from": "P",
+        "to": "T1",
+        "role": "conclusion",
+        "ticks": 1
+      },
+      {
+        "from": "P",
+        "to": "T2",
+        "role": "conclusion",
+        "ticks": 1
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::radical_center_theorem": {
+    "caption": "Radical Center Theorem: three pairwise radical axes concur at a unique radical center R.",
+    "points": {
+      "O1": {
+        "x": -1.9,
+        "y": -0.6,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.8,
+        "y": -0.4,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "O3": {
+        "x": -0.1,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given",
+        "label": "O₃"
+      },
+      "R": {
+        "x": -0.037,
+        "y": 0.3,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "A1": {
+        "x": 0.141,
+        "y": -2.993,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "A2": {
+        "x": -0.129,
+        "y": 1.999,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "B1": {
+        "x": 2.846,
+        "y": 2.406,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "B2": {
+        "x": -1.191,
+        "y": -0.544,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "C1": {
+        "x": -3.049,
+        "y": 2.236,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "C2": {
+        "x": 1.157,
+        "y": -0.468,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.45,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.3,
+        "role": "given"
+      },
+      {
+        "center": "O3",
+        "radius": 1.2,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A1",
+        "p2": "A2",
+        "role": "conclusion"
+      },
+      {
+        "p1": "B1",
+        "p2": "B2",
+        "role": "conclusion"
+      },
+      {
+        "p1": "C1",
+        "p2": "C2",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::radical_axes_concurrent": {
+    "caption": "For circles Ω₁, Ω₂, Ω₃ with non-collinear centers, radicalAxis Ωᵢ Ωⱼ concur at unique R.",
+    "points": {
+      "O1": {
+        "x": -1.9,
+        "y": -0.6,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 1.8,
+        "y": -0.4,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "O3": {
+        "x": -0.1,
+        "y": 2.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given",
+        "label": "O₃"
+      },
+      "R": {
+        "x": -0.037,
+        "y": 0.3,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "conclusion"
+      },
+      "A1": {
+        "x": 0.141,
+        "y": -2.993,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "A2": {
+        "x": -0.129,
+        "y": 1.999,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "B1": {
+        "x": 2.846,
+        "y": 2.406,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "B2": {
+        "x": -1.191,
+        "y": -0.544,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "C1": {
+        "x": -3.049,
+        "y": 2.236,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "C2": {
+        "x": 1.157,
+        "y": -0.468,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1.45,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 1.3,
+        "role": "given"
+      },
+      {
+        "center": "O3",
+        "radius": 1.2,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "A1",
+        "p2": "A2",
+        "role": "conclusion"
+      },
+      {
+        "p1": "B1",
+        "p2": "B2",
+        "role": "conclusion"
+      },
+      {
+        "p1": "C1",
+        "p2": "C2",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::radical_axes_parallel_of_collinear": {
+    "caption": "If three circles have collinear centers O₁, O₂, O₃, their three radical axes are mutually parallel.",
+    "points": {
+      "O1": {
+        "x": -2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given",
+        "label": "O₁"
+      },
+      "O2": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given",
+        "label": "O₂"
+      },
+      "O3": {
+        "x": 2.2,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given",
+        "label": "O₃"
+      },
+      "L1a": {
+        "x": -1,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L1b": {
+        "x": -1,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2a": {
+        "x": 1.15,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L2b": {
+        "x": 1.15,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L3a": {
+        "x": 0.08,
+        "y": -1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "L3b": {
+        "x": 0.08,
+        "y": 1.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O1",
+        "radius": 1,
+        "role": "given"
+      },
+      {
+        "center": "O2",
+        "radius": 0.85,
+        "role": "given"
+      },
+      {
+        "center": "O3",
+        "radius": 0.95,
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "O1",
+        "p2": "O3",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "p1": "L1a",
+        "p2": "L1b",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "L2a",
+        "p2": "L2b",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "p1": "L3a",
+        "p2": "L3b",
+        "role": "conclusion",
+        "parallelMarks": 1
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::circumradius": {
+    "caption": "circumradius A B C = dist (circumcenter A B C) A = R.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "label": "R"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::inradius": {
+    "caption": "inradius A B C = 2 · △ABC / (a + b + c) = r.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": 1.938,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "aux",
+        "label": ""
+      }
+    },
+    "circles": [
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "I",
+        "to": "T",
+        "role": "conclusion",
+        "label": "r"
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "T",
+        "c": "I",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::circumradius_eq_of_isCircumcenter": {
+    "caption": "If O is the circumcenter of △ABC, then dist O A = circumradius A B C.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "label": "R"
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "aux",
+        "dashed": true
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::inradius_pos": {
+    "caption": "For non-collinear A, B, C, inradius A B C > 0.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "conclusion"
+      }
+    },
+    "circles": [
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ],
+    "labels": [
+      {
+        "x": 1.9378399046227779,
+        "y": 0.7012309541375542,
+        "text": "r > 0",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::circumradius_area_eq": {
+    "caption": "4 · R · △ABC = a · b · c.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          12,
+          -8
+        ],
+        "role": "given"
+      }
+    },
+    "polygons": [
+      {
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "role": "conclusion",
+        "opacity": 0.14
+      }
+    ],
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base",
+        "label": "c"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base",
+        "label": "a"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base",
+        "label": "b"
+      },
+      {
+        "from": "O",
+        "to": "A",
+        "role": "conclusion",
+        "label": "R"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::inradius_eq_of_isTangent": {
+    "caption": "Circle ω centered at incenter I and tangent to sideline BC has radius r = inradius A B C.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          -12,
+          -10
+        ],
+        "role": "given"
+      },
+      "T": {
+        "x": 1.938,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "conclusion",
+        "label": ""
+      }
+    },
+    "circles": [
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "I",
+        "to": "T",
+        "role": "conclusion",
+        "label": "r"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::euler_OI_sq": {
+    "caption": "Euler's Theorem: OI² = R(R − 2r) for circumcenter O and incenter I.",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "to": "I",
+        "role": "conclusion",
+        "label": "OI"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::euler_OI_sq'": {
+    "caption": "Euler's Theorem (circumradius/inradius form): OI² = R(R − 2r).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "to": "I",
+        "role": "conclusion"
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "role": "aux",
+        "dashed": true,
+        "label": "R"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::euler_OI_sq_circles": {
+    "caption": "Euler's Theorem for circumcircle Ω and incircle ω: dist(Ω.center, ω.center)² = R(R − 2r).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      },
+      {
+        "from": "O",
+        "to": "I",
+        "role": "conclusion",
+        "label": "OI"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::euler_inequality": {
+    "caption": "Euler's Inequality: 2r ≤ R (since OI² = R(R − 2r) ≥ 0).",
+    "points": {
+      "A": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "base"
+      },
+      "B": {
+        "x": 5.2,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "base"
+      },
+      "C": {
+        "x": 1.4,
+        "y": 3.8,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "base"
+      },
+      "O": {
+        "x": 2.6,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          -8
+        ],
+        "role": "given"
+      },
+      "I": {
+        "x": 1.938,
+        "y": 1.351,
+        "labelOffset": [
+          -14,
+          6
+        ],
+        "role": "given"
+      }
+    },
+    "circles": [
+      {
+        "center": "O",
+        "through": "A",
+        "role": "conclusion"
+      },
+      {
+        "center": "I",
+        "radius": 1.351,
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.6000000000000005,
+        "y": -1.4,
+        "text": "2r ≤ R",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::miquel_point_circles": {
+    "caption": "Miquel's Theorem: circles ωA(AEF), ωB(BFD), ωC(CDE) concur at a unique Miquel point M.",
+    "points": {
+      "A": {
+        "x": 1.8,
+        "y": 3.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 3.464,
+        "y": 1.728,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 0.792,
+        "y": 1.584,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 2.4,
+        "y": 0.781,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "OA": {
+        "x": 2.099,
+        "y": 2.19,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OB": {
+        "x": 1.2,
+        "y": 0.39,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OC": {
+        "x": 3.7,
+        "y": 0.391,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "OA",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "OB",
+        "through": "B",
+        "role": "given"
+      },
+      {
+        "center": "OC",
+        "through": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::miquel_point_exists_unique": {
+    "caption": "Miquel's Theorem (unique M): circumcircles of △AEF, △BFD, △CDE meet at a unique point M.",
+    "points": {
+      "A": {
+        "x": 1.8,
+        "y": 3.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 3.464,
+        "y": 1.728,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 0.792,
+        "y": 1.584,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 2.4,
+        "y": 0.781,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "OA": {
+        "x": 2.099,
+        "y": 2.19,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OB": {
+        "x": 1.2,
+        "y": 0.39,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OC": {
+        "x": 3.7,
+        "y": 0.391,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "OA",
+        "through": "A",
+        "role": "conclusion"
+      },
+      {
+        "center": "OB",
+        "through": "B",
+        "role": "conclusion"
+      },
+      {
+        "center": "OC",
+        "through": "C",
+        "role": "conclusion"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::miquel_point_exists": {
+    "caption": "Miquel's Theorem (existence): there exists M lying on circumcircles of AEF, BFD, CDE.",
+    "points": {
+      "A": {
+        "x": 1.8,
+        "y": 3.6,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 5,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 0,
+        "labelOffset": [
+          0,
+          15
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 3.464,
+        "y": 1.728,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 0.792,
+        "y": 1.584,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 2.4,
+        "y": 0.781,
+        "labelOffset": [
+          14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "OA": {
+        "x": 2.099,
+        "y": 2.19,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OB": {
+        "x": 1.2,
+        "y": 0.39,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OC": {
+        "x": 3.7,
+        "y": 0.391,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "OA",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "OB",
+        "through": "B",
+        "role": "given"
+      },
+      {
+        "center": "OC",
+        "through": "C",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  },
+  "Theory.Olympiad.Circles::miquel_point_complete_quad": {
+    "caption": "Complete Quadrilateral Miquel Point: collinear D, E, F ⟹ all 4 circumcircles (ABC, AEF, BFD, CDE) concur at M.",
+    "points": {
+      "A": {
+        "x": 1.6,
+        "y": 3.2,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 0,
+        "y": 0,
+        "labelOffset": [
+          -14,
+          12
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 4.4,
+        "y": 0,
+        "labelOffset": [
+          8,
+          15
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 6.674,
+        "y": 0,
+        "labelOffset": [
+          14,
+          12
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 3.504,
+        "y": 1.024,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 0.928,
+        "y": 1.856,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "given"
+      },
+      "M": {
+        "x": 3.544,
+        "y": 2.861,
+        "labelOffset": [
+          -14,
+          -10
+        ],
+        "role": "conclusion"
+      },
+      "O0": {
+        "x": 2.2,
+        "y": 0.9,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OA": {
+        "x": 2.386,
+        "y": 1.967,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OB": {
+        "x": 3.337,
+        "y": -0.509,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "OC": {
+        "x": 5.537,
+        "y": 1.899,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "circles": [
+      {
+        "center": "O0",
+        "through": "A",
+        "role": "conclusion"
+      },
+      {
+        "center": "OA",
+        "through": "A",
+        "role": "given"
+      },
+      {
+        "center": "OB",
+        "through": "B",
+        "role": "aux",
+        "dashed": true
+      },
+      {
+        "center": "OC",
+        "through": "C",
+        "role": "given"
+      }
+    ],
+    "lines": [
+      {
+        "p1": "F",
+        "p2": "D",
+        "role": "given"
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "base"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "role": "base"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "role": "base"
+      }
+    ]
+  }
+}

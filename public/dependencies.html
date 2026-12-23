@@ -361,11 +361,16 @@
       'Core.Quad': 'Theory.Core.Quad',
       'Core.Triangle': 'Theory.Core.Triangle',
       'Core.Transform': 'Theory.Core.Transform',
-      'Construct': 'Theory.Construct',
+      'Construct.Line': 'Theory.Construct.Line',
+      'Construct.Circle': 'Theory.Construct.Circle',
+      'Construct.Tangent': 'Theory.Construct.Tangent',
+      'Construct.Inter': 'Theory.Construct.Inter',
       'Diagrammatic': 'Theory.Diagrammatic',
       'SystemE': 'Theory.SystemE',
       'TriangleCenters': 'Theory.TriangleCenters',
       'BasicTheorems': 'Theory.DSEReasons.BasicTheorems',
+      'CircleTheorems': 'Theory.DSEReasons.CircleTheorems',
+      'Olympiad.Circles': 'Theory.Olympiad.Circles',
       'DKLM.SbtwTest': 'Theory.DKLM.SbtwTest',
       'DKLM.RayTest': 'Theory.DKLM.RayTest',
       'DKLM.DKLMBridge': 'Theory.DKLM.DKLMBridge',
@@ -379,8 +384,8 @@
         groups: [
           { label: 'External', x: 30, y: 18, w: 1180, h: 92 },
           { label: 'Theory / Core (7 files) + Abbrevs Barrel', x: 30, y: 132, w: 1180, h: 272 },
-          { label: 'Theory / Libraries & DSEReasons', x: 30, y: 426, w: 1180, h: 192 },
-          { label: 'Theory / DKLM (6 files)', x: 30, y: 640, w: 1180, h: 204 },
+          { label: 'Theory / Libraries, Construct/*, DSEReasons & Olympiad', x: 30, y: 426, w: 1180, h: 278 },
+          { label: 'Theory / DKLM (6 files)', x: 30, y: 724, w: 1180, h: 204 },
         ],
         nodes: [
           // External
@@ -389,37 +394,45 @@
           { id: 'GeoTheorem', label: 'GeoTheorem.ToPolyMacros', sub: 'Local lib', cat: 'ext', x: 1010, y: 68, w: 235, h: 46 },
 
           // Core layer 1
-          { id: 'Core.Defs', label: 'Core / Defs', sub: '38 decls · root', cat: 'core', x: 250, y: 190, w: 165, h: 48 },
-          { id: 'Core.ToPoly', label: 'Core / ToPoly', sub: '27 decls', cat: 'core', x: 520, y: 190, w: 165, h: 48 },
+          { id: 'Core.Defs', label: 'Core / Defs', sub: '42 decls · root', cat: 'core', x: 250, y: 190, w: 165, h: 48 },
+          { id: 'Core.ToPoly', label: 'Core / ToPoly', sub: '26 decls', cat: 'core', x: 520, y: 190, w: 165, h: 48 },
           { id: 'GeometryTest', label: 'GeometryTest.lean', sub: 'standalone', cat: 'ext', x: 1010, y: 190, w: 195, h: 48 },
 
           // Core layer 2 (5 parallel modules importing ToPoly)
-          { id: 'Core.Basic', label: 'Core / Basic', sub: '14 decls', cat: 'core', x: 145, y: 278, w: 155, h: 48 },
+          { id: 'Core.Basic', label: 'Core / Basic', sub: '15 decls', cat: 'core', x: 145, y: 278, w: 155, h: 48 },
           { id: 'Core.Diagram', label: 'Core / Diagram', sub: '39 decls', cat: 'core', x: 340, y: 278, w: 165, h: 48 },
-          { id: 'Core.Quad', label: 'Core / Quad', sub: '22 decls', cat: 'core', x: 530, y: 278, w: 155, h: 48 },
-          { id: 'Core.Triangle', label: 'Core / Triangle', sub: '9 decls', cat: 'core', x: 725, y: 278, w: 170, h: 48 },
+          { id: 'Core.Quad', label: 'Core / Quad', sub: '24 decls', cat: 'core', x: 530, y: 278, w: 155, h: 48 },
+          { id: 'Core.Triangle', label: 'Core / Triangle', sub: '21 decls', cat: 'core', x: 725, y: 278, w: 170, h: 48 },
           { id: 'Core.Transform', label: 'Core / Transform', sub: '41 decls', cat: 'core', x: 930, y: 278, w: 175, h: 48 },
 
           // Barrel
           { id: 'Abbrevs', label: 'Theory / Abbrevs', sub: 'barrel import of Core/*', cat: 'core', x: 530, y: 362, w: 230, h: 46 },
 
           // Theory mid-tier
-          { id: 'TriangleCenters', label: 'TriangleCenters', sub: '35 decls', cat: 'theory', x: 170, y: 486, w: 175, h: 48 },
-          { id: 'Construct', label: 'Construct', sub: '85 decls', cat: 'theory', x: 400, y: 486, w: 160, h: 48 },
-          { id: 'Diagrammatic', label: 'Diagrammatic', sub: '69 decls', cat: 'theory', x: 645, y: 486, w: 175, h: 48 },
-          { id: 'DiagramRuleSet', label: 'DiagramRuleSet', sub: 'Aesop [Diagram]', cat: 'theory', x: 900, y: 486, w: 185, h: 48 },
+          { id: 'TriangleCenters', label: 'TriangleCenters', sub: '34 decls', cat: 'theory', x: 150, y: 484, w: 170, h: 46 },
+          { id: 'Construct.Line', label: 'Construct / Line', sub: '42 decls', cat: 'theory', x: 380, y: 484, w: 175, h: 46 },
+          { id: 'Construct.Circle', label: 'Construct / Circle', sub: '33 decls', cat: 'theory', x: 600, y: 484, w: 185, h: 46 },
+          { id: 'Diagrammatic', label: 'Diagrammatic', sub: '69 decls', cat: 'theory', x: 840, y: 484, w: 170, h: 46 },
+          { id: 'DiagramRuleSet', label: 'DiagramRuleSet', sub: 'Aesop [Diagram]', cat: 'theory', x: 1065, y: 484, w: 180, h: 46 },
 
-          // Theory top-tier + DSEReasons
-          { id: 'BasicTheorems', label: 'DSEReasons / BasicTheorems', sub: '49 decls', cat: 'dse', x: 220, y: 572, w: 265, h: 48 },
-          { id: 'SystemE', label: 'SystemE', sub: '84 decls', cat: 'theory', x: 540, y: 572, w: 170, h: 48 },
+          // Construct submodules + DSEReasons.BasicTheorems
+          { id: 'BasicTheorems', label: 'DSEReasons / BasicTheorems', sub: '57 decls', cat: 'dse', x: 180, y: 566, w: 245, h: 46 },
+          { id: 'Construct.Tangent', label: 'Construct / Tangent', sub: '14 decls', cat: 'theory', x: 430, y: 566, w: 190, h: 46 },
+          { id: 'Construct.Inter', label: 'Construct / Inter', sub: '26 decls', cat: 'theory', x: 645, y: 566, w: 180, h: 46 },
+          { id: 'Construct', label: 'Theory / Construct', sub: 'barrel of Construct/*', cat: 'theory', x: 880, y: 566, w: 205, h: 46 },
+
+          // Top-tier Theory: CircleTheorems, Olympiad.Circles, SystemE
+          { id: 'CircleTheorems', label: 'DSEReasons / CircleTheorems', sub: '34 decls', cat: 'dse', x: 245, y: 654, w: 255, h: 46 },
+          { id: 'Olympiad.Circles', label: 'Olympiad / Circles', sub: '66 decls', cat: 'dse', x: 575, y: 654, w: 205, h: 46 },
+          { id: 'SystemE', label: 'SystemE', sub: '84 decls', cat: 'theory', x: 910, y: 654, w: 170, h: 46 },
 
           // DKLM
-          { id: 'DKLM.SbtwTest', label: 'DKLM / SbtwTest', sub: '19 decls', cat: 'dklm', x: 760, y: 696, w: 185, h: 48 },
-          { id: 'DKLM.RayTest', label: 'DKLM / RayTest', sub: '31 decls', cat: 'dklm', x: 990, y: 696, w: 185, h: 48 },
-          { id: 'DKLM.DKLMBridge', label: 'DKLM / DKLMBridge', sub: '29 decls', cat: 'dklm', x: 510, y: 696, w: 215, h: 48 },
-          { id: 'DKLM.Common', label: 'DKLM / Common', sub: '60 decls', cat: 'dklm', x: 245, y: 794, w: 195, h: 48 },
-          { id: 'DKLM.DKLMTactic', label: 'DKLM / DKLMTactic', sub: '52 decls', cat: 'dklm', x: 545, y: 794, w: 210, h: 48 },
-          { id: 'DKLM.Extras', label: 'DKLM / Extras', sub: '7 decls', cat: 'dklm', x: 840, y: 794, w: 185, h: 48 },
+          { id: 'DKLM.SbtwTest', label: 'DKLM / SbtwTest', sub: '19 decls', cat: 'dklm', x: 760, y: 780, w: 185, h: 48 },
+          { id: 'DKLM.RayTest', label: 'DKLM / RayTest', sub: '31 decls', cat: 'dklm', x: 990, y: 780, w: 185, h: 48 },
+          { id: 'DKLM.DKLMBridge', label: 'DKLM / DKLMBridge', sub: '29 decls', cat: 'dklm', x: 510, y: 780, w: 215, h: 48 },
+          { id: 'DKLM.Common', label: 'DKLM / Common', sub: '65 decls', cat: 'dklm', x: 245, y: 878, w: 195, h: 48 },
+          { id: 'DKLM.DKLMTactic', label: 'DKLM / DKLMTactic', sub: '62 decls', cat: 'dklm', x: 545, y: 878, w: 210, h: 48 },
+          { id: 'DKLM.Extras', label: 'DKLM / Extras', sub: '7 decls', cat: 'dklm', x: 840, y: 878, w: 185, h: 48 },
         ],
         edges: [
           ['Mathlib', 'Core.Defs'],
@@ -438,11 +451,23 @@
           ['Core.Triangle', 'Abbrevs'],
           ['Core.Transform', 'Abbrevs'],
           ['Abbrevs', 'TriangleCenters'],
-          ['Abbrevs', 'Construct'],
+          ['Abbrevs', 'Construct.Line'],
+          ['Construct.Line', 'Construct.Circle'],
+          ['TriangleCenters', 'Construct.Circle'],
+          ['Construct.Circle', 'Construct.Tangent'],
+          ['Construct.Circle', 'Construct.Inter'],
+          ['Construct.Line', 'Construct'],
+          ['Construct.Circle', 'Construct'],
+          ['Construct.Tangent', 'Construct'],
+          ['Construct.Inter', 'Construct'],
           ['Abbrevs', 'Diagrammatic'],
           ['DiagramRuleSet', 'Diagrammatic'],
           ['Abbrevs', 'BasicTheorems'],
           ['TriangleCenters', 'BasicTheorems'],
+          ['BasicTheorems', 'CircleTheorems'],
+          ['Construct', 'CircleTheorems'],
+          ['Construct', 'Olympiad.Circles'],
+          ['TriangleCenters', 'Olympiad.Circles'],
           ['Abbrevs', 'SystemE'],
           ['Construct', 'SystemE'],
           ['Diagrammatic', 'SystemE'],
