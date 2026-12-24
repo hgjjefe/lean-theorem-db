@@ -1045,6 +1045,7 @@ const GENERIC_DOT_METHODS = new Set([
 const CUSTOM_NOTATION_DEPS = [
   { symbol: 'reflex∠', targetFullName: 'reflexAngle' },
   { symbol: '∥', targetFullName: 'Parallel' },
+  { symbol: ') ⟂ (', targetFullName: 'Perp' },
   { symbol: '△', targetFullName: 'AreaOfTriangle' },
   { symbol: '—', targetFullName: 'Construct.line' },
   { symbol: '⊙', targetFullName: 'Construct.circle' },

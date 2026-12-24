@@ -1236,8 +1236,73 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp": {
-    "caption": "VecPerp A B C D: (A − B) ⊥ (C − D), i.e., ⟨A − B, C − D⟩ = 0 (allows zero vectors).",
+  "Theory.Core.Basic::Parallel.iff_coords": {
+    "caption": "Coordinate form: Parallel A B C D ↔ (B₀−A₀)(D₁−C₁) − (B₁−A₁)(D₀−C₀) = 0.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 2.2,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.9,
+        "y": 2.8,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 0.9,
+        "y": 0.5,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 4.4,
+        "y": 1.1,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.4,
+        "y": 1.65,
+        "text": "cross2 = 0",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.iff_coords": {
+    "caption": "Coordinate form: Perp A B C D ↔ (B₀−A₀)(D₀−C₀) + (B₁−A₁)(D₁−C₁) = 0.",
     "points": {
       "A": {
         "x": 0.5,
@@ -1313,615 +1378,13 @@
       {
         "x": 3.7,
         "y": 2.7,
-        "text": "(A−B) ⊥ (C−D)",
+        "text": "dot = 0",
         "role": "conclusion"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPara": {
-    "caption": "VecPara A B C D: (A − B) ∥ (C − D), i.e., cross2(A − B, C − D) = 0 (allows zero vectors).",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 2.2,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 3.9,
-        "y": 2.8,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "C": {
-        "x": 0.9,
-        "y": 0.5,
-        "labelOffset": [
-          -14,
-          10
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 1.1,
-        "labelOffset": [
-          14,
-          10
-        ],
-        "role": "conclusion"
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      }
-    ],
-    "labels": [
-      {
-        "x": 2.4,
-        "y": 1.65,
-        "text": "(A−B) ∥ (C−D)",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.symm_left": {
-    "caption": "Reversing first vector preserves perpendicularity: VecPerp A B C D ⟹ VecPerp B A C D.",
-    "points": {
-      "A": {
-        "x": 0.5,
-        "y": 1.5,
-        "labelOffset": [
-          -14,
-          0
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 4.5,
-        "y": 1.5,
-        "labelOffset": [
-          14,
-          0
-        ],
-        "role": "conclusion"
-      },
-      "C": {
-        "x": 2.4,
-        "y": 0.1,
-        "labelOffset": [
-          14,
-          6
-        ],
-        "role": "given"
-      },
-      "D": {
-        "x": 2.4,
-        "y": 3.1,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "given"
-      },
-      "O": {
-        "x": 2.4,
-        "y": 1.5,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "conclusion",
-        "arrow": true
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "given",
-        "arrow": true
-      }
-    ],
-    "angles": [
-      {
-        "a": "B",
-        "vertex": "O",
-        "c": "D",
-        "role": "conclusion",
-        "rightAngle": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 3.7,
-        "y": 2.7,
-        "text": "A ↔ B",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.symm_right": {
-    "caption": "Reversing second vector preserves perpendicularity: VecPerp A B C D ⟹ VecPerp A B D C.",
-    "points": {
-      "A": {
-        "x": 0.5,
-        "y": 1.5,
-        "labelOffset": [
-          -14,
-          0
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 4.5,
-        "y": 1.5,
-        "labelOffset": [
-          14,
-          0
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 2.4,
-        "y": 0.1,
-        "labelOffset": [
-          14,
-          6
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 2.4,
-        "y": 3.1,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "conclusion"
-      },
-      "O": {
-        "x": 2.4,
-        "y": 1.5,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "given",
-        "arrow": true
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true
-      }
-    ],
-    "angles": [
-      {
-        "a": "B",
-        "vertex": "O",
-        "c": "D",
-        "role": "conclusion",
-        "rightAngle": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 3.7,
-        "y": 2.7,
-        "text": "C ↔ D",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.symm": {
-    "caption": "Symmetry of VecPerp: VecPerp A B C D ⟹ VecPerp C D A B.",
-    "points": {
-      "A": {
-        "x": 0.5,
-        "y": 1.5,
-        "labelOffset": [
-          -14,
-          0
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 4.5,
-        "y": 1.5,
-        "labelOffset": [
-          14,
-          0
-        ],
-        "role": "conclusion"
-      },
-      "C": {
-        "x": 2.4,
-        "y": 0.1,
-        "labelOffset": [
-          14,
-          6
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 2.4,
-        "y": 3.1,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "conclusion"
-      },
-      "O": {
-        "x": 2.4,
-        "y": 1.5,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "conclusion",
-        "arrow": true
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true
-      }
-    ],
-    "angles": [
-      {
-        "a": "B",
-        "vertex": "O",
-        "c": "D",
-        "role": "conclusion",
-        "rightAngle": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 3.7,
-        "y": 2.7,
-        "text": "(A,B) ↔ (C,D)",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.refl_left": {
-    "caption": "Zero vector is perpendicular to every vector: VecPerp A A C D.",
-    "points": {
-      "A": {
-        "x": 1,
-        "y": 1.4,
-        "labelOffset": [
-          0,
-          -14
-        ],
-        "role": "conclusion"
-      },
-      "C": {
-        "x": 2.6,
-        "y": 0.4,
-        "labelOffset": [
-          -12,
-          12
-        ],
-        "role": "given"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 2.2,
-        "labelOffset": [
-          12,
-          -10
-        ],
-        "role": "given"
-      }
-    },
-    "segments": [
-      {
-        "from": "C",
-        "to": "D",
-        "role": "given",
-        "arrow": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 1,
-        "y": 0.6,
-        "text": "0 ⊥ (C−D)",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.refl_right": {
-    "caption": "Every vector is perpendicular to the zero vector: VecPerp A B C C.",
-    "points": {
-      "A": {
-        "x": 0.6,
-        "y": 0.5,
-        "labelOffset": [
-          -12,
-          12
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 2.6,
-        "y": 2.3,
-        "labelOffset": [
-          12,
-          -10
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 4.1,
-        "y": 1.4,
-        "labelOffset": [
-          0,
-          -14
-        ],
-        "role": "conclusion"
-      }
-    },
-    "segments": [
-      {
-        "from": "A",
-        "to": "B",
-        "role": "given",
-        "arrow": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 4.1,
-        "y": 0.6,
-        "text": "(A−B) ⊥ 0",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.symm_left": {
-    "caption": "Reversing first vector preserves parallelism: VecPara A B C D ⟹ VecPara B A C D.",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 2.2,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 3.9,
-        "y": 2.8,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "C": {
-        "x": 0.9,
-        "y": 0.5,
-        "labelOffset": [
-          -14,
-          10
-        ],
-        "role": "given"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 1.1,
-        "labelOffset": [
-          14,
-          10
-        ],
-        "role": "given"
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "given",
-        "arrow": true,
-        "parallelMarks": 1
-      }
-    ],
-    "labels": [
-      {
-        "x": 2.4,
-        "y": 1.65,
-        "text": "A ↔ B",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.symm_right": {
-    "caption": "Reversing second vector preserves parallelism: VecPara A B C D ⟹ VecPara A B D C.",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 2.2,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 3.9,
-        "y": 2.8,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 0.9,
-        "y": 0.5,
-        "labelOffset": [
-          -14,
-          10
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 1.1,
-        "labelOffset": [
-          14,
-          10
-        ],
-        "role": "conclusion"
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "given",
-        "arrow": true,
-        "parallelMarks": 1
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      }
-    ],
-    "labels": [
-      {
-        "x": 2.4,
-        "y": 1.65,
-        "text": "C ↔ D",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.symm": {
-    "caption": "Symmetry of VecPara: VecPara A B C D ⟹ VecPara C D A B.",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 2.2,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 3.9,
-        "y": 2.8,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "C": {
-        "x": 0.9,
-        "y": 0.5,
-        "labelOffset": [
-          -14,
-          10
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 1.1,
-        "labelOffset": [
-          14,
-          10
-        ],
-        "role": "conclusion"
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      }
-    ],
-    "labels": [
-      {
-        "x": 2.4,
-        "y": 1.65,
-        "text": "(A,B) ↔ (C,D)",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.refl": {
-    "caption": "Reflexivity: every vector is parallel to itself (VecPara A B A B).",
+  "Theory.Core.Basic::Parallel.refl": {
+    "caption": "Reflexivity: Parallel A B A B.",
     "points": {
       "A": {
         "x": 0.8,
@@ -1948,12 +1411,12 @@
         "to": "B",
         "role": "conclusion",
         "arrow": true,
-        "label": "v ∥ v"
+        "label": "AB ∥ AB"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.refl_left": {
-    "caption": "Zero vector is parallel to every vector: VecPara A A C D.",
+  "Theory.Core.Basic::Parallel.refl_left": {
+    "caption": "Zero vector is parallel to every vector: Parallel A A C D.",
     "points": {
       "A": {
         "x": 1,
@@ -1995,13 +1458,13 @@
       {
         "x": 1,
         "y": 0.6,
-        "text": "0 ∥ (C−D)",
+        "text": "0 ∥ (D−C)",
         "role": "conclusion"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.refl_right": {
-    "caption": "Every vector is parallel to the zero vector: VecPara A B C C.",
+  "Theory.Core.Basic::Parallel.refl_right": {
+    "caption": "Every vector is parallel to the zero vector: Parallel A B C C.",
     "points": {
       "A": {
         "x": 0.6,
@@ -2043,91 +1506,13 @@
       {
         "x": 4.1,
         "y": 0.6,
-        "text": "(A−B) ∥ 0",
+        "text": "(B−A) ∥ 0",
         "role": "conclusion"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.add_left": {
-    "caption": "Chaining: (A−B) ⊥ (E−F) and (B−C) ⊥ (E−F) ⟹ (A−C) ⊥ (E−F).",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 0.4,
-        "labelOffset": [
-          -12,
-          14
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 2.2,
-        "y": 0.4,
-        "labelOffset": [
-          0,
-          16
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 4.4,
-        "y": 0.4,
-        "labelOffset": [
-          12,
-          14
-        ],
-        "role": "given"
-      },
-      "E": {
-        "x": 2.2,
-        "y": 1.3,
-        "labelOffset": [
-          14,
-          0
-        ],
-        "role": "given"
-      },
-      "F": {
-        "x": 2.2,
-        "y": 3.2,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "given"
-      }
-    },
-    "segments": [
-      {
-        "from": "A",
-        "to": "B",
-        "role": "given"
-      },
-      {
-        "from": "B",
-        "to": "C",
-        "role": "given"
-      },
-      {
-        "from": "E",
-        "to": "F",
-        "role": "given",
-        "arrow": true
-      }
-    ],
-    "betweenBrackets": [
-      {
-        "from": "A",
-        "mid": "B",
-        "to": "C",
-        "role": "conclusion",
-        "offset": -20,
-        "label": "(A−C) ⊥ (E−F)"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.add_left": {
-    "caption": "Chaining: (A−B) ∥ (E−F) and (B−C) ∥ (E−F) ⟹ (A−C) ∥ (E−F).",
+  "Theory.Core.Basic::Parallel.add_left": {
+    "caption": "Chaining: Parallel A B E F and Parallel B C E F ⟹ Parallel A C E F.",
     "points": {
       "A": {
         "x": 0.4,
@@ -2202,33 +1587,179 @@
         "to": "C",
         "role": "conclusion",
         "offset": -20,
-        "label": "(A−C) ∥ (E−F)"
+        "label": "AC ∥ EF"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.trans": {
-    "caption": "Transitivity of VecPara (P ≠ Q): (A−B) ∥ (P−Q) and (P−Q) ∥ (C−D) ⟹ (A−B) ∥ (C−D).",
+  "Theory.Core.Basic::Perp.symm": {
+    "caption": "Symmetry: Perp A B C D ↔ Perp C D A B.",
     "points": {
       "A": {
-        "x": 0.4,
-        "y": 2.8,
+        "x": 0.5,
+        "y": 1.5,
         "labelOffset": [
           -14,
-          -6
+          0
         ],
         "role": "conclusion"
       },
       "B": {
-        "x": 4.2,
-        "y": 3.2,
+        "x": 4.5,
+        "y": 1.5,
         "labelOffset": [
           14,
-          -6
+          0
         ],
         "role": "conclusion"
       },
-      "P": {
-        "x": 0.6,
+      "C": {
+        "x": 2.4,
+        "y": 0.1,
+        "labelOffset": [
+          14,
+          6
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 3.1,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "O": {
+        "x": 2.4,
+        "y": 1.5,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.7,
+        "y": 2.7,
+        "text": "AB ⟂ CD ↔ CD ⟂ AB",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.comm": {
+    "caption": "Swapping first pair: Perp A B C D ↔ Perp B A C D.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 1.5,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 4.5,
+        "y": 1.5,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0.1,
+        "labelOffset": [
+          14,
+          6
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 3.1,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.4,
+        "y": 1.5,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.7,
+        "y": 2.7,
+        "text": "A ↔ B",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.comm'": {
+    "caption": "Swapping second pair: Perp A B C D ↔ Perp A B D C.",
+    "points": {
+      "A": {
+        "x": 0.5,
         "y": 1.5,
         "labelOffset": [
           -14,
@@ -2236,9 +1767,9 @@
         ],
         "role": "given"
       },
-      "Q": {
-        "x": 4.4,
-        "y": 1.9,
+      "B": {
+        "x": 4.5,
+        "y": 1.5,
         "labelOffset": [
           14,
           0
@@ -2246,20 +1777,141 @@
         "role": "given"
       },
       "C": {
-        "x": 0.8,
-        "y": 0.2,
+        "x": 2.4,
+        "y": 0.1,
         "labelOffset": [
-          -14,
-          10
+          14,
+          6
         ],
         "role": "conclusion"
       },
       "D": {
-        "x": 4.6,
-        "y": 0.6,
+        "x": 2.4,
+        "y": 3.1,
         "labelOffset": [
           14,
-          10
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "O": {
+        "x": 2.4,
+        "y": 1.5,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.7,
+        "y": 2.7,
+        "text": "C ↔ D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.refl_left": {
+    "caption": "Zero vector is perpendicular to every vector: Perp A A C D.",
+    "points": {
+      "A": {
+        "x": 1,
+        "y": 1.4,
+        "labelOffset": [
+          0,
+          -14
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 2.6,
+        "y": 0.4,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.4,
+        "y": 2.2,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 1,
+        "y": 0.6,
+        "text": "0 ⟂ (D−C)",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.refl_right": {
+    "caption": "Every vector is perpendicular to the zero vector: Perp A B C C.",
+    "points": {
+      "A": {
+        "x": 0.6,
+        "y": 0.5,
+        "labelOffset": [
+          -12,
+          12
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.6,
+        "y": 2.3,
+        "labelOffset": [
+          12,
+          -10
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 4.1,
+        "y": 1.4,
+        "labelOffset": [
+          0,
+          -14
         ],
         "role": "conclusion"
       }
@@ -2268,28 +1920,101 @@
       {
         "from": "A",
         "to": "B",
-        "role": "conclusion",
-        "parallelMarks": 1
-      },
-      {
-        "from": "P",
-        "to": "Q",
         "role": "given",
-        "parallelMarks": 1,
-        "dashed": true
-      },
+        "arrow": true
+      }
+    ],
+    "labels": [
       {
-        "from": "C",
-        "to": "D",
-        "role": "conclusion",
-        "parallelMarks": 1
+        "x": 4.1,
+        "y": 0.6,
+        "text": "(B−A) ⟂ 0",
+        "role": "conclusion"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.VecPara.of_perp_perp": {
-    "caption": "Two vectors perpendicular to the same nonzero (P−Q) are parallel: (A−B) ∥ (C−D).",
+  "Theory.Core.Basic::Perp.add_left": {
+    "caption": "Chaining: Perp A B E F and Perp B C E F ⟹ Perp A C E F.",
     "points": {
-      "P": {
+      "A": {
+        "x": 0.4,
+        "y": 0.4,
+        "labelOffset": [
+          -12,
+          14
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 2.2,
+        "y": 0.4,
+        "labelOffset": [
+          0,
+          16
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 4.4,
+        "y": 0.4,
+        "labelOffset": [
+          12,
+          14
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 2.2,
+        "y": 1.3,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "F": {
+        "x": 2.2,
+        "y": 3.2,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "given"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "role": "given"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "betweenBrackets": [
+      {
+        "from": "A",
+        "mid": "B",
+        "to": "C",
+        "role": "conclusion",
+        "offset": -20,
+        "label": "AC ⟂ EF"
+      }
+    ]
+  },
+  "Theory.Core.Basic::Parallel.of_perp_perp": {
+    "caption": "Two segments perpendicular to the same nonzero CD are parallel: AB ∥ EF.",
+    "points": {
+      "C": {
         "x": 0.4,
         "y": 1.5,
         "labelOffset": [
@@ -2298,7 +2023,7 @@
         ],
         "role": "given"
       },
-      "Q": {
+      "D": {
         "x": 4.6,
         "y": 1.5,
         "labelOffset": [
@@ -2325,7 +2050,7 @@
         ],
         "role": "conclusion"
       },
-      "C": {
+      "E": {
         "x": 3.5,
         "y": 0.2,
         "labelOffset": [
@@ -2334,7 +2059,7 @@
         ],
         "role": "conclusion"
       },
-      "D": {
+      "F": {
         "x": 3.5,
         "y": 3,
         "labelOffset": [
@@ -2366,8 +2091,8 @@
     },
     "lines": [
       {
-        "p1": "P",
-        "p2": "Q",
+        "p1": "C",
+        "p2": "D",
         "role": "given"
       }
     ],
@@ -2379,245 +2104,15 @@
         "parallelMarks": 1
       },
       {
-        "from": "C",
-        "to": "D",
+        "from": "E",
+        "to": "F",
         "role": "conclusion",
         "parallelMarks": 1
       }
     ],
     "angles": [
       {
-        "a": "Q",
-        "vertex": "M1",
-        "c": "B",
-        "role": "given",
-        "rightAngle": true
-      },
-      {
-        "a": "Q",
-        "vertex": "M2",
-        "c": "D",
-        "role": "given",
-        "rightAngle": true
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.of_para_perp": {
-    "caption": "(A−B) ∥ (P−Q) and (P−Q) ⊥ (C−D) (with P ≠ Q) ⟹ (A−B) ⊥ (C−D).",
-    "points": {
-      "A": {
-        "x": 0.5,
-        "y": 2.6,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 4.5,
-        "y": 2.6,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "conclusion"
-      },
-      "P": {
-        "x": 0.5,
-        "y": 1.3,
-        "labelOffset": [
-          -14,
-          8
-        ],
-        "role": "given"
-      },
-      "Q": {
-        "x": 4.5,
-        "y": 1.3,
-        "labelOffset": [
-          14,
-          8
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 2.6,
-        "y": 0.2,
-        "labelOffset": [
-          14,
-          8
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 2.6,
-        "y": 3.3,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "conclusion"
-      },
-      "M1": {
-        "x": 2.6,
-        "y": 1.3,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      },
-      "M2": {
-        "x": 2.6,
-        "y": 2.6,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "A",
-        "to": "B",
-        "role": "conclusion",
-        "parallelMarks": 1
-      },
-      {
-        "from": "P",
-        "to": "Q",
-        "role": "given",
-        "parallelMarks": 1,
-        "dashed": true
-      },
-      {
-        "from": "C",
-        "to": "D",
-        "role": "conclusion"
-      }
-    ],
-    "angles": [
-      {
-        "a": "Q",
-        "vertex": "M1",
-        "c": "D",
-        "role": "given",
-        "rightAngle": true
-      },
-      {
-        "a": "B",
-        "vertex": "M2",
-        "c": "D",
-        "role": "conclusion",
-        "rightAngle": true
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.VecPerp.of_perp_para": {
-    "caption": "(A−B) ⊥ (P−Q) and (P−Q) ∥ (C−D) (with P ≠ Q) ⟹ (A−B) ⊥ (C−D).",
-    "points": {
-      "P": {
-        "x": 0.5,
-        "y": 2.6,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "given"
-      },
-      "Q": {
-        "x": 4.5,
-        "y": 2.6,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 0.5,
-        "y": 1.2,
-        "labelOffset": [
-          -14,
-          8
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 4.5,
-        "y": 1.2,
-        "labelOffset": [
-          14,
-          8
-        ],
-        "role": "conclusion"
-      },
-      "A": {
-        "x": 2.5,
-        "y": 0.1,
-        "labelOffset": [
-          14,
-          8
-        ],
-        "role": "conclusion"
-      },
-      "B": {
-        "x": 2.5,
-        "y": 3.3,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "conclusion"
-      },
-      "M1": {
-        "x": 2.5,
-        "y": 2.6,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      },
-      "M2": {
-        "x": 2.5,
-        "y": 1.2,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "P",
-        "to": "Q",
-        "role": "given",
-        "parallelMarks": 1,
-        "dashed": true
-      },
-      {
-        "from": "C",
-        "to": "D",
-        "role": "conclusion",
-        "parallelMarks": 1
-      },
-      {
-        "from": "A",
-        "to": "B",
-        "role": "conclusion"
-      }
-    ],
-    "angles": [
-      {
-        "a": "Q",
+        "a": "D",
         "vertex": "M1",
         "c": "B",
         "role": "given",
@@ -2626,14 +2121,326 @@
       {
         "a": "D",
         "vertex": "M2",
+        "c": "F",
+        "role": "given",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.of_parallel_perp": {
+    "caption": "AB ∥ CD and CD ⟂ EF (with C ≠ D) ⟹ AB ⟂ EF.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 2.6,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 4.5,
+        "y": 2.6,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 0.5,
+        "y": 1.3,
+        "labelOffset": [
+          -14,
+          8
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 1.3,
+        "labelOffset": [
+          14,
+          8
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 2.6,
+        "y": 0.2,
+        "labelOffset": [
+          14,
+          8
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 2.6,
+        "y": 3.3,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "M1": {
+        "x": 2.6,
+        "y": 1.3,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "M2": {
+        "x": 2.6,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "parallelMarks": 1,
+        "dashed": true
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "M1",
+        "c": "F",
+        "role": "given",
+        "rightAngle": true
+      },
+      {
+        "a": "B",
+        "vertex": "M2",
+        "c": "F",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ]
+  },
+  "Theory.Core.Basic::Perp.of_perp_parallel": {
+    "caption": "AB ⟂ CD and CD ∥ EF (with C ≠ D) ⟹ AB ⟂ EF.",
+    "points": {
+      "C": {
+        "x": 0.5,
+        "y": 2.6,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.5,
+        "y": 2.6,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "E": {
+        "x": 0.5,
+        "y": 1.2,
+        "labelOffset": [
+          -14,
+          8
+        ],
+        "role": "conclusion"
+      },
+      "F": {
+        "x": 4.5,
+        "y": 1.2,
+        "labelOffset": [
+          14,
+          8
+        ],
+        "role": "conclusion"
+      },
+      "A": {
+        "x": 2.5,
+        "y": 0.1,
+        "labelOffset": [
+          14,
+          8
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 2.5,
+        "y": 3.3,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "M1": {
+        "x": 2.5,
+        "y": 2.6,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      },
+      "M2": {
+        "x": 2.5,
+        "y": 1.2,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "C",
+        "to": "D",
+        "role": "given",
+        "parallelMarks": 1,
+        "dashed": true
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "role": "conclusion",
+        "parallelMarks": 1
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "role": "conclusion"
+      }
+    ],
+    "angles": [
+      {
+        "a": "D",
+        "vertex": "M1",
+        "c": "B",
+        "role": "given",
+        "rightAngle": true
+      },
+      {
+        "a": "F",
+        "vertex": "M2",
         "c": "B",
         "role": "conclusion",
         "rightAngle": true
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.of_inner_sub": {
-    "caption": "Bridge: ⟨A − B, C − D⟩ = 0 ⟹ VecPerp A B C D.",
+  "Theory.Tactic.Perp::GeoPerp.perp_symm_left": {
+    "caption": "Perp A B C D ⟹ Perp B A C D.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 1.5,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 4.5,
+        "y": 1.5,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0.1,
+        "labelOffset": [
+          14,
+          6
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 3.1,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "given"
+      },
+      "O": {
+        "x": 2.4,
+        "y": 1.5,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "given",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.7,
+        "y": 2.7,
+        "text": "A ↔ B",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Tactic.Perp::GeoPerp.perp_symm_right": {
+    "caption": "Perp A B C D ⟹ Perp A B D C.",
     "points": {
       "A": {
         "x": 0.5,
@@ -2709,13 +2516,372 @@
       {
         "x": 3.7,
         "y": 2.7,
-        "text": "⟨·,·⟩=0 ⇒ VecPerp",
+        "text": "C ↔ D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Tactic.Perp::GeoPerp.perp_symm": {
+    "caption": "Perp A B C D ⟹ Perp C D A B.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 1.5,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 4.5,
+        "y": 1.5,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0.1,
+        "labelOffset": [
+          14,
+          6
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 3.1,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "O": {
+        "x": 2.4,
+        "y": 1.5,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.7,
+        "y": 2.7,
+        "text": "(A,B) ↔ (C,D)",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Tactic.Perp::GeoPerp.para_symm_left": {
+    "caption": "Parallel A B C D ⟹ Parallel B A C D.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 2.2,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.9,
+        "y": 2.8,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 0.9,
+        "y": 0.5,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "given"
+      },
+      "D": {
+        "x": 4.4,
+        "y": 1.1,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "given"
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "given",
+        "arrow": true,
+        "parallelMarks": 1
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.4,
+        "y": 1.65,
+        "text": "A ↔ B",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Tactic.Perp::GeoPerp.para_symm_right": {
+    "caption": "Parallel A B C D ⟹ Parallel A B D C.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 2.2,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 3.9,
+        "y": 2.8,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 0.9,
+        "y": 0.5,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 4.4,
+        "y": 1.1,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "given",
+        "arrow": true,
+        "parallelMarks": 1
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.4,
+        "y": 1.65,
+        "text": "C ↔ D",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Tactic.Perp::GeoPerp.para_symm": {
+    "caption": "Parallel A B C D ⟹ Parallel C D A B.",
+    "points": {
+      "A": {
+        "x": 0.4,
+        "y": 2.2,
+        "labelOffset": [
+          -14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "B": {
+        "x": 3.9,
+        "y": 2.8,
+        "labelOffset": [
+          14,
+          -6
+        ],
+        "role": "conclusion"
+      },
+      "C": {
+        "x": 0.9,
+        "y": 0.5,
+        "labelOffset": [
+          -14,
+          10
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 4.4,
+        "y": 1.1,
+        "labelOffset": [
+          14,
+          10
+        ],
+        "role": "conclusion"
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true,
+        "parallelMarks": 1
+      }
+    ],
+    "labels": [
+      {
+        "x": 2.4,
+        "y": 1.65,
+        "text": "(A,B) ↔ (C,D)",
+        "role": "conclusion"
+      }
+    ]
+  },
+  "Theory.Tactic.Perp::GeoPerp.of_inner_sub": {
+    "caption": "Bridge: ⟨A − B, C − D⟩ = 0 ⟹ Perp B A D C.",
+    "points": {
+      "A": {
+        "x": 0.5,
+        "y": 1.5,
+        "labelOffset": [
+          -14,
+          0
+        ],
+        "role": "given"
+      },
+      "B": {
+        "x": 4.5,
+        "y": 1.5,
+        "labelOffset": [
+          14,
+          0
+        ],
+        "role": "given"
+      },
+      "C": {
+        "x": 2.4,
+        "y": 0.1,
+        "labelOffset": [
+          14,
+          6
+        ],
+        "role": "conclusion"
+      },
+      "D": {
+        "x": 2.4,
+        "y": 3.1,
+        "labelOffset": [
+          14,
+          -4
+        ],
+        "role": "conclusion"
+      },
+      "O": {
+        "x": 2.4,
+        "y": 1.5,
+        "labelOffset": [
+          0,
+          0
+        ],
+        "role": "aux",
+        "hidden": true
+      }
+    },
+    "segments": [
+      {
+        "from": "B",
+        "to": "A",
+        "role": "given",
+        "arrow": true
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "role": "conclusion",
+        "arrow": true
+      }
+    ],
+    "angles": [
+      {
+        "a": "B",
+        "vertex": "O",
+        "c": "D",
+        "role": "conclusion",
+        "rightAngle": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 3.7,
+        "y": 2.7,
+        "text": "⟨·,·⟩=0 ⇒ Perp",
         "role": "conclusion"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.to_inner_sub": {
-    "caption": "Bridge: VecPerp A B C D ⟹ ⟨A − B, C − D⟩ = 0.",
+    "caption": "Bridge: Perp A B C D ⟹ ⟨B − A, D − C⟩ = 0.",
     "points": {
       "A": {
         "x": 0.5,
@@ -2791,13 +2957,13 @@
       {
         "x": 3.7,
         "y": 2.7,
-        "text": "VecPerp ⇒ ⟨·,·⟩=0",
+        "text": "Perp ⇒ ⟨·,·⟩=0",
         "role": "conclusion"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.of_inner_vsub": {
-    "caption": "Bridge: ⟨A −ᵥ B, C −ᵥ D⟩ = 0 ⟹ VecPerp A B C D.",
+    "caption": "Bridge: ⟨A −ᵥ B, C −ᵥ D⟩ = 0 ⟹ Perp B A D C.",
     "points": {
       "A": {
         "x": 0.5,
@@ -2873,13 +3039,13 @@
       {
         "x": 3.7,
         "y": 2.7,
-        "text": "−ᵥ ⇒ VecPerp",
+        "text": "−ᵥ ⇒ Perp",
         "role": "conclusion"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.to_inner_vsub": {
-    "caption": "Bridge: VecPerp A B C D ⟹ ⟨A −ᵥ B, C −ᵥ D⟩ = 0.",
+    "caption": "Bridge: Perp A B C D ⟹ ⟨B −ᵥ A, D −ᵥ C⟩ = 0.",
     "points": {
       "A": {
         "x": 0.5,
@@ -2955,13 +3121,13 @@
       {
         "x": 3.7,
         "y": 2.7,
-        "text": "VecPerp ⇒ −ᵥ",
+        "text": "Perp ⇒ −ᵥ",
         "role": "conclusion"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.of_ang_90": {
-    "caption": "Bridge: ∠PQR = 90° ⟹ VecPerp P Q R Q.",
+    "caption": "Bridge: ∠PQR = 90° ⟹ Perp Q P Q R.",
     "points": {
       "Q": {
         "x": 0,
@@ -3016,7 +3182,7 @@
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.of_ang_halfPi": {
-    "caption": "Bridge: ∠PQR = π/2 ⟹ VecPerp P Q R Q.",
+    "caption": "Bridge: ∠PQR = π/2 ⟹ Perp Q P Q R.",
     "points": {
       "Q": {
         "x": 0,
@@ -3073,13 +3239,13 @@
       {
         "x": 2.1,
         "y": 1.7,
-        "text": "π/2 ⇒ VecPerp",
+        "text": "π/2 ⇒ Perp",
         "role": "conclusion"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.to_ang_90": {
-    "caption": "Bridge: VecPerp P Q R Q ⟹ ∠PQR = 90°.",
+    "caption": "Bridge: Perp Q P Q R ⟹ ∠PQR = 90°.",
     "points": {
       "Q": {
         "x": 0,
@@ -3132,7 +3298,7 @@
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.to_ang_halfPi": {
-    "caption": "Bridge: VecPerp P Q R Q ⟹ ∠PQR = π/2.",
+    "caption": "Bridge: Perp Q P Q R ⟹ ∠PQR = π/2.",
     "points": {
       "Q": {
         "x": 0,
@@ -3187,13 +3353,13 @@
       {
         "x": 2.1,
         "y": 1.7,
-        "text": "VecPerp ⇒ π/2",
+        "text": "Perp ⇒ π/2",
         "role": "conclusion"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.coll_to_vecPara1": {
-    "caption": "Bridge: Coll A B C ⟹ VecPara A B B C.",
+  "Theory.Tactic.Perp::GeoPerp.coll_to_para1": {
+    "caption": "Bridge: Coll A B C ⟹ Parallel A B B C.",
     "points": {
       "A": {
         "x": 0,
@@ -3245,8 +3411,8 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.coll_to_vecPara2": {
-    "caption": "Bridge: Coll A B C ⟹ VecPara A C B C.",
+  "Theory.Tactic.Perp::GeoPerp.coll_to_para2": {
+    "caption": "Bridge: Coll A B C ⟹ Parallel A C B C.",
     "points": {
       "A": {
         "x": 0,
@@ -3290,12 +3456,12 @@
         "to": "C",
         "role": "conclusion",
         "offset": 18,
-        "label": "(A−C) ∥ (B−C)"
+        "label": "AC ∥ BC"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.coll_to_vecPara3": {
-    "caption": "Bridge: Coll A B C ⟹ VecPara A B A C.",
+  "Theory.Tactic.Perp::GeoPerp.coll_to_para3": {
+    "caption": "Bridge: Coll A B C ⟹ Parallel A B A C.",
     "points": {
       "A": {
         "x": 0,
@@ -3339,12 +3505,12 @@
         "to": "C",
         "role": "conclusion",
         "offset": 18,
-        "label": "(A−B) ∥ (A−C)"
+        "label": "AB ∥ AC"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.to_coll": {
-    "caption": "Bridge: VecPara A B C B (shared point B) ⟹ Coll A B C.",
+    "caption": "Bridge: Parallel B A B C (shared point B) ⟹ Coll A B C.",
     "points": {
       "A": {
         "x": 0,
@@ -3385,13 +3551,13 @@
       {
         "x": 2.2,
         "y": 2,
-        "text": "VecPara A B C B ⇒ Coll A B C",
+        "text": "Parallel ⇒ Coll A B C",
         "role": "conclusion"
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.isFoot_vecPerp": {
-    "caption": "Bridge: IsFoot Q P A B ⟹ VecPerp P Q B A.",
+  "Theory.Tactic.Perp::GeoPerp.isFoot_perp": {
+    "caption": "Bridge: IsFoot Q P A B ⟹ Perp Q P A B.",
     "points": {
       "A": {
         "x": 0,
@@ -3455,8 +3621,8 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.isOrthocenter_vecPerpA": {
-    "caption": "Bridge: IsOrthocenter H A B C ⟹ VecPerp H A B C (altitude HA ⊥ BC).",
+  "Theory.Tactic.Perp::GeoPerp.isOrthocenter_perpA": {
+    "caption": "Bridge: IsOrthocenter H A B C ⟹ Perp A H C B (altitude AH ⟂ BC).",
     "points": {
       "A": {
         "x": 0,
@@ -3537,8 +3703,8 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.isOrthocenter_vecPerpB": {
-    "caption": "Bridge: IsOrthocenter H A B C ⟹ VecPerp H B C A (altitude HB ⊥ CA).",
+  "Theory.Tactic.Perp::GeoPerp.isOrthocenter_perpB": {
+    "caption": "Bridge: IsOrthocenter H A B C ⟹ Perp B H A C (altitude BH ⟂ AC).",
     "points": {
       "A": {
         "x": 0,
@@ -3619,8 +3785,8 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.isOrthocenter_vecPerpC": {
-    "caption": "Bridge: IsOrthocenter H A B C ⟹ VecPerp H C A B (altitude HC ⊥ AB).",
+  "Theory.Tactic.Perp::GeoPerp.isOrthocenter_perpC": {
+    "caption": "Bridge: IsOrthocenter H A B C ⟹ Perp C H B A (altitude CH ⟂ AB).",
     "points": {
       "A": {
         "x": 0,
@@ -3701,300 +3867,6 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.perp_vecPerp": {
-    "caption": "Bridge: Perp A B C D ⟹ VecPerp B A D C.",
-    "points": {
-      "A": {
-        "x": 0.5,
-        "y": 1.5,
-        "labelOffset": [
-          -14,
-          0
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 4.5,
-        "y": 1.5,
-        "labelOffset": [
-          14,
-          0
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 2.4,
-        "y": 0.1,
-        "labelOffset": [
-          14,
-          6
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 2.4,
-        "y": 3.1,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "conclusion"
-      },
-      "O": {
-        "x": 2.4,
-        "y": 1.5,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "given",
-        "arrow": true
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true
-      }
-    ],
-    "angles": [
-      {
-        "a": "B",
-        "vertex": "O",
-        "c": "D",
-        "role": "conclusion",
-        "rightAngle": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 3.7,
-        "y": 2.7,
-        "text": "Perp ⇒ VecPerp",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.to_perp": {
-    "caption": "Bridge: A ≠ B, C ≠ D, VecPerp A B C D ⟹ Perp A B C D.",
-    "points": {
-      "A": {
-        "x": 0.5,
-        "y": 1.5,
-        "labelOffset": [
-          -14,
-          0
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 4.5,
-        "y": 1.5,
-        "labelOffset": [
-          14,
-          0
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 2.4,
-        "y": 0.1,
-        "labelOffset": [
-          14,
-          6
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 2.4,
-        "y": 3.1,
-        "labelOffset": [
-          14,
-          -4
-        ],
-        "role": "conclusion"
-      },
-      "O": {
-        "x": 2.4,
-        "y": 1.5,
-        "labelOffset": [
-          0,
-          0
-        ],
-        "role": "aux",
-        "hidden": true
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "given",
-        "arrow": true
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true
-      }
-    ],
-    "angles": [
-      {
-        "a": "B",
-        "vertex": "O",
-        "c": "D",
-        "role": "conclusion",
-        "rightAngle": true
-      }
-    ],
-    "labels": [
-      {
-        "x": 3.7,
-        "y": 2.7,
-        "text": "VecPerp ⇒ Perp",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.parallel_vecPara": {
-    "caption": "Bridge: Parallel A B C D ⟹ VecPara B A D C.",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 2.2,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 3.9,
-        "y": 2.8,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 0.9,
-        "y": 0.5,
-        "labelOffset": [
-          -14,
-          10
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 1.1,
-        "labelOffset": [
-          14,
-          10
-        ],
-        "role": "conclusion"
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "given",
-        "arrow": true,
-        "parallelMarks": 1
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      }
-    ],
-    "labels": [
-      {
-        "x": 2.4,
-        "y": 1.65,
-        "text": "Parallel ⇒ VecPara",
-        "role": "conclusion"
-      }
-    ]
-  },
-  "Theory.Tactic.Perp::GeoPerp.to_parallel": {
-    "caption": "Bridge: A ≠ B, C ≠ D, VecPara A B C D ⟹ Parallel A B C D.",
-    "points": {
-      "A": {
-        "x": 0.4,
-        "y": 2.2,
-        "labelOffset": [
-          -14,
-          -6
-        ],
-        "role": "given"
-      },
-      "B": {
-        "x": 3.9,
-        "y": 2.8,
-        "labelOffset": [
-          14,
-          -6
-        ],
-        "role": "given"
-      },
-      "C": {
-        "x": 0.9,
-        "y": 0.5,
-        "labelOffset": [
-          -14,
-          10
-        ],
-        "role": "conclusion"
-      },
-      "D": {
-        "x": 4.4,
-        "y": 1.1,
-        "labelOffset": [
-          14,
-          10
-        ],
-        "role": "conclusion"
-      }
-    },
-    "segments": [
-      {
-        "from": "B",
-        "to": "A",
-        "role": "given",
-        "arrow": true,
-        "parallelMarks": 1
-      },
-      {
-        "from": "D",
-        "to": "C",
-        "role": "conclusion",
-        "arrow": true,
-        "parallelMarks": 1
-      }
-    ],
-    "labels": [
-      {
-        "x": 2.4,
-        "y": 1.65,
-        "text": "VecPara ⇒ Parallel",
-        "role": "conclusion"
-      }
-    ]
-  },
   "Theory.Tactic.Perp::GeoPerp.isDiameter_ne": {
     "caption": "Bridge: IsDiameter A B Ω ⟹ A ≠ B (diameter endpoints are distinct).",
     "points": {
@@ -4042,8 +3914,8 @@
       }
     ]
   },
-  "Theory.Tactic.Perp::GeoPerp.isDiameter_mem_vecPerp": {
-    "caption": "Bridge (Thales): IsDiameter A B Ω and P ∈ Ω ⟹ VecPerp P A P B.",
+  "Theory.Tactic.Perp::GeoPerp.isDiameter_mem_perp": {
+    "caption": "Bridge (Thales): IsDiameter A B Ω and P ∈ Ω ⟹ Perp A P B P.",
     "points": {
       "O": {
         "x": 0,
@@ -4164,7 +4036,7 @@
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.to_mem_line": {
-    "caption": "Bridge: A ≠ B and VecPara P A B A ⟹ P ∈ line A B.",
+    "caption": "Bridge: A ≠ B and Parallel A P A B ⟹ P ∈ line A B.",
     "points": {
       "A": {
         "x": 0,
@@ -4205,13 +4077,13 @@
       {
         "x": 2.2,
         "y": 1.95,
-        "text": "VecPara ⇒ P ∈ A—B",
+        "text": "Parallel ⇒ P ∈ A—B",
         "role": "conclusion"
       }
     ]
   },
   "Theory.Tactic.Perp::GeoPerp.evalGeoPerp": {
-    "caption": "geo_perp tactic: builds direction graph (∥ and ⊥ edges) via BFS to prove ∠=90°, ⊥, ∥, Coll, or P ∈ A—B automatically.",
+    "caption": "geo_perp tactic: builds direction graph (∥ and ⟂ edges) via BFS to prove ∠=90°, ⟂, ∥, Coll, or P ∈ A—B automatically.",
     "points": {
       "P": {
         "x": 0.4,

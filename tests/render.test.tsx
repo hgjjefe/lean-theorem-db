@@ -88,7 +88,7 @@ describe('UI & SVG Diagram rendering', () => {
 
   it('covers 100% of public declarations across all 25 indexed entries (including Tactic and IMO) with SVG diagrams', () => {
     const allPublic = theoremIndex.theorems.filter((t) => !t.isPrivate);
-    expect(allPublic.length).toBeGreaterThanOrEqual(790);
+    expect(allPublic.length).toBeGreaterThanOrEqual(780);
     for (const entry of allPublic) {
       expect(getDiagramForTheorem(entry.id), `Missing SVG diagram for ${entry.id}`).toBeDefined();
     }
@@ -96,7 +96,7 @@ describe('UI & SVG Diagram rendering', () => {
 
   it('renders all SVG diagrams cleanly without NaN or undefined coordinates', () => {
     const entries = Object.entries(DIAGRAMS);
-    expect(entries.length).toBeGreaterThanOrEqual(830);
+    expect(entries.length).toBeGreaterThanOrEqual(820);
     for (const [id, spec] of entries) {
       const svgHtml = renderToStaticMarkup(
         React.createElement(GeometryDiagram, { spec, width: 340, height: 210 })
