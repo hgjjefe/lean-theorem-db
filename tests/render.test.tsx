@@ -19,6 +19,7 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('>Diagrammatic<');
     expect(html).toContain('>SystemE<');
     expect(html).toContain('>TriangleCenters<');
+    expect(html).toContain('>IMO<');
 
     // Collapsible folder blocks
     expect(html).toContain('tab-group-toggle');
@@ -43,6 +44,9 @@ describe('UI & SVG Diagram rendering', () => {
 
     expect(html).toContain('>Olympiad<');
     expect(html).toContain('>Circles<');
+
+    expect(html).toContain('>Tactic<');
+    expect(html).toContain('>Perp<');
 
     expect(html).toContain('>DKLM<');
     expect(html).toContain('>SbtwTest<');
@@ -82,9 +86,9 @@ describe('UI & SVG Diagram rendering', () => {
     expect(html).toContain('aria-label="Diagram display size"');
   });
 
-  it('covers 100% of public declarations across all 23 Theory files with SVG diagrams', () => {
+  it('covers 100% of public declarations across all 25 indexed entries (including Tactic and IMO) with SVG diagrams', () => {
     const allPublic = theoremIndex.theorems.filter((t) => !t.isPrivate);
-    expect(allPublic.length).toBeGreaterThanOrEqual(737);
+    expect(allPublic.length).toBeGreaterThanOrEqual(790);
     for (const entry of allPublic) {
       expect(getDiagramForTheorem(entry.id), `Missing SVG diagram for ${entry.id}`).toBeDefined();
     }
@@ -92,7 +96,7 @@ describe('UI & SVG Diagram rendering', () => {
 
   it('renders all SVG diagrams cleanly without NaN or undefined coordinates', () => {
     const entries = Object.entries(DIAGRAMS);
-    expect(entries.length).toBeGreaterThanOrEqual(770);
+    expect(entries.length).toBeGreaterThanOrEqual(830);
     for (const [id, spec] of entries) {
       const svgHtml = renderToStaticMarkup(
         React.createElement(GeometryDiagram, { spec, width: 340, height: 210 })
@@ -138,5 +142,12 @@ describe('UI & SVG Diagram rendering', () => {
     expect(pointHtml).toContain('Used by');
     expect(pointHtml).toContain('dep-more-btn');
     expect(pointHtml).toContain('more</button>');
+
+    // IMO 2013 P4 v2 tracks theorem & tactic dependencies cleanly
+    const imoV2 = lookup.get('Problems.IMO::2013P4_v2::imo_2013_p4');
+    expect(imoV2).toBeDefined();
+    expect(imoV2!.dependsOn).toContain('Theory.Olympiad.Circles::miquel_point_circles');
+    expect(imoV2!.dependsOn).toContain('Theory.Olympiad.Circles::power_of_point');
+    expect(imoV2!.dependsOn).toContain('Theory.Tactic.Perp::GeoPerp.evalGeoPerp');
   });
 });

@@ -92,6 +92,9 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
   const renderDepChip = (dep: TheoremEntry, direction: 'depends' | 'usedBy') => {
     const depIsDef = isDefinitionKind(dep.kind);
     const depFile = dep.relPath.replace(/^GeometryTest\/(?:Theory\/)?/, '');
+    const idParts = dep.id.split('::');
+    const chipLabel =
+      idParts.length === 3 ? `${dep.fullName} (${idParts[1]})` : dep.fullName;
     const chipClass = [
       'dep-chip',
       direction === 'usedBy'
@@ -116,7 +119,7 @@ export const TheoremCard: React.FC<TheoremCardProps> = ({
         }}
         title={`${dep.kind}${dep.isPrivate ? ' (private)' : ''} · ${depFile}:${dep.line} — Click to jump`}
       >
-        {dep.fullName}
+        {chipLabel}
       </button>
     );
   };

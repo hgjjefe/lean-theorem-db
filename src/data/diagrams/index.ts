@@ -14,6 +14,7 @@ import coreExtras from './coreExtras.json';
 import constructExtras from './constructExtras.json';
 import olympiadDse from './olympiadDse.json';
 import dklmExtras from './dklmExtras.json';
+import tacticImo from './tacticImo.json';
 
 export const DIAGRAMS: Record<string, DiagramSpec> = {
   ...(abbrevs as unknown as Record<string, DiagramSpec>),
@@ -31,11 +32,12 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
   ...(constructExtras as unknown as Record<string, DiagramSpec>),
   ...(olympiadDse as unknown as Record<string, DiagramSpec>),
   ...(dklmExtras as unknown as Record<string, DiagramSpec>),
+  ...(tacticImo as unknown as Record<string, DiagramSpec>),
 };
 
 const DIAGRAMS_BY_FULLNAME: Record<string, DiagramSpec> = {};
 for (const [key, spec] of Object.entries(DIAGRAMS)) {
-  const sep = key.indexOf('::');
+  const sep = key.lastIndexOf('::');
   if (sep !== -1) {
     const fullName = key.slice(sep + 2);
     if (!DIAGRAMS_BY_FULLNAME[fullName]) {
@@ -46,7 +48,7 @@ for (const [key, spec] of Object.entries(DIAGRAMS)) {
 
 export function getDiagramForTheorem(id: string): DiagramSpec | undefined {
   if (DIAGRAMS[id]) return DIAGRAMS[id];
-  const sep = id.indexOf('::');
+  const sep = id.lastIndexOf('::');
   if (sep !== -1) {
     return DIAGRAMS_BY_FULLNAME[id.slice(sep + 2)];
   }

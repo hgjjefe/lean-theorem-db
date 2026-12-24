@@ -371,6 +371,8 @@
       'BasicTheorems': 'Theory.DSEReasons.BasicTheorems',
       'CircleTheorems': 'Theory.DSEReasons.CircleTheorems',
       'Olympiad.Circles': 'Theory.Olympiad.Circles',
+      'Tactic.Perp': 'Theory.Tactic.Perp',
+      'IMO': 'Problems.IMO',
       'DKLM.SbtwTest': 'Theory.DKLM.SbtwTest',
       'DKLM.RayTest': 'Theory.DKLM.RayTest',
       'DKLM.DKLMBridge': 'Theory.DKLM.DKLMBridge',
@@ -421,10 +423,11 @@
           { id: 'Construct.Inter', label: 'Construct / Inter', sub: '26 decls', cat: 'theory', x: 645, y: 566, w: 180, h: 46 },
           { id: 'Construct', label: 'Theory / Construct', sub: 'barrel of Construct/*', cat: 'theory', x: 880, y: 566, w: 205, h: 46 },
 
-          // Top-tier Theory: CircleTheorems, Olympiad.Circles, SystemE
-          { id: 'CircleTheorems', label: 'DSEReasons / CircleTheorems', sub: '34 decls', cat: 'dse', x: 245, y: 654, w: 255, h: 46 },
-          { id: 'Olympiad.Circles', label: 'Olympiad / Circles', sub: '66 decls', cat: 'dse', x: 575, y: 654, w: 205, h: 46 },
-          { id: 'SystemE', label: 'SystemE', sub: '84 decls', cat: 'theory', x: 910, y: 654, w: 170, h: 46 },
+          // Top-tier Theory: CircleTheorems, Olympiad.Circles, Tactic.Perp, SystemE
+          { id: 'CircleTheorems', label: 'DSEReasons / CircleTheorems', sub: '34 decls', cat: 'dse', x: 185, y: 654, w: 245, h: 46 },
+          { id: 'Olympiad.Circles', label: 'Olympiad / Circles', sub: '66 decls', cat: 'dse', x: 465, y: 654, w: 195, h: 46 },
+          { id: 'Tactic.Perp', label: 'Tactic / Perp', sub: '84 decls · geo_perp', cat: 'theory', x: 725, y: 654, w: 205, h: 46 },
+          { id: 'SystemE', label: 'SystemE', sub: '84 decls', cat: 'theory', x: 995, y: 654, w: 170, h: 46 },
 
           // DKLM
           { id: 'DKLM.SbtwTest', label: 'DKLM / SbtwTest', sub: '19 decls', cat: 'dklm', x: 760, y: 780, w: 185, h: 48 },
@@ -468,6 +471,7 @@
           ['Construct', 'CircleTheorems'],
           ['Construct', 'Olympiad.Circles'],
           ['TriangleCenters', 'Olympiad.Circles'],
+          ['Construct', 'Tactic.Perp'],
           ['Abbrevs', 'SystemE'],
           ['Construct', 'SystemE'],
           ['Diagrammatic', 'SystemE'],

@@ -975,6 +975,8 @@ const GENERIC_DOT_METHODS = new Set([
   'mpr',
   'left',
   'right',
+  'ne_left',
+  'ne_right',
   '1',
   '2',
   'reverse',
@@ -1046,6 +1048,7 @@ const CUSTOM_NOTATION_DEPS = [
   { symbol: '△', targetFullName: 'AreaOfTriangle' },
   { symbol: '—', targetFullName: 'Construct.line' },
   { symbol: '⊙', targetFullName: 'Construct.circle' },
+  { symbol: 'geo_perp', targetFullName: 'GeoPerp.evalGeoPerp' },
 ];
 
 const IDENT_PATH_RE = /[A-Za-z_][\w'₀-₉]*(?:\.[A-Za-z_][\w'₀-₉]*)*/g;
@@ -1134,11 +1137,13 @@ export function computeDependencies(entries, fileInfoMap = new Map()) {
 
   const isVisible = (src, cand, visibleImports) => {
     if (cand.id === src.id) return false;
-    if (cand.fileId === src.fileId) {
+    const srcKey = src._importKey || src.fileId;
+    const candKey = cand._importKey || cand.fileId;
+    if (candKey === srcKey) {
       return cand.line < src.line;
     }
     if (cand.isPrivate) return false;
-    if (visibleImports) return visibleImports.has(cand.fileId);
+    if (visibleImports) return visibleImports.has(candKey);
     return true;
   };
 
@@ -1157,7 +1162,7 @@ export function computeDependencies(entries, fileInfoMap = new Map()) {
         push(parts.slice(0, i).join('.'));
       }
     }
-    const openNs = fileInfoMap.get(src.fileId)?.openNamespaces || [];
+    const openNs = fileInfoMap.get(src._importKey || src.fileId)?.openNamespaces || [];
     for (const ns of openNs) {
       push(ns);
     }
@@ -1166,6 +1171,7 @@ export function computeDependencies(entries, fileInfoMap = new Map()) {
   };
 
   const resolveToken = (token, src, activeScopes, visibleImports) => {
+    const srcKey = src._importKey || src.fileId;
     for (const scope of activeScopes) {
       const bucket = scopedIndex.get(scope);
       if (!bucket) continue;
@@ -1174,7 +1180,7 @@ export function computeDependencies(entries, fileInfoMap = new Map()) {
       const visible = cands.filter((c) => isVisible(src, c, visibleImports));
       if (visible.length === 0) continue;
       // Prefer same-file declaration (closest preceding line) over imported file
-      const sameFile = visible.filter((c) => c.fileId === src.fileId);
+      const sameFile = visible.filter((c) => (c._importKey || c.fileId) === srcKey);
       if (sameFile.length > 0) {
         sameFile.sort((a, b) => b.line - a.line);
         return sameFile[0];
@@ -1224,8 +1230,9 @@ export function computeDependencies(entries, fileInfoMap = new Map()) {
 
   for (const src of entries) {
     const rawBody = src._rawBody ?? src.statement ?? '';
-    const visibleImports = fileInfoMap.has(src.fileId)
-      ? transitiveImports.get(src.fileId)
+    const srcKey = src._importKey || src.fileId;
+    const visibleImports = fileInfoMap.has(srcKey)
+      ? transitiveImports.get(srcKey)
       : null;
     const activeScopes = getActiveScopes(src);
     const depIds = new Set();
@@ -1291,11 +1298,23 @@ export function computeDependencies(entries, fileInfoMap = new Map()) {
 
         let addedAny = false;
         for (const method of dotMethods) {
-          const cands = dotMethodIndex.get(method) || [];
+          const cands = (dotMethodIndex.get(method) || []).filter(({ entry: cand }) =>
+            isVisible(src, cand, visibleImports)
+          );
+          let matchedByOwner = false;
           for (const { entry: cand, ownerFull } of cands) {
-            if (depIds.has(cand.id)) continue;
-            if (!isVisible(src, cand, visibleImports)) continue;
             if (referencedOwners.has(ownerFull)) {
+              matchedByOwner = true;
+              if (!depIds.has(cand.id)) {
+                depIds.add(cand.id);
+                addedAny = true;
+              }
+            }
+          }
+          // Fallback: if a distinctive dot-method name (>= 8 chars) has a unique visible project declaration
+          if (!matchedByOwner && cands.length === 1 && method.length >= 8) {
+            const cand = cands[0].entry;
+            if (!depIds.has(cand.id)) {
               depIds.add(cand.id);
               addedAny = true;
             }

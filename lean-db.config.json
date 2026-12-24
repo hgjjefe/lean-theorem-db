@@ -17,6 +17,12 @@
       "relPath": "GeometryTest/Theory/TriangleCenters.lean"
     },
     {
+      "id": "Problems.IMO",
+      "label": "IMO",
+      "dir": "GeometryTest/Problems/IMO",
+      "publicOnly": true
+    },
+    {
       "id": "Theory.Core.Defs",
       "label": "Defs",
       "group": "Core",
@@ -99,6 +105,12 @@
       "label": "Circles",
       "group": "Olympiad",
       "relPath": "GeometryTest/Theory/Olympiad/Circles.lean"
+    },
+    {
+      "id": "Theory.Tactic.Perp",
+      "label": "Perp",
+      "group": "Tactic",
+      "relPath": "GeometryTest/Theory/Tactic/Perp.lean"
     },
     {
       "id": "Theory.DKLM.SbtwTest",

@@ -38,41 +38,106 @@ const fileInfoMap = new Map();
 
 for (let idx = 0; idx < config.files.length; idx++) {
   const fileSpec = config.files[idx];
-  const absPath = path
-    .resolve(config.leanProjectRoot, fileSpec.relPath)
+  const entries = [];
+  let summaryRelPath = fileSpec.relPath || fileSpec.dir;
+  let summaryAbsPath = path
+    .resolve(config.leanProjectRoot, summaryRelPath)
     .replace(/\\/g, '/');
 
-  if (!fs.existsSync(absPath)) {
-    throw new Error(`Configured Lean file not found: ${absPath}`);
-  }
+  if (fileSpec.dir) {
+    const dirAbs = path.resolve(config.leanProjectRoot, fileSpec.dir);
+    if (!fs.existsSync(dirAbs)) {
+      throw new Error(`Configured Lean directory not found: ${dirAbs}`);
+    }
+    const leanFiles = fs
+      .readdirSync(dirAbs)
+      .filter((fn) => fn.endsWith('.lean'))
+      .sort();
 
-  const source = fs.readFileSync(absPath, 'utf8');
-  fileInfoMap.set(fileSpec.id, {
-    imports: parseFileImports(source),
-    openNamespaces: parseFileOpenNamespaces(source),
-    order: idx,
-  });
+    for (const fn of leanFiles) {
+      const stem = fn.replace(/\.lean$/, '');
+      const relPath = `${fileSpec.dir}/${fn}`.replace(/\\/g, '/');
+      const absPath = path.resolve(dirAbs, fn).replace(/\\/g, '/');
+      const source = fs.readFileSync(absPath, 'utf8');
+      const importKey = `${fileSpec.id}.${stem}`;
 
-  for (const [k, v] of parseDiagramRuleAttributes(source)) {
-    globalDiagramRules.set(k, v);
+      fileInfoMap.set(importKey, {
+        imports: parseFileImports(source),
+        openNamespaces: parseFileOpenNamespaces(source),
+        order: idx,
+      });
+
+      for (const [k, v] of parseDiagramRuleAttributes(source)) {
+        globalDiagramRules.set(k, v);
+      }
+
+      const parsed = parseLeanFile(
+        source,
+        {
+          id: fileSpec.id,
+          relPath,
+          absPath,
+        },
+        { includeRawBody: true }
+      );
+
+      const leadingCommentMatch = source.match(/\/-([^!][\s\S]*?)-\//);
+      const fallbackDesc = leadingCommentMatch
+        ? leadingCommentMatch[1]
+            .replace(/^#+\s*/gm, '')
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(Boolean)
+            .join(' ')
+        : null;
+
+      for (const e of parsed) {
+        if (fileSpec.publicOnly && e.isPrivate) continue;
+        e.id = `${fileSpec.id}::${stem}::${e.fullName}`;
+        e._importKey = importKey;
+        if (!e.section) e.section = `${stem}.lean`;
+        if (!e.description && fallbackDesc) e.description = fallbackDesc;
+        entries.push(e);
+      }
+    }
+  } else {
+    const absPath = summaryAbsPath;
+    if (!fs.existsSync(absPath)) {
+      throw new Error(`Configured Lean file not found: ${absPath}`);
+    }
+
+    const source = fs.readFileSync(absPath, 'utf8');
+    fileInfoMap.set(fileSpec.id, {
+      imports: parseFileImports(source),
+      openNamespaces: parseFileOpenNamespaces(source),
+      order: idx,
+    });
+
+    for (const [k, v] of parseDiagramRuleAttributes(source)) {
+      globalDiagramRules.set(k, v);
+    }
+    const parsed = parseLeanFile(
+      source,
+      {
+        id: fileSpec.id,
+        relPath: fileSpec.relPath,
+        absPath,
+      },
+      { includeRawBody: true }
+    );
+    for (const e of parsed) {
+      if (fileSpec.publicOnly && e.isPrivate) continue;
+      entries.push(e);
+    }
   }
-  const entries = parseLeanFile(
-    source,
-    {
-      id: fileSpec.id,
-      relPath: fileSpec.relPath,
-      absPath,
-    },
-    { includeRawBody: true }
-  );
 
   allTheorems.push(...entries);
   fileSummaries.push({
     id: fileSpec.id,
     label: fileSpec.label,
     ...(fileSpec.group ? { group: fileSpec.group } : {}),
-    relPath: fileSpec.relPath,
-    absPath,
+    relPath: summaryRelPath,
+    absPath: summaryAbsPath,
     totalCount: entries.length,
     publicCount: entries.filter((e) => !e.isPrivate).length,
     definitionCount: entries.filter(
@@ -112,9 +177,10 @@ while (pendingModules.length > 0) {
 // Compute project-local `dependsOn` and `usedBy` references across all files
 computeDependencies(allTheorems, fileInfoMap);
 
-// Strip temporary `_rawBody` before serializing JSON
+// Strip temporary internal fields before serializing JSON
 for (const entry of allTheorems) {
   delete entry._rawBody;
+  delete entry._importKey;
 }
 
 // Apply cross-file `[Diagram]` Aesop attributes (e.g. declared in Diagrammatic.lean for Abbrevs.lean lemmas)

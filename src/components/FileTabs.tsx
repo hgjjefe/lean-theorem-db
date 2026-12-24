@@ -72,7 +72,7 @@ export const FileTabs: React.FC<FileTabsProps> = ({
               type="button"
               className={`file-tab ${isActive ? 'file-tab-active' : ''} ${
                 tab.kind === 'defs' ? 'file-tab-defs' : ''
-              }`}
+              } ${tab.id === 'Problems.IMO' ? 'file-tab-imo' : ''}`}
               onClick={() => onSelectTab(tab.id)}
               aria-pressed={isActive}
             >

@@ -97,11 +97,23 @@ attribute [aesop safe forward (rule_sets := [Diagram])]
 
     let total = 0;
     for (const f of cfg.files) {
-      const absPath = path.resolve(cfg.leanProjectRoot, f.relPath).replace(/\\/g, '/');
-      const src = fs.readFileSync(absPath, 'utf8');
-      const parsed = parseLeanFile(src, { id: f.id, relPath: f.relPath, absPath });
-      expect(parsed.length).toBeGreaterThan(5);
-      total += parsed.length;
+      if (f.dir) {
+        const dirAbs = path.resolve(cfg.leanProjectRoot, f.dir);
+        const leanFiles = fs.readdirSync(dirAbs).filter((fn) => fn.endsWith('.lean'));
+        expect(leanFiles.length).toBeGreaterThan(0);
+        for (const fn of leanFiles) {
+          const absPath = path.resolve(dirAbs, fn).replace(/\\/g, '/');
+          const src = fs.readFileSync(absPath, 'utf8');
+          const parsed = parseLeanFile(src, { id: f.id, relPath: `${f.dir}/${fn}`, absPath });
+          total += parsed.length;
+        }
+      } else {
+        const absPath = path.resolve(cfg.leanProjectRoot, f.relPath).replace(/\\/g, '/');
+        const src = fs.readFileSync(absPath, 'utf8');
+        const parsed = parseLeanFile(src, { id: f.id, relPath: f.relPath, absPath });
+        expect(parsed.length).toBeGreaterThan(5);
+        total += parsed.length;
+      }
     }
     expect(total).toBeGreaterThan(300);
   });
